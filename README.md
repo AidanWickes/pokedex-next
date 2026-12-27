@@ -2,6 +2,8 @@
 
 A fast, searchable Pokédex for the original 151 Pokémon, built with the Next.js App Router and data from [PokeAPI](https://pokeapi.co/).
 
+**Live demo:** [pokedex-next-eosin.vercel.app](https://pokedex-next-eosin.vercel.app/)
+
 ![Home page: search box above a grid of Pokémon cards](docs/home.png)
 
 ![Detail page for Charizard: artwork, type badges, height, weight and base-stat bars](docs/detail.png)
