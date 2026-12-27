@@ -1,4 +1,11 @@
-import { GAMES, chartFor, genNumber, matchups, typesFor } from "./games.js";
+import {
+  GAMES,
+  catchRows,
+  chartFor,
+  genNumber,
+  matchups,
+  typesFor,
+} from "./games.js";
 
 const pad = (id) => String(id).padStart(3, "0");
 
@@ -280,6 +287,83 @@ export async function getMatchups(card) {
       gen,
       matchups(typesFor(card, gen), chartFor(types, gen)),
     ]),
+  );
+}
+
+const encountersOf = (id) => getJson(`${API}/pokemon/${id}/encounters`);
+
+// Versions PokeAPI has any location data for, across the album (newer games have none yet).
+let coverage;
+function getCoverage() {
+  coverage ??= getAllPokemon()
+    .then((all) => Promise.all(all.map(({ id }) => encountersOf(id))))
+    .then(
+      (lists) =>
+        new Set(
+          lists
+            .flat()
+            .flatMap((e) => e.version_details.map((v) => v.version.name)),
+        ),
+    );
+  return coverage;
+}
+
+// Location slugs, longest first, so an area ("cerulean-cave-1f") finds its own location.
+let locations;
+const getLocations = () =>
+  (locations ??= getJson(`${API}/location?limit=10000`).then(({ results }) =>
+    results.map((l) => l.name).sort((a, b) => b.length - a.length),
+  ));
+
+// "cerulean-cave-1f" → "Cerulean Cave · 1F", from the location's English name (the area's
+// own names are unreliable: Route 24's area is called "Road 24").
+async function placeName(area) {
+  const slug = (await getLocations()).find(
+    (l) => area === l || area.startsWith(`${l}-`),
+  );
+  if (!slug) return titleCase(area);
+  const location = await getJson(`${API}/location/${slug}`);
+  const name = english(location?.names ?? [])[0]?.name ?? titleCase(slug);
+  const rest = area.slice(slug.length + 1);
+  if (!rest || rest === "area") return name;
+  return `${name} · ${/^b?\d+f$/.test(rest) ? rest.toUpperCase() : titleCase(rest)}`;
+}
+
+// "time-morning" → "Morning", from PokeAPI's English name for the condition.
+async function conditionName(slug) {
+  const value = await getJson(`${API}/encounter-condition-value/${slug}`);
+  return english(value?.names ?? [])[0]?.name ?? titleCase(slug);
+}
+
+// Where to catch a Pokémon in every game the picker offers: { [gameId]: catchRows result }.
+export async function getWhereToFind(id) {
+  const [encounters, covered] = await Promise.all([
+    encountersOf(id),
+    getCoverage(),
+  ]);
+  const areas = [...new Set(encounters.map((e) => e.location_area.name))];
+  const conditions = [
+    ...new Set(
+      encounters.flatMap((e) =>
+        e.version_details.flatMap((v) =>
+          v.encounter_details.flatMap((d) =>
+            d.condition_values.map((c) => c.name),
+          ),
+        ),
+      ),
+    ),
+  ];
+  const [places, conditionNames] = await Promise.all([
+    Promise.all(areas.map(placeName)),
+    Promise.all(conditions.map(conditionName)),
+  ]);
+  const lookup = {
+    covered,
+    place: (slug) => places[areas.indexOf(slug)],
+    condition: (slug) => conditionNames[conditions.indexOf(slug)],
+  };
+  return Object.fromEntries(
+    GAMES.map((game) => [game.id, catchRows(encounters, game, lookup)]),
   );
 }
 
