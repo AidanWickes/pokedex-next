@@ -1,39 +1,180 @@
 // The games a player can pick, newest first. `id` is PokeAPI's version-group slug;
-// `gen` decides which types and type chart apply.
+// `gen` decides which types and type chart apply. `versions` are PokeAPI's version slugs
+// with the name a player knows, plus the expansion for DLC areas: [slug, name, dlc?].
 export const GAMES = [
-  { id: "scarlet-violet", name: "Scarlet & Violet", gen: 9 },
-  { id: "legends-arceus", name: "Legends: Arceus", gen: 8 },
+  {
+    id: "scarlet-violet",
+    name: "Scarlet & Violet",
+    gen: 9,
+    versions: [
+      ["scarlet", "Scarlet"],
+      ["violet", "Violet"],
+    ],
+  },
+  {
+    id: "legends-arceus",
+    name: "Legends: Arceus",
+    gen: 8,
+    versions: [["legends-arceus", "Legends: Arceus"]],
+  },
   {
     id: "brilliant-diamond-shining-pearl",
     name: "Brilliant Diamond & Shining Pearl",
     gen: 8,
+    versions: [
+      ["brilliant-diamond", "Brilliant Diamond"],
+      ["shining-pearl", "Shining Pearl"],
+    ],
   },
-  { id: "sword-shield", name: "Sword & Shield", gen: 8 },
+  {
+    id: "sword-shield",
+    name: "Sword & Shield",
+    gen: 8,
+    versions: [
+      ["sword", "Sword"],
+      ["shield", "Shield"],
+      ["the-isle-of-armor-sword", "Sword", "The Isle of Armor"],
+      ["the-isle-of-armor-shield", "Shield", "The Isle of Armor"],
+      ["the-crown-tundra-sword", "Sword", "The Crown Tundra"],
+      ["the-crown-tundra-shield", "Shield", "The Crown Tundra"],
+    ],
+  },
   {
     id: "lets-go-pikachu-lets-go-eevee",
     name: "Let's Go, Pikachu! & Eevee!",
     gen: 7,
+    versions: [
+      ["lets-go-pikachu", "Let's Go, Pikachu!"],
+      ["lets-go-eevee", "Let's Go, Eevee!"],
+    ],
   },
-  { id: "ultra-sun-ultra-moon", name: "Ultra Sun & Ultra Moon", gen: 7 },
-  { id: "sun-moon", name: "Sun & Moon", gen: 7 },
+  {
+    id: "ultra-sun-ultra-moon",
+    name: "Ultra Sun & Ultra Moon",
+    gen: 7,
+    versions: [
+      ["ultra-sun", "Ultra Sun"],
+      ["ultra-moon", "Ultra Moon"],
+    ],
+  },
+  {
+    id: "sun-moon",
+    name: "Sun & Moon",
+    gen: 7,
+    versions: [
+      ["sun", "Sun"],
+      ["moon", "Moon"],
+    ],
+  },
   {
     id: "omega-ruby-alpha-sapphire",
     name: "Omega Ruby & Alpha Sapphire",
     gen: 6,
+    versions: [
+      ["omega-ruby", "Omega Ruby"],
+      ["alpha-sapphire", "Alpha Sapphire"],
+    ],
   },
-  { id: "x-y", name: "X & Y", gen: 6 },
-  { id: "black-2-white-2", name: "Black 2 & White 2", gen: 5 },
-  { id: "black-white", name: "Black & White", gen: 5 },
-  { id: "heartgold-soulsilver", name: "HeartGold & SoulSilver", gen: 4 },
-  { id: "platinum", name: "Platinum", gen: 4 },
-  { id: "diamond-pearl", name: "Diamond & Pearl", gen: 4 },
-  { id: "firered-leafgreen", name: "FireRed & LeafGreen", gen: 3 },
-  { id: "emerald", name: "Emerald", gen: 3 },
-  { id: "ruby-sapphire", name: "Ruby & Sapphire", gen: 3 },
-  { id: "crystal", name: "Crystal", gen: 2 },
-  { id: "gold-silver", name: "Gold & Silver", gen: 2 },
-  { id: "yellow", name: "Yellow", gen: 1 },
-  { id: "red-blue", name: "Red & Blue", gen: 1 },
+  {
+    id: "x-y",
+    name: "X & Y",
+    gen: 6,
+    versions: [
+      ["x", "X"],
+      ["y", "Y"],
+    ],
+  },
+  {
+    id: "black-2-white-2",
+    name: "Black 2 & White 2",
+    gen: 5,
+    versions: [
+      ["black-2", "Black 2"],
+      ["white-2", "White 2"],
+    ],
+  },
+  {
+    id: "black-white",
+    name: "Black & White",
+    gen: 5,
+    versions: [
+      ["black", "Black"],
+      ["white", "White"],
+    ],
+  },
+  {
+    id: "heartgold-soulsilver",
+    name: "HeartGold & SoulSilver",
+    gen: 4,
+    versions: [
+      ["heartgold", "HeartGold"],
+      ["soulsilver", "SoulSilver"],
+    ],
+  },
+  {
+    id: "platinum",
+    name: "Platinum",
+    gen: 4,
+    versions: [["platinum", "Platinum"]],
+  },
+  {
+    id: "diamond-pearl",
+    name: "Diamond & Pearl",
+    gen: 4,
+    versions: [
+      ["diamond", "Diamond"],
+      ["pearl", "Pearl"],
+    ],
+  },
+  {
+    id: "firered-leafgreen",
+    name: "FireRed & LeafGreen",
+    gen: 3,
+    versions: [
+      ["firered", "FireRed"],
+      ["leafgreen", "LeafGreen"],
+    ],
+  },
+  {
+    id: "emerald",
+    name: "Emerald",
+    gen: 3,
+    versions: [["emerald", "Emerald"]],
+  },
+  {
+    id: "ruby-sapphire",
+    name: "Ruby & Sapphire",
+    gen: 3,
+    versions: [
+      ["ruby", "Ruby"],
+      ["sapphire", "Sapphire"],
+    ],
+  },
+  {
+    id: "crystal",
+    name: "Crystal",
+    gen: 2,
+    versions: [["crystal", "Crystal"]],
+  },
+  {
+    id: "gold-silver",
+    name: "Gold & Silver",
+    gen: 2,
+    versions: [
+      ["gold", "Gold"],
+      ["silver", "Silver"],
+    ],
+  },
+  { id: "yellow", name: "Yellow", gen: 1, versions: [["yellow", "Yellow"]] },
+  {
+    id: "red-blue",
+    name: "Red & Blue",
+    gen: 1,
+    versions: [
+      ["red", "Red"],
+      ["blue", "Blue"],
+    ],
+  },
 ];
 
 // Until a player picks, show the newest games' data.
@@ -101,4 +242,140 @@ export function matchups(defending, chart) {
   result.weak.sort((a, b) => b.x - a.x);
   result.resist.sort((a, b) => a.x - b.x);
   return result;
+}
+
+// Short names for how an encounter happens; anything unlisted is title-cased from PokeAPI.
+const METHODS = {
+  walk: "Walking",
+  surf: "Surfing",
+  "old-rod": "Old Rod",
+  "good-rod": "Good Rod",
+  "super-rod": "Super Rod",
+  "rock-smash": "Rock Smash",
+  headbutt: "Headbutt",
+  "headbutt-low": "Headbutt",
+  "headbutt-normal": "Headbutt",
+  "headbutt-high": "Headbutt",
+  gift: "Gift",
+  "gift-egg": "Gift egg",
+  "npc-trade": "In-game trade",
+  static: "One-off encounter",
+  "only-one": "One-off encounter",
+  pokeflute: "Poké Flute",
+  "roaming-grass": "Roaming",
+  "roaming-water": "Roaming",
+  overworld: "Seen in the overworld",
+  "overworld-special": "Seen in the overworld (rare)",
+  "overworld-water": "Seen on the water",
+  sos: "SOS call",
+  "max-raid": "Max Raid",
+  "dynamax-adventure": "Dynamax Adventure",
+};
+// Encounters a player gets once (or from a raid den), where a percentage means nothing.
+const ONE_OFF = new Set([
+  "gift",
+  "gift-egg",
+  "npc-trade",
+  "static",
+  "only-one",
+  "pokeflute",
+  "max-raid",
+  "dynamax-adventure",
+]);
+// Conditions that just mean "the usual case" (or raid-den star ratings), so they shouldn't
+// split rows or show as notes.
+const USUAL = new Set([
+  "swarm-no",
+  "radar-off",
+  "slot2-none",
+  "radio-off",
+  "bug-catching-contest-no",
+  "backlot-not-mentioned",
+  "johto-safari-blocks-inactive",
+  "weather-normal",
+]);
+
+const titleCase = (slug) =>
+  slug
+    .split("-")
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+
+// Morning, then day, then night; other notes after, in their own order.
+const TIMES = ["morning", "day", "night"];
+const timeRank = (note) => {
+  const i = TIMES.findIndex((t) => note.toLowerCase().includes(t));
+  return i < 0 ? TIMES.length : i;
+};
+const byTimeOfDay = (a, b) => timeRank(a) - timeRank(b);
+
+// Where and how to catch a Pokémon in one game, from PokeAPI's /pokemon/{id}/encounters.
+// `covered` is the set of version slugs PokeAPI has any location data for; `place` and
+// `condition` turn slugs into English names. Rows merge a place's encounter slots (levels
+// widen, chances add up) and are ordered earliest-levelled first, the order a player meets them.
+// Returns { status: "no-data" } | { status: "none" } | { status: "found", rows }.
+export function catchRows(encounters, game, { covered, place, condition }) {
+  const versions = game.versions.filter(([slug]) => covered.has(slug));
+  if (!versions.length) return { status: "no-data" };
+  const names = [...new Set(versions.map(([, name]) => name))];
+  const rows = new Map();
+  for (const { location_area, version_details } of encounters) {
+    for (const { version, encounter_details } of version_details) {
+      const v = versions.find(([slug]) => slug === version.name);
+      if (!v) continue;
+      const [, name, dlc] = v;
+      for (const d of encounter_details) {
+        const notes = d.condition_values
+          .map((c) => c.name)
+          .filter((c) => !USUAL.has(c) && !c.startsWith("max-den-"))
+          .map(condition);
+        if (dlc) notes.unshift(dlc);
+        const key = [
+          location_area.name,
+          METHODS[d.method.name] ?? d.method.name,
+          ...notes,
+        ].join("|");
+        const row = rows.get(key) ?? {
+          place: place(location_area.name),
+          method: METHODS[d.method.name] ?? titleCase(d.method.name),
+          oneOff: ONE_OFF.has(d.method.name),
+          notes,
+          min: Infinity,
+          max: 0,
+          chance: {},
+          in: new Set(),
+        };
+        row.min = Math.min(row.min, d.min_level);
+        row.max = Math.max(row.max, d.max_level);
+        row.chance[version.name] = (row.chance[version.name] ?? 0) + d.chance;
+        row.in.add(name);
+        rows.set(key, row);
+      }
+    }
+  }
+  if (!rows.size) return { status: "none" };
+  // Rows that differ only in when they happen ("In the morning", "During the day") read as one.
+  const merged = new Map();
+  for (const r of [...rows.values()].sort(
+    (a, b) => a.min - b.min || a.place.localeCompare(b.place),
+  )) {
+    const row = {
+      place: r.place,
+      method: r.method,
+      levels: r.min === r.max ? `${r.min}` : `${r.min}–${r.max}`,
+      chance: r.oneOff
+        ? null
+        : Math.min(100, Math.max(...Object.values(r.chance))),
+      only:
+        r.in.size < names.length
+          ? names.filter((n) => r.in.has(n)).join(" & ")
+          : null,
+    };
+    const key = JSON.stringify(row);
+    const same = merged.get(key);
+    if (same)
+      same.notes = [...new Set([...same.notes, ...r.notes])].sort(byTimeOfDay);
+    else merged.set(key, { ...row, notes: r.notes });
+  }
+  return { status: "found", rows: [...merged.values()] };
 }

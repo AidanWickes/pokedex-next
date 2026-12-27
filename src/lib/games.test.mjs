@@ -1,7 +1,7 @@
 // Run: npm test
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { chartFor, genNumber, matchups, typesFor } from "./games.js";
+import { GAMES, catchRows, chartFor, genNumber, matchups, typesFor } from "./games.js";
 
 const rel = (double = [], half = [], none = []) => ({
   double_damage_to: double.map((name) => ({ name })),
@@ -36,4 +36,32 @@ test("type chart and matchups follow the generation", () => {
   // Dragon/Ghost: 2 × 2 from Dragon would be ×4; Ghost hits Ghost ×2 too.
   assert.deepEqual(matchups(["dragon", "ghost"], gen1).weak, [{ type: "ghost", x: 2 }, { type: "dragon", x: 2 }]);
   assert.deepEqual(matchups(["fairy"], chartFor(types, 9)).immune, [{ type: "dragon", x: 0 }]);
+});
+
+test("where to catch it, per game", () => {
+  const slot = (method, min, max, chance, conditions = []) => ({
+    method: { name: method }, min_level: min, max_level: max, chance,
+    condition_values: conditions.map((name) => ({ name })),
+  });
+  // Pikachu, trimmed: Viridian Forest in Red only, Pallet Town gift in Yellow.
+  const encounters = [
+    { location_area: { name: "viridian-forest-area" }, version_details: [
+      { version: { name: "red" }, encounter_details: [slot("walk", 3, 3, 4), slot("walk", 5, 5, 1, ["swarm-no"])] },
+    ] },
+    { location_area: { name: "pallet-town-area" }, version_details: [
+      { version: { name: "yellow" }, encounter_details: [slot("gift", 5, 5, 100)] },
+    ] },
+  ];
+  const names = { covered: new Set(["red", "blue", "yellow"]), place: (s) => s, condition: (s) => s };
+  const game = (id) => GAMES.find((g) => g.id === id);
+
+  assert.deepEqual(catchRows(encounters, game("red-blue"), names), {
+    status: "found",
+    rows: [{ place: "viridian-forest-area", method: "Walking", levels: "3–5", chance: 5, only: "Red", notes: [] }],
+  });
+  assert.deepEqual(catchRows(encounters, game("yellow"), names).rows, [
+    { place: "pallet-town-area", method: "Gift", levels: "5", chance: null, only: null, notes: [] },
+  ]);
+  assert.deepEqual(catchRows(encounters, game("crystal"), names), { status: "no-data" });
+  assert.deepEqual(catchRows([], game("red-blue"), names), { status: "none" });
 });

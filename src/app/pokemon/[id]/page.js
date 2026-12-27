@@ -8,6 +8,7 @@ import KeyHint from "@/components/KeyHint";
 import KeyboardNav from "@/components/KeyboardNav";
 import Matchups from "@/components/Matchups";
 import TradingCard from "@/components/TradingCard";
+import WhereToFind from "@/components/WhereToFind";
 import {
   PAGE_SIZE,
   cardData,
@@ -17,6 +18,7 @@ import {
   getMatchups,
   getPokemon,
   getSpeciesInfo,
+  getWhereToFind,
   typeStyle,
 } from "@/lib/pokemon";
 
@@ -92,7 +94,18 @@ export default async function Page({ params }) {
     getSpeciesInfo(data),
   ]);
   const card = cardData(data, { genus, rarity });
-  const matchups = await getMatchups(card);
+  const [matchups, whereToFind] = await Promise.all([
+    getMatchups(card),
+    getWhereToFind(data.id),
+  ]);
+  // The stage before this one, for "Evolve it from …" when it isn't found in the wild.
+  const stage = stages.findIndex((s) => s.some((m) => m.id === data.id));
+  const before = stages[stage - 1]?.[0];
+  const evolveFrom = before && {
+    id: before.id,
+    name: displayName(before.slug),
+    how: stages[stage].find((m) => m.id === data.id).how,
+  };
   // The album page this sticker lives on, so the back link returns to it (and the morph finds its slot).
   const albumPage = Math.ceil(data.id / PAGE_SIZE);
   // Evolution members as mini cards (types come from each Pokémon's own data).
@@ -155,6 +168,7 @@ export default async function Page({ params }) {
             )}
 
             <Matchups byGen={matchups} />
+            <WhereToFind byGame={whereToFind} evolveFrom={evolveFrom} />
 
             <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-2 border-y-2 border-dashed border-board/20 py-4">
               <div className="flex items-baseline gap-2">
