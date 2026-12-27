@@ -7,7 +7,11 @@ module.exports = {
     "./src/lib/**/*.{js,ts}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      fontFamily: {
+        display: ["var(--font-display)", "Georgia", "serif"],
+      },
+    },
   },
   plugins: [],
 };
