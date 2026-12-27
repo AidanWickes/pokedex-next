@@ -299,6 +299,12 @@ Turning is a React transition tagged `page-forward` or `page-back`, mapped to th
 - **Number chip:** white pill on the art, navy Lilita with tabular figures.
 - **Rarity label:** silver foil pill, navy Inter 600.
 
+### Game picker
+"Playing [game ▾]" on the board: centred under the album title on the home page, opposite the back link on detail pages (`GamePicker`). The label is Inter 600 at 0.875rem in white 85%; the control is a native `<select>` drawn as a white 40px pill (44px on touch) with navy Inter 600 text, a drawn navy chevron and the search field's shadow. Games are grouped by generation, newest first. The choice is kept in the browser and everything game-specific (sticker types, type tabs, matchups) follows it; pages prerender with the newest games and switch to the saved game right after loading.
+
+### Type matchups
+On the detail page's info column, straight after the Pokédex entry (`Matchups`). "Type matchups" in Lilita at the Base stats size, a one-line note naming the chosen game, then three rows (Weak to, Resists, Immune to) with an Inter 600 label column of 7rem from 640px. Each matchup is a type badge plus its multiplier in Lilita (×4, ×2, ×½, ×¼, ×0) on a board-6% pill; weaknesses sort strongest first, resistances smallest first. An empty row says "Nothing" in navy 80%.
+
 ### Key hint
 "← → to turn pages" under the album and "← → to browse" centred between the previous/next links on detail pages (`KeyHint`), shown only on fine pointers from 640px (home) and 768px (detail). Two 28px key caps (white at 10% on the board, 1px white-40% border with a 3px lip at the bottom) carry drawn arrow icons, not text glyphs, followed by the action in Inter 0.875rem at white 80%. While ← or → is held the matching cap presses in: the lip thins to 1px, the cap drops 1px (not under reduced motion) and lightens to white 30%. Screen readers hear "Left arrow Right arrow to …".
 

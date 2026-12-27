@@ -1,3 +1,5 @@
+import { GAMES, chartFor, genNumber, matchups, typesFor } from "./games.js";
+
 const pad = (id) => String(id).padStart(3, "0");
 
 export const artwork = (id) =>
@@ -22,24 +24,132 @@ export const displayName = (slug) =>
 // Full class strings so Tailwind can see them. `frame` is a gradient (pair with bg-gradient-*);
 // `solid` is the type's printed ink, for white text.
 const TYPES = {
-  normal: { soft: "bg-stone-100", text: "text-stone-800", bar: "bg-stone-500", solid: "bg-stone-800", frame: "from-stone-300 to-stone-500" },
-  fire: { soft: "bg-orange-100", text: "text-orange-800", bar: "bg-orange-500", solid: "bg-orange-800", frame: "from-amber-300 to-red-500" },
-  water: { soft: "bg-blue-100", text: "text-blue-800", bar: "bg-blue-500", solid: "bg-blue-800", frame: "from-sky-300 to-blue-600" },
-  electric: { soft: "bg-yellow-100", text: "text-yellow-800", bar: "bg-yellow-400", solid: "bg-yellow-800", frame: "from-yellow-200 to-amber-400" },
-  grass: { soft: "bg-green-100", text: "text-green-800", bar: "bg-green-500", solid: "bg-green-800", frame: "from-lime-300 to-green-600" },
-  ice: { soft: "bg-cyan-100", text: "text-cyan-800", bar: "bg-cyan-400", solid: "bg-cyan-800", frame: "from-cyan-100 to-sky-400" },
-  fighting: { soft: "bg-red-100", text: "text-red-800", bar: "bg-red-600", solid: "bg-red-800", frame: "from-orange-400 to-red-700" },
-  poison: { soft: "bg-purple-100", text: "text-purple-800", bar: "bg-purple-500", solid: "bg-purple-800", frame: "from-fuchsia-300 to-purple-600" },
-  ground: { soft: "bg-amber-100", text: "text-amber-800", bar: "bg-amber-600", solid: "bg-amber-800", frame: "from-amber-200 to-yellow-700" },
-  flying: { soft: "bg-sky-100", text: "text-sky-800", bar: "bg-sky-400", solid: "bg-sky-800", frame: "from-sky-200 to-indigo-400" },
-  psychic: { soft: "bg-fuchsia-100", text: "text-fuchsia-800", bar: "bg-fuchsia-500", solid: "bg-fuchsia-800", frame: "from-pink-300 to-fuchsia-600" },
-  bug: { soft: "bg-lime-100", text: "text-lime-800", bar: "bg-lime-500", solid: "bg-lime-800", frame: "from-lime-200 to-lime-600" },
-  rock: { soft: "bg-yellow-50", text: "text-yellow-900", bar: "bg-yellow-700", solid: "bg-yellow-900", frame: "from-yellow-500 to-stone-600" },
-  ghost: { soft: "bg-violet-100", text: "text-violet-800", bar: "bg-violet-600", solid: "bg-violet-800", frame: "from-violet-400 to-indigo-800" },
-  dragon: { soft: "bg-indigo-100", text: "text-indigo-800", bar: "bg-indigo-600", solid: "bg-indigo-800", frame: "from-indigo-400 to-violet-700" },
-  dark: { soft: "bg-zinc-200", text: "text-zinc-800", bar: "bg-zinc-700", solid: "bg-zinc-800", frame: "from-zinc-500 to-zinc-800" },
-  steel: { soft: "bg-slate-100", text: "text-slate-800", bar: "bg-slate-500", solid: "bg-slate-800", frame: "from-slate-200 to-slate-500" },
-  fairy: { soft: "bg-pink-100", text: "text-pink-800", bar: "bg-pink-400", solid: "bg-pink-800", frame: "from-pink-200 to-rose-400" },
+  normal: {
+    soft: "bg-stone-100",
+    text: "text-stone-800",
+    bar: "bg-stone-500",
+    solid: "bg-stone-800",
+    frame: "from-stone-300 to-stone-500",
+  },
+  fire: {
+    soft: "bg-orange-100",
+    text: "text-orange-800",
+    bar: "bg-orange-500",
+    solid: "bg-orange-800",
+    frame: "from-amber-300 to-red-500",
+  },
+  water: {
+    soft: "bg-blue-100",
+    text: "text-blue-800",
+    bar: "bg-blue-500",
+    solid: "bg-blue-800",
+    frame: "from-sky-300 to-blue-600",
+  },
+  electric: {
+    soft: "bg-yellow-100",
+    text: "text-yellow-800",
+    bar: "bg-yellow-400",
+    solid: "bg-yellow-800",
+    frame: "from-yellow-200 to-amber-400",
+  },
+  grass: {
+    soft: "bg-green-100",
+    text: "text-green-800",
+    bar: "bg-green-500",
+    solid: "bg-green-800",
+    frame: "from-lime-300 to-green-600",
+  },
+  ice: {
+    soft: "bg-cyan-100",
+    text: "text-cyan-800",
+    bar: "bg-cyan-400",
+    solid: "bg-cyan-800",
+    frame: "from-cyan-100 to-sky-400",
+  },
+  fighting: {
+    soft: "bg-red-100",
+    text: "text-red-800",
+    bar: "bg-red-600",
+    solid: "bg-red-800",
+    frame: "from-orange-400 to-red-700",
+  },
+  poison: {
+    soft: "bg-purple-100",
+    text: "text-purple-800",
+    bar: "bg-purple-500",
+    solid: "bg-purple-800",
+    frame: "from-fuchsia-300 to-purple-600",
+  },
+  ground: {
+    soft: "bg-amber-100",
+    text: "text-amber-800",
+    bar: "bg-amber-600",
+    solid: "bg-amber-800",
+    frame: "from-amber-200 to-yellow-700",
+  },
+  flying: {
+    soft: "bg-sky-100",
+    text: "text-sky-800",
+    bar: "bg-sky-400",
+    solid: "bg-sky-800",
+    frame: "from-sky-200 to-indigo-400",
+  },
+  psychic: {
+    soft: "bg-fuchsia-100",
+    text: "text-fuchsia-800",
+    bar: "bg-fuchsia-500",
+    solid: "bg-fuchsia-800",
+    frame: "from-pink-300 to-fuchsia-600",
+  },
+  bug: {
+    soft: "bg-lime-100",
+    text: "text-lime-800",
+    bar: "bg-lime-500",
+    solid: "bg-lime-800",
+    frame: "from-lime-200 to-lime-600",
+  },
+  rock: {
+    soft: "bg-yellow-50",
+    text: "text-yellow-900",
+    bar: "bg-yellow-700",
+    solid: "bg-yellow-900",
+    frame: "from-yellow-500 to-stone-600",
+  },
+  ghost: {
+    soft: "bg-violet-100",
+    text: "text-violet-800",
+    bar: "bg-violet-600",
+    solid: "bg-violet-800",
+    frame: "from-violet-400 to-indigo-800",
+  },
+  dragon: {
+    soft: "bg-indigo-100",
+    text: "text-indigo-800",
+    bar: "bg-indigo-600",
+    solid: "bg-indigo-800",
+    frame: "from-indigo-400 to-violet-700",
+  },
+  dark: {
+    soft: "bg-zinc-200",
+    text: "text-zinc-800",
+    bar: "bg-zinc-700",
+    solid: "bg-zinc-800",
+    frame: "from-zinc-500 to-zinc-800",
+  },
+  steel: {
+    soft: "bg-slate-100",
+    text: "text-slate-800",
+    bar: "bg-slate-500",
+    solid: "bg-slate-800",
+    frame: "from-slate-200 to-slate-500",
+  },
+  fairy: {
+    soft: "bg-pink-100",
+    text: "text-pink-800",
+    bar: "bg-pink-400",
+    solid: "bg-pink-800",
+    frame: "from-pink-200 to-rose-400",
+  },
 };
 
 export const typeStyle = (type) => TYPES[type] ?? TYPES.normal;
@@ -56,7 +166,9 @@ async function getJson(url) {
 }
 
 export const getPokemon = (idOrName) =>
-  getJson(`${API}/pokemon/${encodeURIComponent(String(idOrName).toLowerCase())}`);
+  getJson(
+    `${API}/pokemon/${encodeURIComponent(String(idOrName).toLowerCase())}`,
+  );
 
 // The original 151, as { id, slug }.
 export async function getAllPokemon() {
@@ -67,12 +179,16 @@ export async function getAllPokemon() {
 // Genus, latest English Pokédex entry and evolution stages for a Pokémon.
 const english = (list) => list.filter((e) => e.language.name === "en");
 
-const rarityOf = (species) => (species.is_mythical ? "mythical" : species.is_legendary ? "legendary" : "");
+const rarityOf = (species) =>
+  species.is_mythical ? "mythical" : species.is_legendary ? "legendary" : "";
 
 // What a card needs from the species: "Flame Pokémon" and "legendary"/"mythical"/"".
 export async function getCardSpecies(pokemon) {
   const species = await getJson(pokemon.species.url);
-  return { genus: english(species.genera)[0]?.genus ?? "", rarity: rarityOf(species) };
+  return {
+    genus: english(species.genera)[0]?.genus ?? "",
+    rarity: rarityOf(species),
+  };
 }
 
 export async function getSpeciesInfo(pokemon) {
@@ -81,13 +197,20 @@ export async function getSpeciesInfo(pokemon) {
   return {
     genus: english(species.genera)[0]?.genus ?? "",
     rarity: rarityOf(species),
-    flavor: english(species.flavor_text_entries).at(-1)?.flavor_text.replace(/\s+/g, " ").trim() ?? "",
+    flavor:
+      english(species.flavor_text_entries)
+        .at(-1)
+        ?.flavor_text.replace(/\s+/g, " ")
+        .trim() ?? "",
     stages: evolutionStages(chain.chain),
   };
 }
 
 const titleCase = (slug) =>
-  slug.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+  slug
+    .split("-")
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
 
 const idFromUrl = (url) => Number(url.split("/").at(-2));
 
@@ -105,7 +228,11 @@ export function evolutionMethod(details) {
 // Flatten PokeAPI's evolution tree into stages: [[Eevee], [Vaporeon, Jolteon, ...]].
 export function evolutionStages(root) {
   const stages = [];
-  for (let level = [root]; level.length; level = level.flatMap((n) => n.evolves_to)) {
+  for (
+    let level = [root];
+    level.length;
+    level = level.flatMap((n) => n.evolves_to)
+  ) {
     stages.push(
       level.map((n) => ({
         id: idFromUrl(n.species.url),
@@ -117,17 +244,47 @@ export function evolutionStages(root) {
   return stages;
 }
 
-// Match by name ("char") or dex number ("6", "#006", "15" → 15, 150, 151),
-// optionally limited to one type.
-// The fields a trading card shows.
+const typeNames = (list) => list.map((t) => t.type.name);
+
+// The fields a trading card shows. `pastTypes` (only when the types changed over the years)
+// lets the card show the types of the game the player picked: see typesFor in games.js.
 export const cardData = (pokemon, { genus = "", rarity = "" } = {}) => ({
   id: pokemon.id,
   name: displayName(pokemon.name),
-  types: pokemon.types.map((t) => t.type.name),
+  types: typeNames(pokemon.types),
+  ...(pokemon.past_types?.length && {
+    pastTypes: pokemon.past_types.map((p) => ({
+      gen: genNumber(p.generation.name),
+      types: typeNames(p.types),
+    })),
+  }),
   genus,
   rarity,
   total: pokemon.stats.reduce((sum, s) => sum + s.base_stat, 0),
 });
+
+// Every battle type's PokeAPI data (not Stellar, the Tera-only type, or the placeholder types).
+async function getTypes() {
+  const { results } = await getJson(`${API}/type?limit=100`);
+  return Promise.all(
+    results.filter((t) => TYPES[t.name]).map((t) => getJson(t.url)),
+  );
+}
+
+// A card's type matchups in every generation the game picker offers: { [gen]: { weak, resist, immune } }.
+export async function getMatchups(card) {
+  const types = await getTypes();
+  const gens = [...new Set(GAMES.map((g) => g.gen))];
+  return Object.fromEntries(
+    gens.map((gen) => [
+      gen,
+      matchups(typesFor(card, gen), chartFor(types, gen)),
+    ]),
+  );
+}
+
+// Match by name ("char") or dex number ("6", "#006", "15" → 15, 150, 151),
+// optionally limited to one type.
 
 export function filterPokemon(pokemon, query, type = "") {
   const q = query.trim().toLowerCase();
@@ -135,6 +292,8 @@ export function filterPokemon(pokemon, query, type = "") {
   return pokemon.filter(
     (p) =>
       (!type || p.types.includes(type)) &&
-      (!q || p.name.toLowerCase().includes(q) || (/^\d+$/.test(num) && String(p.id).startsWith(num))),
+      (!q ||
+        p.name.toLowerCase().includes(q) ||
+        (/^\d+$/.test(num) && String(p.id).startsWith(num))),
   );
 }

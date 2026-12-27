@@ -8,15 +8,15 @@ web
 
 ## Users
 
-A personal showcase. The primary audience is Aidan and fellow Pokémon fans browsing for pleasure, not a specific evaluator such as a recruiter. Visitors arrive at the home page or through a shared link to one Pokémon, on desktop or phone, and browse, search and click through entries and evolutions.
+People playing the Pokémon games. A player is partway through a game (often on the console, with a phone or laptop beside them) and needs an answer now: what is this Pokémon weak to, what beats it, how does it evolve. They pick the game they are playing once, then search or tap through Pokémon in short, purposeful visits.
 
 ## Product Purpose
 
-A browsable, searchable Pokédex where every Pokémon is presented as an original collectible trading card. It exists to be enjoyable to explore and to show finished, crafted work. Success means a visitor keeps clicking from card to card because it is a pleasure to.
+A game companion: a Pokédex that helps people play the games. Every answer is for the game the player chose, because types, the type chart, moves and locations differ between games. Success means a player gets the right answer for their game in seconds and goes back to playing.
 
 ## Positioning
 
-Not another data table of Pokémon: each entry is an original card design, with the card itself carrying the navigation (it grows into its detail page, and evolution chains are cards too). All data is real and the site is fully static, so it is fast everywhere.
+Most Pokédex sites show today's data whatever game you are playing. This one adapts to the game you pick (Red & Blue's type chart is not Scarlet & Violet's), and presents each Pokémon as an original sticker in an album that is quick to search and pleasant to use. All data is real and the site is static, so it is fast everywhere.
 
 ## Operating Context
 
@@ -26,8 +26,10 @@ Not another data table of Pokémon: each entry is an original card design, with 
 
 ## Capabilities and Constraints
 
+- A game picker ("Playing: Red & Blue"), remembered in the browser. Until a player picks, the newest games are shown. Game-specific facts follow it: a Pokémon's types and its type matchups (weak to, resists, immune to) by that game's chart.
 - Search by name or number and filter by type, with both kept in the URL.
-- Detail pages: species, Pokédex entry, height, weight, base stats, evolution chain, cry, previous/next (also the ← → keys).
+- Detail pages: species, Pokédex entry, type matchups, height, weight, base stats, evolution chain, cry, previous/next (also the ← → keys).
+- Planned, in this order: where to catch it in the chosen game, the moves it learns there, and marking Pokémon that are not in the chosen game.
 - No backend, accounts or user data. PokeAPI is the only data source.
 - Scope today is the original 151 (prerendered); other Pokémon render on demand through links.
 - **Scope will expand to more generations later.** New work must not hard-code 151 in layout, copy or logic; anything that does today (such as the "All 151 original Pokémon" subtitle and the list fetch limit) is a known place to change.
@@ -47,11 +49,12 @@ Not another data table of Pokémon: each entry is an original card design, with 
 
 ## Product Principles
 
-1. **Browsing is the product.** Every Pokémon should be a pleasure to find and to look at.
+1. **Right for your game.** Anything that differs between games follows the game the player picked; never show one game's answer as if it held for all.
 2. **Real data only.** Every fact on screen comes from PokeAPI; never invent stats, lore or rarity.
 3. **Original, not imitation.** A fan tribute in its own visual language, never a copy of official card or game designs.
 4. **Static and fast.** Prerender what can be prerendered; interactions respond without waiting on the network.
 5. **Built to grow.** Nothing should assume the collection stays at 151.
+6. **Answers first.** What a player needs mid-game (matchups, evolution, where to find it) comes before what is nice to read.
 
 ## Accessibility & Inclusion
 

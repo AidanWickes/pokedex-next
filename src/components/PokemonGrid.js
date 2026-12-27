@@ -12,6 +12,8 @@ import {
 } from "react";
 import { useSearchParams } from "next/navigation";
 import KeyHint from "@/components/KeyHint";
+import { typesFor } from "@/lib/games";
+import { useGame } from "@/lib/useGame";
 import TradingCard, { preloadArt } from "@/components/TradingCard";
 import {
   PAGE_SIZE,
@@ -44,11 +46,14 @@ function BrowserFromUrl({ pokemon }) {
 }
 
 function Browser({
-  pokemon,
+  pokemon: everyPokemon,
   initialQuery = "",
   initialType = "",
   initialPage = 1,
 }) {
+  // Search, the type tabs and the stickers all use types as they are in the player's game.
+  const gen = useGame().gen;
+  const pokemon = everyPokemon.map((p) => ({ ...p, types: typesFor(p, gen) }));
   const [query, setQuery] = useState(initialQuery);
   const [type, setType] = useState(initialType);
   const [page, setPage] = useState(initialPage);

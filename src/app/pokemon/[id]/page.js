@@ -3,8 +3,10 @@ import { notFound } from "next/navigation";
 import BackLink from "@/components/BackLink";
 import CryButton from "@/components/CryButton";
 import Evolution from "@/components/Evolution";
+import GamePicker from "@/components/GamePicker";
 import KeyHint from "@/components/KeyHint";
 import KeyboardNav from "@/components/KeyboardNav";
+import Matchups from "@/components/Matchups";
 import TradingCard from "@/components/TradingCard";
 import {
   PAGE_SIZE,
@@ -12,6 +14,7 @@ import {
   dexNumber,
   displayName,
   getAllPokemon,
+  getMatchups,
   getPokemon,
   getSpeciesInfo,
   typeStyle,
@@ -89,6 +92,7 @@ export default async function Page({ params }) {
     getSpeciesInfo(data),
   ]);
   const card = cardData(data, { genus, rarity });
+  const matchups = await getMatchups(card);
   // The album page this sticker lives on, so the back link returns to it (and the morph finds its slot).
   const albumPage = Math.ceil(data.id / PAGE_SIZE);
   // Evolution members as mini cards (types come from each Pokémon's own data).
@@ -107,7 +111,10 @@ export default async function Page({ params }) {
 
   return (
     <article>
-      <BackLink href={albumPage > 1 ? `/?page=${albumPage}` : "/"} />
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+        <BackLink href={albumPage > 1 ? `/?page=${albumPage}` : "/"} />
+        <GamePicker />
+      </div>
       <div className="album-page mt-6 overflow-hidden rounded-[26px] bg-page shadow-[0_24px_40px_-24px_rgb(0_0_0/0.55)]">
         <header className="bg-sun px-6 py-4 sm:px-10 sm:py-5">
           <h1 className="flex flex-wrap items-baseline justify-between gap-x-4 font-display text-4xl sm:text-6xl">
@@ -146,6 +153,8 @@ export default async function Page({ params }) {
                 {flavor}
               </p>
             )}
+
+            <Matchups byGen={matchups} />
 
             <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-2 border-y-2 border-dashed border-board/20 py-4">
               <div className="flex items-baseline gap-2">

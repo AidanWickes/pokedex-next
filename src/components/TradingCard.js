@@ -5,7 +5,9 @@ import Image, { getImageProps } from "next/image";
 import { preload as preloadResource } from "react-dom";
 import Link from "next/link";
 import TypeBadge from "@/components/TypeBadge";
+import { typesFor } from "@/lib/games";
 import { artwork, dexNumber, typeStyle } from "@/lib/pokemon";
+import { useGame } from "@/lib/useGame";
 
 // A gloss die-cut sticker card: white edge (silver foil when rare), the artwork on its
 // type's printed colour, and a tinted text panel underneath.
@@ -27,7 +29,8 @@ const SIZES = {
     text: "px-2.5 pb-2.5 pt-2",
     name: "text-[1.0625rem] sm:text-xl",
     small: "text-[0.6875rem] sm:text-xs",
-    sizes: "(min-width: 1152px) 240px, (min-width: 1024px) 21vw, (min-width: 640px) 28vw, 42vw",
+    sizes:
+      "(min-width: 1152px) 240px, (min-width: 1024px) 21vw, (min-width: 640px) 28vw, 42vw",
   },
   lg: {
     round: "rounded-[26px]",
@@ -50,12 +53,31 @@ const tiltOf = (id) => `${(((id * 7) % 5) - 2) * 0.6}deg`;
 // Warm the browser cache with the exact artwork variant a sticker will request, so a page
 // turned to is fully printed by the time it lands.
 export function preloadArt(id, size = "sm") {
-  const { props } = getImageProps({ src: artwork(id), alt: "", width: 475, height: 475, sizes: SIZES[size].sizes });
-  preloadResource(props.src, { as: "image", imageSrcSet: props.srcSet, imageSizes: props.sizes });
+  const { props } = getImageProps({
+    src: artwork(id),
+    alt: "",
+    width: 475,
+    height: 475,
+    sizes: SIZES[size].sizes,
+  });
+  preloadResource(props.src, {
+    as: "image",
+    imageSrcSet: props.srcSet,
+    imageSizes: props.sizes,
+  });
 }
 
-export default function TradingCard({ pokemon, href, size = "sm", preload = false, morph = true, current = false }) {
-  const { id, name, types, genus, rarity, total } = pokemon;
+export default function TradingCard({
+  pokemon,
+  href,
+  size = "sm",
+  preload = false,
+  morph = true,
+  current = false,
+}) {
+  const { id, name, genus, rarity, total } = pokemon;
+  // Types as they are in the player's game (Clefairy is Normal before Gen 6).
+  const types = typesFor(pokemon, useGame().gen);
   const tone = typeStyle(types[0]);
   const s = SIZES[size];
   const Root = href ? Link : "div";
@@ -68,49 +90,74 @@ export default function TradingCard({ pokemon, href, size = "sm", preload = fals
       style={{ "--tilt": tiltOf(id) }}
       className={`sticker block h-full ${s.round} ${current ? "outline outline-[3px] outline-offset-4 outline-board-deep" : ""}`}
     >
-      <span className={`sticker-body ${s.round} ${s.edge} ${rarity ? "sticker-foil" : "bg-white"}`}>
-      <span className={`flex h-full flex-col overflow-hidden ${s.face} ${tone.soft}`}>
-        <span className={`relative block bg-gradient-to-br ${tone.frame}`}>
-          <span aria-hidden="true" className="ben-day absolute inset-0" />
-          <Image
-            src={artwork(id)}
-            alt=""
-            width={475}
-            height={475}
-            sizes={s.sizes}
-            preload={preload}
-            className={`relative aspect-square w-full drop-shadow-[0_6px_8px_rgb(18_41_106/0.3)] ${s.art}`}
-          />
-          {!mini && (
-            <span className={`absolute left-2 top-2 rounded-full bg-white/90 px-2 py-0.5 font-display tabular-nums text-board-deep ${s.small}`}>
-              {dexNumber(id)}
-            </span>
-          )}
-        </span>
-        <span className={`flex flex-1 flex-col ${s.text}`}>
-          <span className={`min-w-0 hyphens-auto break-words font-display leading-tight ${s.name}`}>{name}</span>
-          {!mini && (genus || rarity) && (
-            <span className={`mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 ${s.small}`}>
-              {genus && <span className="text-board-deep/80">{genus}</span>}
-              {rarity && (
-                <span className="foil-label rounded-full px-2 py-0.5 font-semibold text-board-deep">{RARITY_LABEL[rarity]}</span>
-              )}
-            </span>
-          )}
-          <span className={`mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1 ${mini ? "pt-1.5" : "pt-2.5"}`}>
-            <span className="flex flex-wrap gap-1">
-              {types.map((t) => (
-                <TypeBadge key={t} type={t} size={size === "lg" ? "md" : "sm"} />
-              ))}
-            </span>
+      <span
+        className={`sticker-body ${s.round} ${s.edge} ${rarity ? "sticker-foil" : "bg-white"}`}
+      >
+        <span
+          className={`flex h-full flex-col overflow-hidden ${s.face} ${tone.soft}`}
+        >
+          <span className={`relative block bg-gradient-to-br ${tone.frame}`}>
+            <span aria-hidden="true" className="ben-day absolute inset-0" />
+            <Image
+              src={artwork(id)}
+              alt=""
+              width={475}
+              height={475}
+              sizes={s.sizes}
+              preload={preload}
+              className={`relative aspect-square w-full drop-shadow-[0_6px_8px_rgb(18_41_106/0.3)] ${s.art}`}
+            />
             {!mini && (
-              <span className={`hidden text-board-deep/80 sm:inline ${s.small}`}>
-                Total <span className="font-semibold tabular-nums text-board-deep">{total}</span>
+              <span
+                className={`absolute left-2 top-2 rounded-full bg-white/90 px-2 py-0.5 font-display tabular-nums text-board-deep ${s.small}`}
+              >
+                {dexNumber(id)}
               </span>
             )}
           </span>
+          <span className={`flex flex-1 flex-col ${s.text}`}>
+            <span
+              className={`min-w-0 hyphens-auto break-words font-display leading-tight ${s.name}`}
+            >
+              {name}
+            </span>
+            {!mini && (genus || rarity) && (
+              <span
+                className={`mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 ${s.small}`}
+              >
+                {genus && <span className="text-board-deep/80">{genus}</span>}
+                {rarity && (
+                  <span className="foil-label rounded-full px-2 py-0.5 font-semibold text-board-deep">
+                    {RARITY_LABEL[rarity]}
+                  </span>
+                )}
+              </span>
+            )}
+            <span
+              className={`mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1 ${mini ? "pt-1.5" : "pt-2.5"}`}
+            >
+              <span className="flex flex-wrap gap-1">
+                {types.map((t) => (
+                  <TypeBadge
+                    key={t}
+                    type={t}
+                    size={size === "lg" ? "md" : "sm"}
+                  />
+                ))}
+              </span>
+              {!mini && (
+                <span
+                  className={`hidden text-board-deep/80 sm:inline ${s.small}`}
+                >
+                  Total{" "}
+                  <span className="font-semibold tabular-nums text-board-deep">
+                    {total}
+                  </span>
+                </span>
+              )}
+            </span>
+          </span>
         </span>
-      </span>
       </span>
     </Root>
   );
