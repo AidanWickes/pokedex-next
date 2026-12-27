@@ -39,3 +39,25 @@ const TYPES = {
 };
 
 export const typeStyle = (type) => TYPES[type] ?? TYPES.normal;
+
+// The original 151, as { id, slug }. Cached forever; Next dedupes repeat calls.
+export async function getAllPokemon() {
+  const res = await fetch("https://pokeapi.co/api/v2/pokemon?limit=151", {
+    cache: "force-cache",
+  });
+  if (!res.ok) throw new Error("Failed to fetch data");
+  const { results } = await res.json();
+  return results.map((p, index) => ({ id: index + 1, slug: p.name }));
+}
+
+// Match by name ("char") or dex number ("6", "#006", "15" → 15, 150, 151).
+export function searchPokemon(pokemon, query) {
+  const q = query.trim().toLowerCase();
+  if (!q) return pokemon;
+  const num = q.replace(/^#?0*/, "");
+  return pokemon.filter(
+    (p) =>
+      p.name.toLowerCase().includes(q) ||
+      (/^\d+$/.test(num) && String(p.id).startsWith(num)),
+  );
+}

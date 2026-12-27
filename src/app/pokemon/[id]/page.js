@@ -1,7 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import BackLink from "@/components/BackLink";
-import { artwork, dexNumber, displayName, typeStyle } from "@/lib/pokemon";
+import { artwork, dexNumber, displayName, getAllPokemon, typeStyle } from "@/lib/pokemon";
 
 const STAT_LABELS = {
   hp: "HP",
@@ -22,6 +23,35 @@ async function getData(id) {
   return res.json();
 }
 
+// Prerender the original 151; any other ID or name still renders on demand.
+export async function generateStaticParams() {
+  const all = await getAllPokemon();
+  return all.map(({ id }) => ({ id: String(id) }));
+}
+
+function Chevron({ flip }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" className={`size-4 shrink-0 ${flip ? "rotate-180" : ""}`}>
+      <path d="M12.5 15 7.5 10l5-5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function Neighbour({ pokemon, next }) {
+  return (
+    <Link
+      href={`/pokemon/${pokemon.id}`}
+      rel={next ? "next" : "prev"}
+      className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-orange-950/80 transition-colors hover:bg-white/40 hover:text-stone-900 ${next ? "ml-auto" : ""}`}
+    >
+      {!next && <Chevron />}
+      <span className="tabular-nums">{dexNumber(pokemon.id)}</span>
+      <span className="font-semibold">{displayName(pokemon.slug)}</span>
+      {next && <Chevron flip />}
+    </Link>
+  );
+}
+
 export async function generateMetadata({ params }) {
   const { id } = await params;
   const data = await getData(id);
@@ -34,6 +64,9 @@ export default async function Page({ params }) {
   const name = displayName(data.name);
   const tone = typeStyle(data.types[0].type.name);
   const total = data.stats.reduce((sum, s) => sum + s.base_stat, 0);
+  const all = await getAllPokemon();
+  const prev = all[data.id - 2];
+  const next = all[data.id];
 
   return (
     <article>
@@ -99,6 +132,11 @@ export default async function Page({ params }) {
           </dl>
         </div>
       </div>
+
+      <nav aria-label="Previous and next Pokémon" className="mt-6 flex items-center gap-4">
+        {prev && <Neighbour pokemon={prev} />}
+        {next && <Neighbour pokemon={next} next />}
+      </nav>
     </article>
   );
 }
