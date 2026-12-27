@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Pokédex
 
-## Getting Started
+A fast, searchable Pokédex for the original 151 Pokémon, built with the Next.js App Router and data from [PokeAPI](https://pokeapi.co/).
 
-First, run the development server:
+![Home page: search box above a grid of Pokémon cards](docs/home.png)
+
+![Detail page for Charizard: artwork, type badges, height, weight and base-stat bars](docs/detail.png)
+
+## Features
+
+- **Browse and search:** find all 151 Pokémon by name (`char`) or number (`6`, `#006`).
+- **Detail pages:** official artwork, colour-coded type badges, height and weight in metric units, base stats as bars, and previous/next links.
+- **Static by default:** all 151 detail pages are prerendered at build time. Any other ID or name (`/pokemon/pikachu`, `/pokemon/200`) renders on demand and is then cached.
+- **Every state handled:** a loading skeleton, a 404 page for unknown Pokémon, and an error page with a retry button if PokeAPI is down.
+- **Accessible:** semantic lists and description lists, labelled search, result counts announced to screen readers, visible keyboard focus, and no hover animation when the user has turned on reduced motion.
+
+## Tech stack
+
+- [Next.js 16](https://nextjs.org/) (App Router, React Server Components, `generateStaticParams`)
+- [React 19](https://react.dev/)
+- [Tailwind CSS 3](https://tailwindcss.com/)
+- `next/image` for optimised, responsive artwork
+- Node's built-in test runner (`node:test`), with no test framework added
+
+## Getting started
+
+Requires Node.js 20.9 or later.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+| Script | What it does |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` | Production build, prerendering all 151 Pokémon |
+| `npm start` | Serve the production build |
+| `npm run lint` | ESLint with the Next.js Core Web Vitals rules |
+| `npm test` | Unit tests for search and name formatting |
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## Project structure
 
-## Learn More
+```
+src/
+├── app/
+│   ├── layout.js              Shared page shell and metadata
+│   ├── page.js                Home: fetches the list of 151 Pokémon
+│   ├── not-found.js           404 page
+│   ├── error.js               Error page with retry
+│   └── pokemon/[id]/
+│       ├── page.js            Detail page and static params
+│       └── loading.js         Loading skeleton
+├── components/
+│   ├── PokemonGrid.js         Client component: search and the card grid
+│   └── BackLink.js            "All Pokémon" link
+└── lib/
+    ├── pokemon.js             Data fetching, search, names, type colours
+    └── pokemon.test.mjs       Tests (npm test)
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Credits
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Data from [PokeAPI](https://pokeapi.co/). Pokémon and Pokémon character names are trademarks of Nintendo, Creatures Inc. and GAME FREAK inc. This is an unofficial fan project, made for learning and not for profit.
