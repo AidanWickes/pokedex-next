@@ -39,25 +39,78 @@ const TYPES = {
 };
 
 export const typeStyle = (type) => TYPES[type] ?? TYPES.normal;
+export const TYPE_NAMES = Object.keys(TYPES);
 
-// The original 151, as { id, slug }. Cached forever; Next dedupes repeat calls.
+const API = "https://pokeapi.co/api/v2";
+
+// PokeAPI data never changes, so cache it forever. Returns null on 404.
+async function getJson(url) {
+  const res = await fetch(url, { cache: "force-cache" });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`PokeAPI ${res.status}: ${url}`);
+  return res.json();
+}
+
+export const getPokemon = (idOrName) =>
+  getJson(`${API}/pokemon/${encodeURIComponent(String(idOrName).toLowerCase())}`);
+
+// The original 151, as { id, slug }.
 export async function getAllPokemon() {
-  const res = await fetch("https://pokeapi.co/api/v2/pokemon?limit=151", {
-    cache: "force-cache",
-  });
-  if (!res.ok) throw new Error("Failed to fetch data");
-  const { results } = await res.json();
+  const { results } = await getJson(`${API}/pokemon?limit=151`);
   return results.map((p, index) => ({ id: index + 1, slug: p.name }));
 }
 
-// Match by name ("char") or dex number ("6", "#006", "15" → 15, 150, 151).
-export function searchPokemon(pokemon, query) {
+// Genus, latest English Pokédex entry and evolution stages for a Pokémon.
+export async function getSpeciesInfo(pokemon) {
+  const species = await getJson(pokemon.species.url);
+  const chain = await getJson(species.evolution_chain.url);
+  const english = (list) => list.filter((e) => e.language.name === "en");
+  return {
+    genus: english(species.genera)[0]?.genus ?? "",
+    flavor: english(species.flavor_text_entries).at(-1)?.flavor_text.replace(/\s+/g, " ").trim() ?? "",
+    stages: evolutionStages(chain.chain),
+  };
+}
+
+const titleCase = (slug) =>
+  slug.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+
+const idFromUrl = (url) => Number(url.split("/").at(-2));
+
+// How a Pokémon evolves from the previous stage: "Level 16", "Fire Stone", "Trade".
+export function evolutionMethod(details) {
+  const d = details?.[0];
+  if (!d) return "";
+  if (d.min_level) return `Level ${d.min_level}`;
+  if (d.item) return titleCase(d.item.name);
+  if (d.trigger?.name === "trade") return "Trade";
+  if (d.min_happiness) return "Friendship";
+  return d.trigger ? titleCase(d.trigger.name) : "";
+}
+
+// Flatten PokeAPI's evolution tree into stages: [[Eevee], [Vaporeon, Jolteon, ...]].
+export function evolutionStages(root) {
+  const stages = [];
+  for (let level = [root]; level.length; level = level.flatMap((n) => n.evolves_to)) {
+    stages.push(
+      level.map((n) => ({
+        id: idFromUrl(n.species.url),
+        slug: n.species.name,
+        how: evolutionMethod(n.evolution_details),
+      })),
+    );
+  }
+  return stages;
+}
+
+// Match by name ("char") or dex number ("6", "#006", "15" → 15, 150, 151),
+// optionally limited to one type.
+export function filterPokemon(pokemon, query, type = "") {
   const q = query.trim().toLowerCase();
-  if (!q) return pokemon;
   const num = q.replace(/^#?0*/, "");
   return pokemon.filter(
     (p) =>
-      p.name.toLowerCase().includes(q) ||
-      (/^\d+$/.test(num) && String(p.id).startsWith(num)),
+      (!type || p.types.includes(type)) &&
+      (!q || p.name.toLowerCase().includes(q) || (/^\d+$/.test(num) && String(p.id).startsWith(num))),
   );
 }

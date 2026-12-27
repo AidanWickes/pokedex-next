@@ -2,7 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import BackLink from "@/components/BackLink";
-import { artwork, dexNumber, displayName, getAllPokemon, typeStyle } from "@/lib/pokemon";
+import CryButton from "@/components/CryButton";
+import Evolution from "@/components/Evolution";
+import TypeBadge from "@/components/TypeBadge";
+import { artwork, dexNumber, displayName, getAllPokemon, getPokemon, getSpeciesInfo, typeStyle } from "@/lib/pokemon";
 
 const STAT_LABELS = {
   hp: "HP",
@@ -15,12 +18,7 @@ const STAT_LABELS = {
 const STAT_MAX = 255; // highest possible base stat
 
 async function getData(id) {
-  const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`, {
-    cache: "force-cache",
-  });
-  if (res.status === 404) notFound();
-  if (!res.ok) throw new Error("Failed to fetch data");
-  return res.json();
+  return (await getPokemon(id)) ?? notFound();
 }
 
 // Prerender the original 151; any other ID or name still renders on demand.
@@ -55,7 +53,8 @@ function Neighbour({ pokemon, next }) {
 export async function generateMetadata({ params }) {
   const { id } = await params;
   const data = await getData(id);
-  return { title: displayName(data.name) };
+  const { flavor } = await getSpeciesInfo(data);
+  return { title: displayName(data.name), description: flavor };
 }
 
 export default async function Page({ params }) {
@@ -64,7 +63,7 @@ export default async function Page({ params }) {
   const name = displayName(data.name);
   const tone = typeStyle(data.types[0].type.name);
   const total = data.stats.reduce((sum, s) => sum + s.base_stat, 0);
-  const all = await getAllPokemon();
+  const [all, { genus, flavor, stages }] = await Promise.all([getAllPokemon(), getSpeciesInfo(data)]);
   const prev = all[data.id - 2];
   const next = all[data.id];
 
@@ -91,17 +90,24 @@ export default async function Page({ params }) {
               {dexNumber(data.id)}
             </span>
           </h1>
+          {genus && <p className="mt-1 text-stone-600">{genus}</p>}
 
-          <ul className="mt-4 flex gap-2" aria-label="Types">
-            {data.types.map(({ type }) => {
-              const t = typeStyle(type.name);
-              return (
-                <li key={type.name} className={`rounded-full px-3 py-1 text-sm font-semibold capitalize ${t.soft} ${t.text}`}>
-                  {type.name}
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <ul className="flex gap-2" aria-label="Types">
+              {data.types.map(({ type }) => (
+                <li key={type.name}>
+                  <TypeBadge type={type.name} size="md" />
                 </li>
-              );
-            })}
-          </ul>
+              ))}
+            </ul>
+            {data.cries?.latest && (
+              <span className="ml-auto">
+                <CryButton src={data.cries.latest} />
+              </span>
+            )}
+          </div>
+
+          {flavor && <p className="mt-6 max-w-prose leading-relaxed text-stone-700">{flavor}</p>}
 
           <dl className="mt-8 grid grid-cols-2 gap-4">
             <div>
@@ -131,6 +137,8 @@ export default async function Page({ params }) {
             </div>
           </dl>
         </div>
+
+        <Evolution stages={stages} currentId={data.id} />
       </div>
 
       <nav aria-label="Previous and next Pokémon" className="mt-6 flex items-center gap-4">

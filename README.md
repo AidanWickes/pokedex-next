@@ -10,9 +10,9 @@ A fast, searchable Pokédex for the original 151 Pokémon, built with the Next.j
 
 ## Features
 
-- **Browse and search:** find all 151 Pokémon by name (`char`) or number (`6`, `#006`).
-- **Detail pages:** official artwork, colour-coded type badges, height and weight in metric units, base stats as bars, and previous/next links.
-- **Static by default:** all 151 detail pages are prerendered at build time. Any other ID or name (`/pokemon/pikachu`, `/pokemon/200`) renders on demand and is then cached.
+- **Browse, search and filter:** find any of the 151 by name (`char`) or number (`6`, `#006`), and filter by type. The search lives in the URL (`/?type=fire&q=char`), so it survives the back button and can be shared.
+- **Detail pages:** official artwork, species and Pokédex entry, colour-coded type badges, height and weight in metric units, base stats as bars, the full evolution chain with how each stage evolves, a button to play the Pokémon's cry, and previous/next links.
+- **Static by default:** the home page and all 151 detail pages are prerendered at build time. Any other ID or name (`/pokemon/pikachu`, `/pokemon/200`) renders on demand and is then cached.
 - **Every state handled:** a loading skeleton, a 404 page for unknown Pokémon, and an error page with a retry button if PokeAPI is down.
 - **Accessible:** semantic lists and description lists, labelled search, result counts announced to screen readers, visible keyboard focus, and no hover animation when the user has turned on reduced motion.
 
@@ -41,7 +41,7 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run build` | Production build, prerendering all 151 Pokémon |
 | `npm start` | Serve the production build |
 | `npm run lint` | ESLint with the Next.js Core Web Vitals rules |
-| `npm test` | Unit tests for search and name formatting |
+| `npm test` | Unit tests for search, type filter, evolution chains and names |
 
 ## Project structure
 
@@ -56,10 +56,13 @@ src/
 │       ├── page.js            Detail page and static params
 │       └── loading.js         Loading skeleton
 ├── components/
-│   ├── PokemonGrid.js         Client component: search and the card grid
+│   ├── PokemonGrid.js         Client component: search, type filter and the card grid
+│   ├── Evolution.js           Evolution chain
+│   ├── CryButton.js           Plays the Pokémon's cry
+│   ├── TypeBadge.js           Coloured type label
 │   └── BackLink.js            "All Pokémon" link
 └── lib/
-    ├── pokemon.js             Data fetching, search, names, type colours
+    ├── pokemon.js             Data fetching, search, evolution, names, type colours
     └── pokemon.test.mjs       Tests (npm test)
 ```
 
