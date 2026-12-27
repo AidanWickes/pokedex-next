@@ -9,6 +9,6 @@ export async function loadGoogleFont(spec, text) {
 }
 
 export const OG_SIZE = { width: 1200, height: 630 };
-export const OG_BACKGROUND = "linear-gradient(to right, #fdba74, #fda4af)"; // orange-300 → rose-300
-export const DISPLAY = "Fraunces:opsz,wght,SOFT@144,600,50";
+export const OG_BACKGROUND = "radial-gradient(circle at 30% 0%, #2f55b5, #1b3a8c 60%, #12296a)"; // the album board
+export const DISPLAY = "Lilita+One";
 export const SANS = "Inter:wght@500";

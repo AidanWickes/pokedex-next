@@ -1,16 +1,9 @@
-import { Inter } from "next/font/google";
-import localFont from "next/font/local";
+import { Inter, Lilita_One } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
-// Fraunces (OFL), latin, soft corners fixed at 50 and weights 500–600: 66 KB instead of 120 KB.
-// From fonts.googleapis.com/css2?family=Fraunces:opsz,SOFT,wght@9..144,50,500..600
-const fraunces = localFont({
-  src: "./fonts/fraunces-soft50.woff2",
-  weight: "500 600",
-  variable: "--font-display",
-  adjustFontFallback: "Times New Roman",
-});
+// Chunky printed lettering for names and headings (DESIGN.md: Lilita One for print, Inter for reading).
+const lilita = Lilita_One({ subsets: ["latin"], weight: "400", variable: "--font-display" });
 
 export const metadata = {
   title: { default: "Pokédex", template: "%s | Pokédex" },
@@ -21,9 +14,9 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={fraunces.variable}>
+    <html lang="en" className={lilita.variable}>
       <body
-        className={`${inter.className} min-h-screen text-stone-900 antialiased`}
+        className={`${inter.className} min-h-screen text-board-deep antialiased`}
       >
         <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14">
           {children}

@@ -1,16 +1,18 @@
 import TradingCard from "@/components/TradingCard";
+import { dexNumber } from "@/lib/pokemon";
 
+// The evolution line as mini stickers in their own printed slots.
 export default function Evolution({ stages, currentId }) {
   if (stages.length < 2) return null;
 
   return (
-    <section aria-labelledby="evolution" className="border-t border-stone-200 p-6 sm:p-10 md:col-span-2">
-      <h2 id="evolution" className="font-display text-xl font-semibold">Evolution</h2>
+    <section aria-labelledby="evolution" className="border-t-2 border-dashed border-board/20 p-6 sm:p-10 md:col-span-2">
+      <h2 id="evolution" className="font-display text-2xl">Evolution</h2>
       <ol className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
         {stages.map((stage, i) => (
           <li key={i} className="flex flex-col items-center gap-3 sm:flex-row">
             {i > 0 && (
-              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" className="size-5 shrink-0 rotate-90 text-stone-500 sm:rotate-0">
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.5" className="size-6 shrink-0 rotate-90 text-board/70 sm:rotate-0">
                 <path d="M7.5 5l5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             )}
@@ -19,9 +21,15 @@ export default function Evolution({ stages, currentId }) {
                 const current = m.id === currentId;
                 return (
                   <li key={m.id} className="flex w-36 shrink-0 flex-col gap-1.5 text-center">
-                    {/* The current Pokémon's name is taken by the big card above. */}
-                    <TradingCard pokemon={m.card} size="xs" href={current ? undefined : `/pokemon/${m.id}`} morph={!current} current={current} />
-                    <span className="h-4 text-xs text-stone-600">{m.how}</span>
+                    {/* The current Pokémon's name is taken by the big sticker above. */}
+                    <div className="slot relative flex flex-col p-1">
+                      <span aria-hidden="true" className="absolute right-2 top-1.5 font-display text-xs tabular-nums text-board/45">
+                        {dexNumber(m.id)}
+                      </span>
+                      <TradingCard pokemon={m.card} size="xs" href={current ? undefined : `/pokemon/${m.id}`} morph={!current} current={current} />
+                      <p aria-hidden="true" className="pt-1 text-center font-display text-xs tabular-nums text-board/80">{dexNumber(m.id)}</p>
+                    </div>
+                    <span className="h-4 text-xs text-board-deep/80">{m.how}</span>
                   </li>
                 );
               })}

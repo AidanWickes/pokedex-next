@@ -12,9 +12,9 @@ export default async function Home() {
 
   return (
     <>
-      <header className="mb-8 text-center">
-        <h1 className="font-display text-5xl font-semibold tracking-tight sm:text-7xl">Pokédex</h1>
-        <p className="mt-3 text-ember-ink/80">All 151 original Pokémon</p>
+      <header className="mb-10 text-center">
+        <h1 className="title-print font-display text-6xl sm:text-8xl">Pokédex</h1>
+        <p className="mt-3 font-display text-xl text-white sm:text-2xl">All {pokemon.length} original Pokémon</p>
       </header>
       <PokemonGrid pokemon={pokemon} />
     </>

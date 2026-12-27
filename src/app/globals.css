@@ -2,31 +2,136 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Warm gradient with two soft glows and a fine paper grain. */
+/* The album board: royal blue card printed with small white sparkles. */
 body {
-  background-color: #fdba74;
+  background-color: #1b3a8c;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    radial-gradient(60rem 40rem at 10% -10%, rgb(255 255 255 / 0.45), transparent 60%),
-    radial-gradient(50rem 40rem at 100% 110%, rgb(244 114 182 / 0.35), transparent 60%),
-    linear-gradient(120deg, #fdba74, #fda4af);
-  background-attachment: fixed;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cg fill='%23fff'%3E%3Cpath fill-opacity='.16' d='M20 10Q20 20 30 20Q20 20 20 30Q20 20 10 20Q20 20 20 10Z'/%3E%3Cpath fill-opacity='.1' d='M68 58Q68 64 74 64Q68 64 68 70Q68 64 62 64Q68 64 68 58Z'/%3E%3Ccircle cx='76' cy='22' r='1.5' fill-opacity='.14'/%3E%3Ccircle cx='34' cy='76' r='1' fill-opacity='.12'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(70rem 36rem at 50% -8rem, rgb(255 255 255 / 0.14), transparent 70%);
 }
 
 ::selection {
-  @apply bg-rose-200 text-rose-950;
+  background-color: #f6c21c;
+  color: #12296a;
 }
 
+/* Sunflower ring on the blue board, navy ring on white album pages. */
 :focus-visible {
-  @apply outline outline-2 outline-offset-4 outline-stone-900;
+  outline: 3px solid #f6c21c;
+  outline-offset: 3px;
 }
 
-/* Fraunces with its soft corners turned half on. */
-.font-display {
-  font-variation-settings: "SOFT" 50;
+.album-page :focus-visible {
+  outline-color: #12296a;
 }
 
-/* Card artwork morphs into the detail page's hero (see <ViewTransition share="morph">). */
+/* Album-cover lettering: sunflower fill inside a thick navy keyline. */
+.title-print {
+  color: #f6c21c;
+  -webkit-text-stroke: 0.12em #12296a;
+  paint-order: stroke fill;
+  text-shadow: 0 0.08em 0.18em rgb(8 20 60 / 0.45);
+}
+
+/* A printed slot: the dashed outline every sticker is stuck into. */
+.slot {
+  border: 2px dashed rgb(27 58 140 / 0.22);
+  border-radius: 22px;
+}
+
+/* Ben-Day dot print behind each sticker's artwork, densest at the bottom. */
+.ben-day {
+  background-image: radial-gradient(rgb(255 255 255 / 0.4) 30%, transparent 34%);
+  background-size: 10px 10px;
+  mask-image: linear-gradient(to bottom, transparent 10%, black 95%);
+}
+
+/* Peel depth, registered so it can transition: drives both the corner cut and the flap. */
+@property --peel {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+/* Stickers sit a little askew in their slots (--tilt). The wrapper carries the tilt and a
+   drop shadow that follows the sticker's cut outline; .sticker-body is the die-cut sticker. */
+.sticker {
+  position: relative;
+  transform: rotate(var(--tilt, 0deg));
+  filter: drop-shadow(0 1px 1px rgb(18 41 106 / 0.25)) drop-shadow(0 6px 7px rgb(18 41 106 / 0.26));
+  transition:
+    transform 380ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 380ms cubic-bezier(0.16, 1, 0.3, 1),
+    --peel 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+a.sticker:hover {
+  --peel: 1.6rem;
+  transform: translateY(-6px) rotate(0deg);
+  filter: drop-shadow(0 2px 2px rgb(18 41 106 / 0.2)) drop-shadow(0 16px 16px rgb(18 41 106 / 0.34));
+}
+
+/* The peeled corner is cut away, so the printed slot shows through underneath. */
+.sticker-body {
+  position: relative;
+  display: block;
+  height: 100%;
+  mask-image: linear-gradient(225deg, transparent var(--peel), #000 var(--peel));
+}
+
+/* The flap: the sticker's paper back folded down over the fold line, shaded darkest along
+   the fold, its rounded tip casting a soft shadow onto the sticker. */
+.sticker-body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  width: calc(var(--peel) * 1.4142);
+  height: calc(var(--peel) * 1.4142);
+  border-bottom-left-radius: 45%;
+  background: linear-gradient(45deg, #dde3ee 0%, #ffffff 20%, #eef1f7 40%, #bcc5d6 49%, transparent 50%);
+  filter: drop-shadow(-2px 3px 2.5px rgb(18 41 106 / 0.35));
+  pointer-events: none;
+}
+
+/* Gloss: a soft sheen at rest, and a glare that sweeps across as the sticker lifts. */
+.sticker-body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background:
+    linear-gradient(110deg, transparent 38%, rgb(255 255 255 / 0.5) 47%, rgb(255 255 255 / 0.15) 53%, transparent 60%) 120% 0 / 260% 100% no-repeat,
+    linear-gradient(155deg, rgb(255 255 255 / 0.34), transparent 26%);
+  transition: background-position 800ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+a.sticker:hover .sticker-body::after {
+  background-position: -20% 0, 0 0;
+}
+
+/* Legendary and mythical stickers: silver holo foil die-cut edge, shimmering at rest. */
+.sticker-foil {
+  background:
+    linear-gradient(120deg, rgb(255 120 160 / 0.6), rgb(255 230 120 / 0.6) 20%, rgb(120 255 200 / 0.6) 40%, rgb(120 180 255 / 0.6) 60%, rgb(210 140 255 / 0.6) 80%) 0 0 / 300% 300%,
+    linear-gradient(135deg, #eef1f6, #aab3c1 22%, #f7f9fc 42%, #bcc4d0 62%, #f1f4f8 80%, #a5aebb);
+  animation: foil-shift 6s ease-in-out infinite alternate;
+}
+
+.foil-label {
+  background: linear-gradient(135deg, #f2f4f8, #b9c1cd 40%, #f7f9fc 60%, #c3cad5);
+}
+
+@keyframes foil-shift {
+  to {
+    background-position: 100% 100%, 0 0;
+  }
+}
+
+/* The sticker grows out of its slot into the detail page (see <ViewTransition share="morph">). */
 ::view-transition {
   pointer-events: none;
 }
@@ -46,6 +151,82 @@ body {
   }
 }
 
+/* The search field draws its own clear button. */
+.search-field::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+/* Turning an album page (transition types page-forward / page-back from PokemonGrid).
+   Forward: the page lifts from its left edge toward the reader and swings away, uncovering
+   the next page, which brightens as the leaf's shadow leaves it. Back: the same in reverse,
+   the previous page laying itself down over this one. */
+::view-transition-group(.flip-forward),
+::view-transition-group(.flip-back) {
+  animation-duration: 640ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+::view-transition-image-pair(.flip-forward),
+::view-transition-image-pair(.flip-back) {
+  perspective: 3200px;
+}
+
+::view-transition-old(.flip-forward),
+::view-transition-new(.flip-back),
+::view-transition-new(.flip-forward),
+::view-transition-old(.flip-back) {
+  mix-blend-mode: normal;
+  animation-duration: 640ms;
+  animation-fill-mode: both;
+}
+
+::view-transition-old(.flip-forward),
+::view-transition-new(.flip-back) {
+  z-index: 1;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  animation-name: leaf-turn;
+}
+
+::view-transition-old(.flip-forward) {
+  animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0.4);
+}
+
+::view-transition-new(.flip-back) {
+  animation-direction: reverse;
+  animation-timing-function: cubic-bezier(0.25, 0.6, 0.5, 1);
+}
+
+::view-transition-new(.flip-forward),
+::view-transition-old(.flip-back) {
+  animation-name: under-leaf;
+  animation-timing-function: ease-out;
+}
+
+::view-transition-old(.flip-back) {
+  animation-direction: reverse;
+}
+
+@keyframes leaf-turn {
+  from {
+    transform: rotateY(0deg);
+    filter: brightness(1);
+  }
+  to {
+    transform: rotateY(-90deg);
+    filter: brightness(0.72);
+  }
+}
+
+@keyframes under-leaf {
+  from {
+    filter: brightness(0.8);
+  }
+  to {
+    filter: brightness(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(*),
   ::view-transition-new(*),
@@ -53,88 +234,17 @@ body {
     animation-duration: 0s !important;
     animation-delay: 0s !important;
   }
-}
 
-/* Halftone dots for card art windows. */
-.halftone {
-  background-image: radial-gradient(rgb(0 0 0 / 0.07) 1px, transparent 1.3px);
-  background-size: 9px 9px;
-}
+  .sticker,
+  .sticker-body::after {
+    transition: none;
+  }
 
-/* Trading cards: tilt toward the pointer, with a foil sheen that follows it (TradingCard.js). */
-.holo {
-  position: relative;
-  transform: perspective(900px) rotateX(var(--ry, 0deg)) rotateY(var(--rx, 0deg));
-  transition:
-    transform 500ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 300ms ease-out;
-}
+  a.sticker:hover {
+    transform: rotate(var(--tilt, 0deg));
+  }
 
-.holo:hover {
-  transition-duration: 120ms, 300ms;
-  box-shadow: 0 20px 40px -12px rgb(76 5 25 / 0.35);
-}
-
-/* Glare that follows the pointer across the whole card. */
-.holo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 300ms ease-out;
-  background: radial-gradient(circle at var(--px, 50%) var(--py, 50%), rgb(255 255 255 / 0.55), transparent 55%);
-  mix-blend-mode: soft-light;
-}
-
-/* Rainbow foil behind the artwork, like a reverse-holo card. */
-.foil {
-  position: relative;
-  overflow: hidden;
-}
-
-.foil::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 300ms ease-out;
-  background: repeating-linear-gradient(
-    115deg,
-    rgb(255 119 115) 0%,
-    rgb(255 237 95) 7%,
-    rgb(168 255 95) 14%,
-    rgb(131 255 247) 21%,
-    rgb(120 148 255) 28%,
-    rgb(216 117 255) 35%,
-    rgb(255 119 115) 42%
-  );
-  background-size: 300% 300%;
-  background-position: var(--px, 50%) var(--py, 50%);
-  mix-blend-mode: multiply;
-}
-
-.foil > img {
-  position: relative;
-}
-
-.holo:hover::after {
-  opacity: 1;
-}
-
-.holo:hover .foil::before {
-  opacity: 0.45;
-}
-
-/* Legendary and mythical cards keep a faint foil even at rest. */
-.holo-rare .foil::before {
-  opacity: 0.2;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .holo {
-    transform: none !important;
+  .sticker-foil {
+    animation: none;
   }
 }
