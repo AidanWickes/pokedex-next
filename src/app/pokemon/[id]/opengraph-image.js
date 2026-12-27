@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
-import { artwork, dexNumber, displayName, getAllPokemon, getPokemon, getSpeciesInfo, typeStyle } from "@/lib/pokemon";
+import OgSticker from "@/components/OgSticker";
+import { dexNumber, displayName, getAllPokemon, getPokemon, getSpeciesInfo, typeStyle } from "@/lib/pokemon";
 import { DISPLAY, OG_BACKGROUND, OG_SIZE, SANS, loadGoogleFont } from "@/lib/og";
 
 export const alt = "Pokédex entry with artwork, types and species";
@@ -23,31 +24,28 @@ export default async function Image({ params }) {
   const types = data.types.map((t) => t.type.name);
   const { genus } = await getSpeciesInfo(data);
   const [display, sans] = await Promise.all([
-    loadGoogleFont(DISPLAY, name + "Pokédex"),
-    loadGoogleFont(SANS, number + genus + types.map(capitalise).join("")),
+    loadGoogleFont(DISPLAY, name + number + "Pokédex"),
+    loadGoogleFont(SANS, genus + types.map(capitalise).join("")),
   ]);
 
   return new ImageResponse(
     (
       <div tw="flex h-full w-full items-center" style={{ backgroundImage: OG_BACKGROUND }}>
-        <div tw="flex flex-col flex-1 pl-24 pr-8">
-          <div style={{ fontFamily: "Inter", fontSize: 34, color: "#57534e" }}>{number}</div>
-          <div style={{ fontFamily: "Fraunces", fontSize: name.length > 10 ? 88 : 112, lineHeight: 1.05, color: "#1c1917" }}>
-            {name}
-          </div>
-          {genus && <div style={{ fontFamily: "Inter", fontSize: 38, marginTop: 12, color: "#431407" }}>{genus}</div>}
+        <div tw="flex flex-col flex-1 pl-20 pr-8">
+          <div style={{ fontFamily: "Lilita One", fontSize: name.length > 10 ? 96 : 120, lineHeight: 1.05, color: "#f6c21c" }}>{name}</div>
+          {genus && <div style={{ fontFamily: "Inter", fontSize: 38, marginTop: 12, color: "#ffffff" }}>{genus}</div>}
           <div tw="flex" style={{ marginTop: 32 }}>
             {types.map((t) => (
-              <div key={t} tw={`${typeStyle(t).soft} ${typeStyle(t).text} rounded-full px-7 py-2 mr-4`} style={{ fontFamily: "Inter", fontSize: 32 }}>
+              <div key={t} tw={`${typeStyle(t).solid} text-white rounded-full px-7 py-2 mr-4`} style={{ fontFamily: "Inter", fontSize: 32 }}>
                 {capitalise(t)}
               </div>
             ))}
           </div>
         </div>
-        <div tw="flex items-center justify-center rounded-full" style={{ width: 500, height: 500, marginRight: 70, backgroundColor: "rgba(255,255,255,0.55)" }}>
-          <img src={artwork(data.id)} width={430} height={430} alt="" />
+        <div tw="flex" style={{ marginRight: 80 }}>
+          <OgSticker id={data.id} name={name} type={types[0]} size={360} rotate={-3} />
         </div>
-        <div tw="flex absolute" style={{ left: 96, bottom: 48, fontFamily: "Fraunces", fontSize: 34, color: "#431407" }}>
+        <div tw="flex absolute" style={{ left: 80, bottom: 44, fontFamily: "Lilita One", fontSize: 34, color: "rgba(255,255,255,0.85)" }}>
           Pokédex
         </div>
       </div>
@@ -55,7 +53,7 @@ export default async function Image({ params }) {
     {
       ...size,
       fonts: [
-        { name: "Fraunces", data: display, weight: 600 },
+        { name: "Lilita One", data: display, weight: 400 },
         { name: "Inter", data: sans, weight: 500 },
       ],
     },

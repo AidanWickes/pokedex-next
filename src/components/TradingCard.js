@@ -1,58 +1,60 @@
 "use client";
 
 import { ViewTransition } from "react";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
+import { preload as preloadResource } from "react-dom";
 import Link from "next/link";
 import TypeBadge from "@/components/TypeBadge";
 import { artwork, dexNumber, typeStyle } from "@/lib/pokemon";
 
+// A gloss die-cut sticker card: white edge (silver foil when rare), the artwork on its
+// type's printed colour, and a tinted text panel underneath.
 const SIZES = {
   xs: {
-    frame: "rounded-xl p-1",
-    face: "rounded-lg p-1.5",
-    name: "text-sm",
-    art: "p-1.5",
+    round: "rounded-xl",
+    edge: "p-1",
+    face: "rounded-lg",
+    art: "p-2",
+    text: "px-2 pb-2 pt-1.5",
+    name: "text-base",
     sizes: "128px",
   },
   sm: {
-    frame: "rounded-2xl p-1.5",
-    face: "rounded-xl p-2.5",
-    name: "text-[0.9375rem] tracking-tight sm:text-lg sm:tracking-normal",
-    small: "text-[0.6875rem] sm:text-xs",
+    round: "rounded-[18px]",
+    edge: "p-1.5",
+    face: "rounded-[13px]",
     art: "p-3",
+    text: "px-2.5 pb-2.5 pt-2",
+    name: "text-[1.0625rem] sm:text-xl",
+    small: "text-[0.6875rem] sm:text-xs",
     sizes: "(min-width: 1152px) 240px, (min-width: 1024px) 21vw, (min-width: 640px) 28vw, 42vw",
   },
   lg: {
-    frame: "rounded-3xl p-2.5",
-    face: "rounded-2xl p-4",
-    name: "text-2xl",
+    round: "rounded-[26px]",
+    edge: "p-2.5",
+    face: "rounded-[18px]",
+    art: "p-5",
+    text: "px-4 pb-4 pt-3",
+    name: "text-3xl",
     small: "text-sm",
-    art: "p-3",
     sizes: "(min-width: 768px) 340px, 80vw",
   },
 };
 
-const RARE_FRAME = "from-yellow-100 via-amber-400 to-yellow-600";
 const RARITY_LABEL = { legendary: "Legendary", mythical: "Mythical" };
 
-// Tilt toward the pointer and move the foil sheen with it (CSS reads the variables).
-function tilt(e) {
-  const el = e.currentTarget;
-  const r = el.getBoundingClientRect();
-  const x = (e.clientX - r.left) / r.width;
-  const y = (e.clientY - r.top) / r.height;
-  el.style.setProperty("--rx", `${(x - 0.5) * 14}deg`);
-  el.style.setProperty("--ry", `${(0.5 - y) * 14}deg`);
-  el.style.setProperty("--px", `${x * 100}%`);
-  el.style.setProperty("--py", `${y * 100}%`);
+// Each sticker sits a little askew in its slot, always the same way for the same Pokémon.
+const tiltOf = (id) => `${(((id * 7) % 5) - 2) * 0.6}deg`;
+
+// `morph` names the sticker for the view-transition morph; a name must be unique on the page.
+// Warm the browser cache with the exact artwork variant a sticker will request, so a page
+// turned to is fully printed by the time it lands.
+export function preloadArt(id, size = "sm") {
+  const { props } = getImageProps({ src: artwork(id), alt: "", width: 475, height: 475, sizes: SIZES[size].sizes });
+  preloadResource(props.src, { as: "image", imageSrcSet: props.srcSet, imageSizes: props.sizes });
 }
 
-function untilt(e) {
-  for (const p of ["--rx", "--ry", "--px", "--py"]) e.currentTarget.style.removeProperty(p);
-}
-
-// `morph` names the card for the view-transition morph; a name must be unique on the page.
-export default function TradingCard({ pokemon, href, size = "sm", preload = false, decorative = false, morph = true, current = false }) {
+export default function TradingCard({ pokemon, href, size = "sm", preload = false, morph = true, current = false }) {
   const { id, name, types, genus, rarity, total } = pokemon;
   const tone = typeStyle(types[0]);
   const s = SIZES[size];
@@ -62,42 +64,53 @@ export default function TradingCard({ pokemon, href, size = "sm", preload = fals
   const card = (
     <Root
       href={href}
-      aria-hidden={decorative || undefined}
       aria-current={current ? "page" : undefined}
-      onPointerMove={tilt}
-      onPointerLeave={untilt}
-      className={`holo block h-full bg-gradient-to-br shadow-lg shadow-rose-950/20 ${rarity ? "holo-rare" : ""} ${current ? "ring-2 ring-stone-900 ring-offset-2 ring-offset-white" : ""} ${s.frame} ${rarity ? RARE_FRAME : tone.frame}`}
+      style={{ "--tilt": tiltOf(id) }}
+      className={`sticker block h-full ${s.round} ${current ? "outline outline-[3px] outline-offset-4 outline-board-deep" : ""}`}
     >
-      <span className={`flex h-full flex-col bg-card-cream ${s.face}`}>
-        <span className="flex flex-wrap items-baseline justify-between gap-x-2 px-0.5">
-          <span className={`min-w-0 hyphens-auto break-words font-display font-semibold ${s.name}`}>{name}</span>
-          {!mini && <span className={`shrink-0 tabular-nums text-stone-500 ${s.small}`}>{dexNumber(id)}</span>}
-        </span>
-        <span className={`foil halftone block rounded-lg shadow-inner shadow-black/10 ${mini ? "mt-1" : "mt-2"} ${tone.soft}`}>
-          <Image src={artwork(id)} alt="" width={475} height={475} sizes={s.sizes} preload={preload} className={`aspect-square w-full ${s.art}`} />
-        </span>
-        {!mini && (genus || rarity) && (
-          <span className={`mt-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 px-0.5 ${s.small}`}>
-            <span className="text-stone-600">{genus}</span>
-            {rarity && (
-              <span className="shrink-0 rounded-full bg-gradient-to-r from-yellow-200 to-amber-300 px-2 py-0.5 font-semibold text-amber-950">
-                {RARITY_LABEL[rarity]}
-              </span>
-            )}
-          </span>
-        )}
-        <span className={`mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1 px-0.5 ${mini ? "pt-1.5" : "pt-2"}`}>
-          <span className="flex flex-wrap gap-1">
-            {types.map((t) => (
-              <TypeBadge key={t} type={t} size={size === "lg" ? "md" : "sm"} />
-            ))}
-          </span>
+      <span className={`sticker-body ${s.round} ${s.edge} ${rarity ? "sticker-foil" : "bg-white"}`}>
+      <span className={`flex h-full flex-col overflow-hidden ${s.face} ${tone.soft}`}>
+        <span className={`relative block bg-gradient-to-br ${tone.frame}`}>
+          <span aria-hidden="true" className="ben-day absolute inset-0" />
+          <Image
+            src={artwork(id)}
+            alt=""
+            width={475}
+            height={475}
+            sizes={s.sizes}
+            preload={preload}
+            className={`relative aspect-square w-full drop-shadow-[0_6px_8px_rgb(18_41_106/0.3)] ${s.art}`}
+          />
           {!mini && (
-            <span className={`hidden text-stone-500 sm:inline ${s.small}`}>
-              Total <span className="font-semibold tabular-nums text-stone-800">{total}</span>
+            <span className={`absolute left-2 top-2 rounded-full bg-white/90 px-2 py-0.5 font-display tabular-nums text-board-deep ${s.small}`}>
+              {dexNumber(id)}
             </span>
           )}
         </span>
+        <span className={`flex flex-1 flex-col ${s.text}`}>
+          <span className={`min-w-0 hyphens-auto break-words font-display leading-tight ${s.name}`}>{name}</span>
+          {!mini && (genus || rarity) && (
+            <span className={`mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 ${s.small}`}>
+              {genus && <span className="text-board-deep/80">{genus}</span>}
+              {rarity && (
+                <span className="foil-label rounded-full px-2 py-0.5 font-semibold text-board-deep">{RARITY_LABEL[rarity]}</span>
+              )}
+            </span>
+          )}
+          <span className={`mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1 ${mini ? "pt-1.5" : "pt-2.5"}`}>
+            <span className="flex flex-wrap gap-1">
+              {types.map((t) => (
+                <TypeBadge key={t} type={t} size={size === "lg" ? "md" : "sm"} />
+              ))}
+            </span>
+            {!mini && (
+              <span className={`hidden text-board-deep/80 sm:inline ${s.small}`}>
+                Total <span className="font-semibold tabular-nums text-board-deep">{total}</span>
+              </span>
+            )}
+          </span>
+        </span>
+      </span>
       </span>
     </Root>
   );

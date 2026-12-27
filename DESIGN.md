@@ -1,26 +1,14 @@
 ---
 name: Pokédex
-description: The original Pokémon as a binder of original, tactile trading cards.
+description: The original Pokémon as a playground sticker album of gloss die-cut stickers in numbered slots.
 colors:
-  sunset-apricot: "#fdba74"
-  sunset-rose: "#fda4af"
-  binder-glow: "#f472b6"
-  card-cream: "#fffaf3"
-  sleeve-white: "#ffffff"
-  ink: "#1c1917"
-  ink-soft: "#44403c"
-  ink-muted: "#57534e"
-  ink-quiet: "#78716c"
-  rule-line: "#e7e5e4"
-  track-stone: "#f5f5f4"
-  ember-ink: "#431407"
-  selection-blush: "#fecdd3"
-  halftone-dot: "rgb(0 0 0 / 0.07)"
-  selection-ink: "#4c0519"
-  gold-light: "#fef08a"
-  gold-mid: "#fbbf24"
-  gold-deep: "#ca8a04"
-  gold-ink: "#451a03"
+  album-board: "#1b3a8c"
+  board-navy: "#12296a"
+  album-page: "#fbfcff"
+  sticker-white: "#ffffff"
+  sunflower: "#f6c21c"
+  sunflower-bright: "#ffd447"
+  cherry: "#c8102e"
   type-normal-soft: "#f5f5f4"
   type-normal-ink: "#292524"
   type-fire-soft: "#ffedd5"
@@ -59,286 +47,306 @@ colors:
   type-fairy-ink: "#9d174d"
 typography:
   display:
-    fontFamily: "Fraunces, Georgia, serif"
-    fontSize: "4.5rem"
-    fontWeight: 600
+    fontFamily: "Lilita One, system-ui, sans-serif"
+    fontSize: "6rem"
+    fontWeight: 400
     lineHeight: 1
-    letterSpacing: "-0.025em"
-    fontVariation: "'SOFT' 50"
   headline:
-    fontFamily: "Fraunces, Georgia, serif"
-    fontSize: "3rem"
-    fontWeight: 600
-    lineHeight: 1
-    letterSpacing: "-0.025em"
-    fontVariation: "'SOFT' 50"
+    fontFamily: "Lilita One, system-ui, sans-serif"
+    fontSize: "2.25rem"
+    fontWeight: 400
+    lineHeight: 1.1
   title:
-    fontFamily: "Fraunces, Georgia, serif"
-    fontSize: "1.25rem"
-    fontWeight: 600
-    lineHeight: 1.4
-    fontVariation: "'SOFT' 50"
-  card-name:
-    fontFamily: "Fraunces, Georgia, serif"
-    fontSize: "1.125rem"
-    fontWeight: 600
-    lineHeight: 1.55
-    fontVariation: "'SOFT' 50"
-  card-name-compact:
-    fontFamily: "Fraunces, Georgia, serif"
-    fontSize: "0.9375rem"
-    fontWeight: 600
-    letterSpacing: "-0.025em"
-    fontVariation: "'SOFT' 50"
+    fontFamily: "Lilita One, system-ui, sans-serif"
+    fontSize: "1.5rem"
+    fontWeight: 400
+    lineHeight: 1.33
+  sticker-name:
+    fontFamily: "Lilita One, system-ui, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 400
+    lineHeight: 1.25
   body:
     fontFamily: "Inter, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
+    lineHeight: 1.5
+  body-lead:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 400
     lineHeight: 1.625
   label:
     fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "0.875rem"
-    fontWeight: 600
-    lineHeight: 1.43
-  label-small:
-    fontFamily: "Inter, system-ui, sans-serif"
     fontSize: "0.75rem"
     fontWeight: 600
     lineHeight: 1.33
-  caption:
-    fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "0.75rem"
-    fontWeight: 400
-    lineHeight: 1.33
-    fontFeature: "'tnum'"
-  caption-compact:
-    fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "0.6875rem"
-    fontWeight: 400
 rounded:
-  art: "8px"
-  face: "12px"
-  card: "16px"
-  card-large: "24px"
   pill: "9999px"
+  tab: "12px"
+  sticker-xs: "12px"
+  sticker-sm: "18px"
+  slot: "22px"
+  page: "26px"
 spacing:
-  xs: "4px"
-  sm: "8px"
-  md: "16px"
-  lg: "24px"
-  xl: "40px"
+  slot-inset: "6px"
+  gutter: "20px"
+  page-pad: "24px"
+  sheet-pad: "40px"
+  page-gap: "40px"
 components:
-  type-badge:
-    backgroundColor: "{colors.type-fire-soft}"
-    textColor: "{colors.type-fire-ink}"
-    typography: "{typography.label-small}"
-    rounded: "{rounded.pill}"
-    padding: "2px 10px"
-  filter-chip:
-    backgroundColor: "rgb(255 255 255 / 0.6)"
-    textColor: "{colors.type-normal-ink}"
-    typography: "{typography.label}"
-    rounded: "{rounded.pill}"
-    padding: "6px 12px"
-  filter-chip-hover:
-    backgroundColor: "{colors.sleeve-white}"
-  filter-chip-active-all:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.sleeve-white}"
-  filter-chip-active-type:
-    backgroundColor: "{colors.type-psychic-soft}"
-    textColor: "{colors.type-psychic-ink}"
-  search-input:
-    backgroundColor: "{colors.sleeve-white}"
-    textColor: "{colors.ink}"
-    typography: "{typography.body}"
-    rounded: "{rounded.face}"
-    padding: "12px 16px 12px 48px"
-  card-face:
-    backgroundColor: "{colors.card-cream}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.face}"
+  album-page:
+    backgroundColor: "{colors.album-page}"
+    textColor: "{colors.board-navy}"
+    rounded: "{rounded.page}"
+  album-page-band:
+    backgroundColor: "{colors.sunflower}"
+    textColor: "{colors.board-navy}"
+    typography: "{typography.title}"
+    padding: "12px 28px"
+  sticker-sm:
+    backgroundColor: "{colors.sticker-white}"
+    textColor: "{colors.board-navy}"
+    typography: "{typography.sticker-name}"
+    rounded: "{rounded.sticker-sm}"
+    padding: "6px"
+  sticker-lg:
+    backgroundColor: "{colors.sticker-white}"
+    textColor: "{colors.board-navy}"
+    rounded: "{rounded.page}"
     padding: "10px"
-  card-face-large:
-    backgroundColor: "{colors.card-cream}"
-    rounded: "{rounded.card}"
-    padding: "16px"
-  rarity-label:
-    backgroundColor: "{colors.gold-light}"
-    textColor: "{colors.gold-ink}"
-    typography: "{typography.label-small}"
+  sticker-xs:
+    backgroundColor: "{colors.sticker-white}"
+    textColor: "{colors.board-navy}"
+    rounded: "{rounded.sticker-xs}"
+    padding: "4px"
+  number-chip:
+    backgroundColor: "{colors.sticker-white}"
+    textColor: "{colors.board-navy}"
     rounded: "{rounded.pill}"
     padding: "2px 8px"
-  info-sheet:
-    backgroundColor: "{colors.sleeve-white}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.card}"
-    padding: "40px"
-  cry-button:
-    backgroundColor: "{colors.track-stone}"
-    textColor: "{colors.type-normal-ink}"
+  type-badge:
+    backgroundColor: "{colors.type-fire-ink}"
+    textColor: "{colors.sticker-white}"
     typography: "{typography.label}"
     rounded: "{rounded.pill}"
-    padding: "4px 12px"
-  cry-button-hover:
-    backgroundColor: "{colors.rule-line}"
-  button-primary:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.sleeve-white}"
-    typography: "{typography.label}"
-    rounded: "{rounded.art}"
-    padding: "10px 20px"
-  button-primary-hover:
-    backgroundColor: "{colors.ink-soft}"
-  stat-track:
-    backgroundColor: "{colors.track-stone}"
+    padding: "2px 10px"
+  divider-tab:
+    backgroundColor: "{colors.type-fire-soft}"
+    textColor: "{colors.type-fire-ink}"
+    rounded: "{rounded.tab}"
+    padding: "8px 10px"
+  divider-tab-active:
+    backgroundColor: "{colors.type-fire-ink}"
+    textColor: "{colors.sticker-white}"
+    rounded: "{rounded.tab}"
+    padding: "8px 10px 12px"
+  divider-tab-all-active:
+    backgroundColor: "{colors.sunflower}"
+    textColor: "{colors.board-navy}"
+    rounded: "{rounded.tab}"
+  search-field:
+    backgroundColor: "{colors.sticker-white}"
+    textColor: "{colors.board-navy}"
     rounded: "{rounded.pill}"
-    height: "8px"
+    height: "48px"
+    padding: "0 20px 0 48px"
+  button-sun:
+    backgroundColor: "{colors.sunflower}"
+    textColor: "{colors.board-navy}"
+    typography: "{typography.label}"
+    rounded: "{rounded.pill}"
+    padding: "6px 14px"
+  button-sun-hover:
+    backgroundColor: "{colors.sunflower-bright}"
+  board-pill:
+    textColor: "{colors.sticker-white}"
+    rounded: "{rounded.pill}"
+    padding: "8px 16px"
 ---
 
 # Design System: Pokédex
 
 ## Overview
 
-**Creative North Star: "The Collector's Binder"**
+**Creative North Star: "The Playground Sticker Album"**
 
-The site is a cherished collection, not a database. Every Pokémon is a card you would slide into a sleeve: a type-coloured frame, a cream face, an art window printed with halftone dots, and a foil that wakes up when you reach for it. The home page is a binder spread of those cards; the detail page lifts one card out and lays it beside its information sheet, and the evolution chain is a row of smaller cards from the same set.
+The Pokédex is a sticker album you would have traded at school: a royal-blue album board printed with small white sparkles, bright white album pages with a sunflower header band and a red page number, and on every page a grid of dashed, numbered slots, each holding one gloss die-cut sticker. Every Pokémon is a sticker card with a thick white die-cut edge, its artwork on a type-coloured Ben-Day dot print, its name in chunky printed lettering on the type's pale tint. Legendary and mythical Pokémon earn silver holo foil instead of white.
 
-The mood is nostalgic and crafted. It should feel like childhood card collecting, made with care, without borrowing any official card design. Warmth comes from a late-afternoon orange-to-rose backdrop with a fine paper grain; craft comes from physical details (frames, halftone, foil, tilt) that reward a second look. Everything that isn't a card stays quiet so the cards carry the colour.
+The world is tactile and a little playful but always legible. Stickers sit slightly askew in their slots, peel up at the top-right corner under the pointer to show the printed slot beneath, and grow out of the album into their own page when clicked. The album shows one page of 12 stickers at a time, with the pages still to come stacked beneath it, and turns like a real album: the page lifts from its left edge and swings away. Everything that is printed (names, numbers, headings, measurements) is set in Lilita One; everything that is read (entries, labels, controls) is set in Inter.
 
-Density is generous on the binder page (cards breathe at 12–24px gaps) and focused on detail pages (one large card, one sheet). Motion is reserved for moments that feel physical: a card tilting toward your hand, a card growing out of the binder into its own page.
+It refuses the white database grid with badges on soft grey, and it refuses the official trading card game layout: these are stickers in an album, not cards in a game.
 
 **Key Characteristics:**
-- Original trading cards are the core unit of the interface, at three sizes.
-- Type colour is the only saturated colour system; the chrome around it is warm neutrals.
-- Soft serif (Fraunces) for names and headings, Inter for everything you read or operate.
-- Physical texture: paper grain, halftone dots, reverse-holo foil.
-- Motion that behaves like handling a card, switched off for reduced-motion users.
+- Royal-blue sparkle board as the only backdrop; white album pages float on it.
+- Sunflower header band on every album page and info sheet; red page numbers at the foot.
+- Dashed printed slots, each captioned with its dex number.
+- Gloss die-cut stickers: white edge, Ben-Day dot print behind the art, gloss sheen, corner peel on hover.
+- Silver holo foil reserved for legendary and mythical Pokémon.
+- Lilita One for print, Inter for reading.
 
 ## Colors
 
-A warm sunset backdrop, quiet stone and cream neutrals, and one saturated system: eighteen paired type colours.
+A saturated primary-school palette: one royal blue board, one white page, sunflower and cherry as printed accents, and eighteen type inks that carry every Pokémon's identity.
 
 ### Primary
-- **Sunset Apricot → Sunset Rose** (`sunset-apricot` to `sunset-rose`): the page backdrop, a 120° gradient behind everything, with a white top-left glow, a `binder-glow` pink glow bottom-right and a 7% paper grain on top. It is the "table" the binder rests on; it never appears inside a card.
+- **Album Board Blue** (#1b3a8c): the board behind everything, overlaid with the sparkle pattern (white four-point stars and dots at 10–16% opacity, 96px tile) and a soft white radial glow at the top. Also the colour of the search icon and, at reduced opacity, every printed line on a page (slot outlines at 22%, dashed rules at 20%, slot captions at 80%).
+- **Board Navy** (#12296a): the print ink. All body and heading text on album pages, sticker names, number chips, the keyline round the album title, and the focus ring inside album pages.
 
 ### Secondary
-- **The Type Palette** (`type-*-soft` / `type-*-ink`): each of the 18 Pokémon types owns a pale tint and a deep ink from the same hue. Tints fill card art windows, detail-page card stands and badges; inks are text on those tints. Each type also owns a frame gradient (light tint to deep tone, top-left to bottom-right) used for card frames and stat bars, for example fire runs amber to red and water runs sky to deep blue. Dual-type Pokémon take their frame and tint from the first type only.
+- **Sunflower** (#f6c21c): album page header bands, the album title fill, primary action buttons, the active "All types" tab, text selection, and the focus ring on the board. Navy on sunflower measures 8.16:1; sunflower on the board 6.23:1.
+- **Sunflower Bright** (#ffd447): hover state of sunflower buttons only.
 
 ### Tertiary
-- **Collector's Gold** (`gold-light`, `gold-mid`, `gold-deep`, `gold-ink`): reserved for legendary and mythical Pokémon. Gold replaces the type frame and fills the "Legendary"/"Mythical" label.
+- **Cherry** (#c8102e): the printed page number at the foot of each album page (5.73:1 on the page). Nothing else.
 
 ### Neutral
-- **Card Cream** (`card-cream`, Tailwind `bg-card-cream`): every card face. Never pure white, so cards read as printed card stock against the white information sheet.
-- **Sleeve White** (`sleeve-white`): the detail page's information sheet, the search field and hovered filter chips.
-- **Ink** (`ink`): headings, names, primary text and the dark "All types" chip.
-- **Ink Soft / Muted / Quiet** (`ink-soft`, `ink-muted`, `ink-quiet`): Pokédex entries, labels and species lines, then dex numbers and placeholder text.
-- **Ember Ink** (`ember-ink`, Tailwind `text-ember-ink/80`): any text sitting directly on the sunset backdrop (subtitle, back link, previous/next), tinted from the backdrop instead of grey.
-- **Rule Line / Track Stone** (`rule-line`, `track-stone`): dividers on the sheet and empty stat-bar tracks.
-- **Selection Blush** (`selection-blush` with `selection-ink`): text selection.
+- **Album Page White** (#fbfcff): the album page and info sheet surface.
+- **Sticker White** (#ffffff): the die-cut sticker edge, number chips, the search field, and white text on the board and on type inks.
+
+### Type inks
+Each of the eighteen types has a pale **soft** tint (`type-*-soft`, the sticker's text panel and the resting divider tab) and a dark **ink** (`type-*-ink`, Tailwind 800, 900 for rock) used for type badges, active divider tabs, stat bars and type-coloured text. White on every ink measures at least 6.85:1 (electric is the lowest). Two further type shades live only in the type table and are not text colours: a mid **bar** shade (the share-image sticker print) and a two-stop **frame** gradient (the sticker's art panel, e.g. amber-300 to red-500 for fire).
 
 ### Named Rules
-**The One Saturated System Rule.** Saturated colour comes only from the type palette and Collector's Gold. Chrome (search, chips, links, buttons) stays neutral or translucent white.
+**The Printed Ink Rule.** White text on a type colour always sits on the type's ink, never on its bar or frame shade. The lighter shades are art, not text grounds.
 
-**The Gold Is Earned Rule.** Gold appears only on Pokémon the data marks legendary or mythical. Never use it for decoration, emphasis or a "featured" card.
-
-**The Ink On Tint Rule.** Text on a type tint always uses that type's ink, never grey or black.
+**The One Red Rule.** Cherry prints page numbers and nothing else. Errors, emphasis and links stay navy.
 
 ## Typography
 
-**Display Font:** Fraunces (with Georgia, serif), self-hosted from `src/app/fonts/`: latin, optical-size axis kept, weights 500–600, soft-corner axis fixed at 50 (66 KB)
+**Display Font:** Lilita One 400 (with system-ui, sans-serif), loaded through `next/font` as `--font-display`
 **Body Font:** Inter (with system-ui, sans-serif)
 
-**Character:** Fraunces brings the warmth of an old field guide or card-set title, softened so it never turns stiff; Inter keeps every number, label and control crisp. The serif is for names; the sans is for everything else.
+**Character:** Lilita One is chunky, rounded and printed, like album lettering and sticker names; Inter is the quiet reading voice for entries, labels and controls. Numbers in both faces use tabular figures.
 
 ### Hierarchy
-- **Display** (600, 72px desktop / 48px mobile, line-height 1, −0.025em): the "Pokédex" title on the binder page only.
-- **Headline** (600, 48px desktop / 36px mobile, line-height 1): the Pokémon's name on its detail page, followed by its dex number in Ink Quiet at medium weight.
-- **Title** (600, 20px): section headings on the sheet ("Base stats", "Evolution").
-- **Card Name** (600, 18px desktop / 15px on two-column mobile, 24px on the large card, 14px on mini cards): names inside cards.
-- **Body** (400, 16px, line-height 1.625, max 65ch): Pokédex entries and general copy.
-- **Label** (600, 14px): chips, buttons, the cry button, large badges.
-- **Label Small** (600, 12px): type badges and the rarity label on cards.
-- **Caption** (400, 12px; 11px on mobile cards, 14px on the large card; tabular figures for numbers): dex numbers, species lines, the card's "Total".
+- **Display** (Lilita One 400, 3.75rem rising to 6rem at 640px, line-height 1): the album title only, printed in sunflower inside a navy keyline (0.12em stroke painted under the fill) with a soft navy drop.
+- **Headline** (Lilita One 400, 2.25rem rising to 3.75rem, line-height 1.1): the Pokémon name on its info sheet band, with the dex number beside it one step smaller.
+- **Title** (Lilita One 400, 1.5rem rising to 1.875rem): album page band titles and info sheet section headings ("Base stats", "Evolution"); the band's range ("#001 – #012") sits beside it at 1.125–1.25rem. Measurements ("1.7 m") use this face at 1.5rem.
+- **Sticker name** (Lilita One 400, 1.0625rem rising to 1.25rem; 1.875rem on the large sticker; 1rem on mini stickers, line-height 1.25): the name printed on each sticker's text panel.
+- **Body** (Inter 400, 1rem, line-height 1.5): page copy, empty and error messages.
+- **Body lead** (Inter 400, 1.125rem, line-height 1.625, max 65ch): the Pokédex entry on the info sheet.
+- **Label** (Inter 600, 0.75rem; 0.8125rem on divider tabs; 0.875rem on buttons and the large sticker's badges): type badges, divider tabs, buttons, stat names (Inter 400 at 0.875rem in navy at 80%).
 
 ### Named Rules
-**The Names In Serif Rule.** Fraunces is used for Pokémon names and section headings, and for nothing operational. Buttons, chips, numbers and data stay in Inter.
+**The Print and Read Rule.** If it would be printed on the album (a name, a number, a heading, a measurement, a page number) it is Lilita One. If it is read or operated (an entry, a label, a button, a field) it is Inter.
 
-**The Tabular Numbers Rule.** Every dex number, stat and total uses tabular figures so columns and card corners align.
+**The Six-Rem Ceiling.** Display type never exceeds 6rem.
 
 ## Layout
 
-A single centred column, max 1152px wide, with 16px side margins (24px from 640px). Pages have 40px of top and bottom padding (56px from 1024px).
+A single centred column (max 1152px, 16px side padding, 24px from 640px; 40px top padding, 56px from 1024px). The album title and sticker count sit centred on the board above a 448px search field; the divider tabs run along the top edge of the first page, scrolling horizontally on narrow screens and centred from 1280px.
 
-- **Binder page:** title, search, then type chips, then the card grid. The grid has 2 columns on phones (12px column gap, 20px row gap), 3 from 640px and 4 from 1024px (24px gaps). On phones the type chips become one sideways-scrolling row; from 640px they wrap and centre.
-- **Detail page:** a back link, then one information sheet. From 768px the sheet splits into two equal halves: a type-tinted halftone stand holding the large card (max 320px wide) and the information column. The evolution row spans both halves beneath. On phones everything stacks and the evolution stages run top to bottom with down chevrons. Previous/next links sit under the sheet.
-- **Narrow cards:** at 320px a grid card is about 140px wide. The header, species row and footer wrap instead of truncating: the dex number drops under a long name, the rarity label under the species, a second type badge under the first. Names are never cut off.
-- **Touch:** on coarse pointers (`coarse:` variant in Tailwind) chips, the cry button and previous/next links grow to a 44px minimum height; the back link carries a 44px tall hit area.
-- **Rhythm:** tight inside groups (4–8px), generous between groups (24–40px), with more space above a section heading than below it.
+The album shows one page of 12 slots at a time (`PAGE_SIZE` in `src/lib/pokemon.js`), with up to two sheets of the pages still to come peeking 7px and 14px below it; the last page has none. The slot grid is 2 columns on phones (8px column gap, 16px row gap, 12px page padding), 3 columns from 640px and 4 from 1024px (20px gaps, 24px page padding). A search or type filter reopens the album at page 1 of its matches, titled with the type or "Search results" and paged the same way. The page is kept in the URL (`?page=`), and a detail page's back link returns to the album page that holds its sticker.
+
+The info sheet is one album page: a sunflower band with the name and number, then two columns from 768px (the large sticker in its slot on the left, divided by a 2px dashed rule from the entry, measurements and base stats on the right), then the evolution line full width under another dashed rule. Previous and next links sit on the board below.
+
+Touch targets are at least 44px on coarse pointers. No horizontal overflow at 320, 390 or 1440px; text survives 200% zoom.
+
+### Named Rules
+**The Album Page Rule.** Content lives on white album pages; the board holds only the title, the search, the back link and page-to-page navigation. Stickers are never placed loose on the board in the site (share images are the one exception).
 
 ## Elevation & Depth
 
-Depth is physical and warm. Shadows are tinted with deep rose rather than grey, so they read as cards lying on the sunset backdrop. Cards are the only lifted objects; the chrome is flat or nearly flat.
+Depth is physical paper, not interface chrome. Album pages float on the board with one soft, low shadow; stickers are stuck down with a shadow that follows their die-cut outline; on hover a sticker lifts, straightens and peels. Every shadow is soft and navy-tinted. Nothing uses a hard offset shadow.
 
 ### Shadow Vocabulary
-- **Card at rest** (`box-shadow: 0 10px 15px -3px rgb(76 5 25 / 0.2), 0 4px 6px -4px rgb(76 5 25 / 0.2)`): every trading card.
-- **Card in hand** (`box-shadow: 0 20px 40px -12px rgb(76 5 25 / 0.35)`): a card under the pointer while it tilts.
-- **Sheet** (`box-shadow: 0 20px 25px -5px rgb(136 19 55 / 0.15), 0 8px 10px -6px rgb(136 19 55 / 0.15)`): the detail page's information sheet.
-- **Field** (`box-shadow: 0 1px 2px 0 rgb(136 19 55 / 0.1)`): the search input.
-- **Art window inset** (`box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 0.1)`): the recessed art window inside each card.
+- **Album page** (`box-shadow: 0 24px 40px -24px rgb(0 0 0 / 0.55)`): every album page, info sheet and state card.
+- **Search field** (`box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.5)`, deepening to `0 14px 28px -12px rgb(0 0 0 / 0.6)` on focus): the search field on the board. It has a board-blue caret, its own navy clear button (replacing the browser's) while it holds text, and a `/` key cap while empty; `/` anywhere on the album focuses it.
+- **Sticker at rest** (`filter: drop-shadow(0 1px 1px rgb(18 41 106 / 0.25)) drop-shadow(0 6px 7px rgb(18 41 106 / 0.26))`): follows the sticker's cut outline, including the peeled corner.
+- **Sticker lifted** (`filter: drop-shadow(0 2px 2px rgb(18 41 106 / 0.2)) drop-shadow(0 16px 16px rgb(18 41 106 / 0.34))`): on hover, with a 6px rise.
+- **Artwork** (`drop-shadow(0 6px 8px rgb(18 41 106 / 0.3))`): the Pokémon art on its print.
+- **Album title** (`text-shadow: 0 0.08em 0.18em rgb(8 20 60 / 0.45)`).
 
 ### Named Rules
-**The Cards Lift, Chrome Stays Flat Rule.** Only cards and the information sheet cast shadows. Chips, badges, buttons and links never do.
+**The Stuck-Down Rule.** Shadows describe paper resting on paper: soft, navy-tinted, offset only downward. A sticker gains depth by lifting off its slot, never by a hard offset block.
 
 ## Shapes
 
-Rounded rectangles throughout, nested from outer to inner: a card frame is 16px (24px on the large card, 12px on mini cards), its cream face 12px (16px large, 8px mini), and its art window 8px. Badges, chips, the cry button and stat bars are full pills. The information sheet is 16px. Halftone dots (1px dots on a 9px grid at 7% black) are the one recurring pattern, used only in art windows and the detail-page card stand.
+Everything is rounded like die-cut paper. Album pages and the large sticker use 26px corners; slots 22px; small stickers 18px with a 13px inner face; mini stickers 12px with an 8px face; divider tabs round only their top corners (12px); badges, chips, buttons and the search field are full pills. A sticker's face radius is always smaller than its edge radius so the white die-cut border reads evenly.
+
+Lines on a page are printed, not ruled: 2px dashed navy at 20–22% (slot outlines, column and section dividers, the stat bar track).
+
+### Named Rules
+**The Die-Cut Rule.** Every sticker is a rounded face inside a white (or foil) edge of 4–10px. No square corners, no thin hairline borders.
 
 ## Components
 
-### Trading Card (signature component)
-Tactile collectibles: a card you want to pick up.
-- **Anatomy:** gradient frame (type frame, or Collector's Gold if rare), then a cream face holding: the name in Fraunces and the dex number top-right; a recessed, halftone art window in the type tint; the species line (with a gold rarity label if rare); and a footer with type badges and "Total" base stats.
-- **Sizes:** small for the binder grid; large on the detail stand (bigger padding and type); mini in the evolution row (no number, species or total).
-- **Hover:** tilts up to ±7° toward the pointer in 3D (transform eases with a 500ms expo-out curve and follows the pointer at 120ms), lifts to the "card in hand" shadow, shows a soft glare that follows the pointer, and reveals a rainbow reverse-holo foil behind the artwork at 45% (colour multiplied, so the Pokémon itself stays crisp). Rare cards keep the foil at 20% even at rest.
-- **Navigation:** clicking a card morphs it into the large card on its detail page (420ms, expo-out, a brief 3px blur mid-flight). Evolution mini cards morph the same way. The current Pokémon's mini card is outlined in Ink and not a link.
-- **Reduced motion:** no tilt, no morph; foil and glare remain.
+### Sticker (signature)
+A gloss die-cut sticker card in three sizes: small in the album slot (6px edge), large on the info sheet (10px edge), mini in the evolution line (4px edge, name and badges only).
+- **Structure:** white edge; art panel with the type's frame gradient, a Ben-Day dot print (10px white dots at 40%, masked to fade in from the top) and the artwork; a number chip (white at 90%, navy Lilita, top-left); a text panel on the type's soft tint with the name, the species in navy at 80%, a rarity label, type badges and "Total" (hidden below 640px).
+- **Tilt:** each sticker rotates by `((id × 7) mod 5 − 2) × 0.6°` (−1.2° to 1.2°), the same every visit.
+- **Hover:** rises 6px, straightens to 0°, and the top-right corner peels back 1.6rem: the corner is masked away so the slot shows through, and a paper flap (pale grey-white gradient, darkest along the fold, 45% rounded tip) folds over it. A gloss glare sweeps across in 800ms; a soft sheen sits at the top-left at rest.
+- **Current:** in the evolution line the current Pokémon's mini sticker is not a link and carries a 3px navy outline offset 4px.
+- **Morph:** clicking a sticker morphs it into the large sticker on the info sheet through a shared view transition (420ms, with a 3px blur at 30%).
 
-### Type Badges
-- **Style:** pill, type tint background, type ink text, capitalised type name. Small (12px) on cards; medium (14px) on the large card and the sheet.
+### Foil (rarity)
+Legendary and mythical stickers replace the white edge with silver holo foil (a pastel rainbow layer at 60% over a silver gradient) that drifts on a 6s alternating loop, and carry a silver foil pill reading "Legendary" or "Mythical" in navy.
 
-### Chips (type filter)
-- **Unselected:** 60% white over the backdrop, dark stone text (the Normal type's ink), a small dot in the type's deep tone; full white on hover.
-- **Selected:** a type chip takes its tint and ink with a 2px inset ring in the ink colour; "All types" turns solid Ink with white text. Single-select; clicking the selected type clears it.
+**The Foil-Is-Earned Rule.** Foil marks real rarity from the species data and nothing else: never decoration, never a hover effect.
+
+### Slots
+A dashed 2px outline (navy at 22%, 22px corners) that every sticker sits in, captioned below with the dex number in Lilita (navy at 80%, 5.82:1). A second copy of the number is printed under the sticker's top-right corner, hidden until the corner peels. Empty, not-found and error states show an empty slot.
+
+### Album pages
+White page (26px corners, album page shadow) with a sunflower header band (title left, range right, both Lilita) and a footer of page-turn controls: a sunflower "Previous page" pill, the cherry page number between en dashes, and a "Next page" pill (labels shorten to "Previous"/"Next" below 640px; an unavailable direction stays in place, invisible, so the number stays centred). Pages also turn with ← → on the keyboard (hinted below the album on fine pointers) and a sideways swipe on touch.
+
+### Page turn (signature)
+Turning is a React transition tagged `page-forward` or `page-back`, mapped to the view-transition classes `flip-forward` and `flip-back` (globals.css). Forward: the old page rotates from 0 to -90deg about its left edge under 3200px perspective, darkening to 72% brightness, uncovering the new page, which brightens from 80%. Back: the same in reverse, the previous page laying itself down over the current one. 640ms. Turning from the footer first scrolls the page top into view. The neighbouring pages' artwork is preloaded so a turned-to page lands fully printed. Reduced motion: the page changes instantly.
+
+### Chips and badges
+- **Type badge:** full pill, Inter 600, white on the type's ink, type name capitalised.
+- **Number chip:** white pill on the art, navy Lilita with tabular figures.
+- **Rarity label:** silver foil pill, navy Inter 600.
+
+### Key hint
+"← → to turn pages" under the album and "← → to browse" centred between the previous/next links on detail pages (`KeyHint`), shown only on fine pointers from 640px (home) and 768px (detail). Two 28px key caps (white at 10% on the board, 1px white-40% border with a 3px lip at the bottom) carry drawn arrow icons, not text glyphs, followed by the action in Inter 0.875rem at white 80%. While ← or → is held the matching cap presses in: the lip thins to 1px, the cap drops 1px (not under reduced motion) and lightens to white 30%. Screen readers hear "Left arrow Right arrow to …".
+
+### Divider tabs (type filter)
+A row of tabs along the album's top edge with 2px gaps, top corners rounded 12px, inset 20px from each end (36px on phones) so the end tabs stand on the page's flat edge, not its rounded corner. Height changes only at the top so every label shares one baseline: at rest a tab is 8px top padding in its type's soft tint with ink text; hover raises it 2px; active stands 12px and prints it in the type's ink with white text (44px and 50px tall on touch). On narrow screens the strip scrolls sideways without a scrollbar and opens scrolled to the chosen tab. "All types" is white at rest and sunflower when active. Tabs are toggle buttons (`aria-pressed`); a second press clears the filter.
 
 ### Inputs / Fields
-- **Search:** white, 12px radius, no border, the field shadow, a 20px magnifier icon inset left. Focus shows a 2px Ink outline offset 2px.
-
-### Navigation
-- **Back link and previous/next:** Ember Ink text with a 16px chevron, no underline, darkening to Ink on hover; previous/next also get a 40% white wash on hover. A small "← → to browse" hint with key caps sits between them from 768px.
+- **Search:** a white 48px pill on the board with a navy magnifier drawn inline at the left, navy text, placeholder navy at 70% (5.40:1, the lowest text pair in the system), album search shadow.
+- **Focus:** the global focus ring (3px sunflower, 3px offset on the board; navy inside album pages: 6.23:1 and 13.2:1).
 
 ### Buttons
-- **Primary (error page "Try again"):** solid Ink, white label, 8px radius; softens to Ink Soft on hover.
-- **Cry button:** Track Stone pill with a speaker icon and "Play cry"; Rule Line on hover.
+- **Sunflower button:** full pill, sunflower with navy Inter 600 (0.875rem), hover to sunflower bright. Used for "Play cry" (with an inline speaker icon) and "Try again".
+- **Text button:** navy Inter 600, underlined 4px below ("Clear filters").
 
-### Stat Bars
-- **Style:** 8px pill track in Track Stone, filled with the type's frame gradient, scaled against a maximum of 255. Value in tabular figures to the left.
+### Navigation
+- **Back link:** white at 85% Inter 600 on the board with an inline chevron; hover to white.
+- **Previous / next:** pills of white at 10% (20% on hover) on the board, white text, dex number then name, chevron on the outer side; keyboard arrows also browse, hinted between them from 768px with key caps.
+
+### Stat bars
+A dashed pill track (2px, navy at 20%) holding a bar in the type's ink overprinted with the Ben-Day dots, scaled against the maximum base stat of 255.
+
+### Share images
+Generated by `next/og`: the board as a radial gradient (#2f55b5 to the board blue to navy), the name or title in sunflower Lilita, species in white Inter 500, type pills, and sticker cards (white edge, number chip, the type's bar shade with dots behind the art, name on the soft tint, soft navy shadow, small rotation). OgSticker resolves the type's Tailwind classes to hex from Tailwind's own palette rather than relying on `next/og` to read them.
+
+### Motion
+One ease-out curve throughout (`cubic-bezier(0.16, 1, 0.3, 1)`): 380ms for lift and tilt, 420ms for the peel and the morph, 640ms for a page turn, 800ms for the glare. With reduced motion, transitions and the foil loop stop, hover no longer moves the sticker, and view transitions are instant.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** present every Pokémon as a Trading Card, with the frame and tint from its first type.
-- **Do** keep card faces Card Cream (#fffaf3) and the information sheet Sleeve White, so the card reads as printed stock.
-- **Do** tint text that sits on the backdrop with Ember Ink at 80%, never grey.
-- **Do** use tabular figures for every number.
-- **Do** give every focusable element the 2px Ink outline at a 4px offset, and keep reduced-motion users free of tilt and morph.
-- **Do** let card text wrap rather than truncate, and give touch controls a 44px target with `coarse:min-h-11`.
-- **Do** name each card's view transition `card-<id>` and keep that name unique on the page.
+- **Do** put every Pokémon in a numbered slot on a white album page, as a sticker with a white (or foil) die-cut edge.
+- **Do** use Lilita One for everything printed (names, numbers, headings, measurements) and Inter for everything read or operated.
+- **Do** print white text on type colours only on the type's ink (at least 6.85:1).
+- **Do** keep sunflower for header bands, primary buttons, the active "All types" tab, the title and the focus ring on the board; keep cherry for page numbers.
+- **Do** draw page lines as 2px dashed navy at 20–22%.
+- **Do** keep shadows soft and navy-tinted, and let depth come from stickers lifting off their slots.
+- **Do** use real PokeAPI data only, and derive counts from the data rather than writing 151.
+- **Do** meet WCAG 2.2 AA: text at least 4.5:1, a visible focus ring (sunflower on the board, navy on pages), touch targets at least 44px on coarse pointers, and reduced-motion fallbacks for tilt, peel, foil and morph.
+- **Do** draw icons as inline SVG strokes in currentColor.
 
 ### Don't:
-- **Don't** copy the official Pokémon Trading Card Game layout: no HP corner, energy symbols, attack boxes or weakness rows.
-- **Don't** use Collector's Gold for anything but legendary and mythical Pokémon.
-- **Don't** introduce a second saturated colour system for chrome; buttons, chips and links stay neutral.
-- **Don't** put foil over the artwork itself; it lives behind the Pokémon so the art stays crisp.
-- **Don't** add shadows to chips, badges or buttons.
-- **Don't** set controls, numbers or data in Fraunces.
+- **Don't** use official Pokémon logos; this is an unofficial fan project.
+- **Don't** copy the official trading card layout: no HP, energy symbols, attack boxes or weakness rows.
+- **Don't** use rising-sun rays or radiating bursts behind anything.
+- **Don't** apply foil to anything that is not legendary or mythical.
+- **Don't** add eyebrow or kicker labels above headings.
+- **Don't** use unicode symbols or emoji as icons.
+- **Don't** use hard offset shadows.
+- **Don't** set display type larger than 6rem.
+- **Don't** place text on a type's bar or frame shade.
+- **Don't** put content loose on the board; it belongs on an album page.

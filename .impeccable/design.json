@@ -1,914 +1,757 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-27T15:59:34+00:00",
+  "generatedAt": "2026-12-27T16:28:18.128Z",
   "title": "Design System: Pokédex",
   "extensions": {
     "colorMeta": {
-      "sunset-apricot": {
+      "album-board": {
         "role": "primary",
-        "displayName": "Sunset Apricot",
-        "canonical": "#fdba74",
+        "displayName": "Album Board Blue",
+        "canonical": "#1b3a8c",
         "tonalRamp": [
-          "#270000",
-          "#471000",
-          "#693100",
-          "#8c5100",
-          "#b17329",
-          "#d6964f",
-          "#fdba74",
-          "#ffdf98"
+          "#030045",
+          "#031567",
+          "#193789",
+          "#3558ac",
+          "#557cd4",
+          "#78a1fd",
+          "#9dc8ff",
+          "#dcefff"
         ]
       },
-      "sunset-rose": {
+      "board-navy": {
         "role": "primary",
-        "displayName": "Sunset Rose",
-        "canonical": "#fda4af",
+        "displayName": "Board Navy",
+        "canonical": "#12296a",
         "tonalRamp": [
-          "#290002",
-          "#4c0017",
-          "#6f2433",
-          "#934551",
-          "#b86672",
-          "#df8894",
-          "#ffacb7",
-          "#ffd1dc"
+          "#01003b",
+          "#071b5b",
+          "#213a7d",
+          "#3d5a9f",
+          "#5e7ec6",
+          "#81a3ee",
+          "#a5c9ff",
+          "#dfefff"
         ]
       },
-      "binder-glow": {
-        "role": "primary",
-        "displayName": "Binder Glow",
-        "canonical": "#f472b6",
-        "tonalRamp": [
-          "#320015",
-          "#570031",
-          "#7d004f",
-          "#a4266f",
-          "#cb4c91",
-          "#f371b5",
-          "#ff95da",
-          "#ffbbff"
-        ]
-      },
-      "card-cream": {
+      "album-page": {
         "role": "neutral",
-        "displayName": "Card Cream",
-        "canonical": "#fffaf3",
+        "displayName": "Album Page White",
+        "canonical": "#fbfcff",
         "tonalRamp": [
-          "#0e0b07",
-          "#28241f",
-          "#45413c",
-          "#65615b",
-          "#86827b",
-          "#a9a49e",
-          "#cdc8c2",
-          "#f3eee7"
+          "#0a0b0d",
+          "#232426",
+          "#3f4042",
+          "#5d5d60",
+          "#7f8083",
+          "#a3a4a7",
+          "#c9cacd",
+          "#eeeeef"
         ]
       },
-      "sleeve-white": {
+      "sticker-white": {
         "role": "neutral",
-        "displayName": "Sleeve White",
+        "displayName": "Sticker White",
         "canonical": "#ffffff",
         "tonalRamp": [
           "#0b0b0b",
-          "#252525",
-          "#424242",
-          "#616161",
-          "#828282",
-          "#a5a5a5",
-          "#c9c9c9",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
           "#eeeeee"
         ]
       },
-      "ink": {
-        "role": "neutral",
-        "displayName": "Ink",
-        "canonical": "#1c1917",
+      "sunflower": {
+        "role": "secondary",
+        "displayName": "Sunflower",
+        "canonical": "#f6c21c",
         "tonalRamp": [
-          "#0d0b09",
-          "#272422",
-          "#45413f",
-          "#64605e",
-          "#85817f",
-          "#a8a4a1",
-          "#ccc8c5",
-          "#f2edeb"
+          "#240000",
+          "#431300",
+          "#633300",
+          "#845300",
+          "#a97700",
+          "#cf9c00",
+          "#f7c31e",
+          "#ffedbc"
         ]
       },
-      "ink-soft": {
-        "role": "neutral",
-        "displayName": "Ink Soft",
-        "canonical": "#44403c",
-        "tonalRamp": [
-          "#0e0a07",
-          "#282421",
-          "#45413d",
-          "#65605c",
-          "#86817d",
-          "#a9a49f",
-          "#cdc8c3",
-          "#f3ede8"
-        ]
-      },
-      "ink-muted": {
-        "role": "neutral",
-        "displayName": "Ink Muted",
-        "canonical": "#57534e",
-        "tonalRamp": [
-          "#0e0b07",
-          "#282420",
-          "#45413c",
-          "#65605b",
-          "#86827c",
-          "#a9a49f",
-          "#cdc8c2",
-          "#f2eee8"
-        ]
-      },
-      "ink-quiet": {
-        "role": "neutral",
-        "displayName": "Ink Quiet",
-        "canonical": "#78716c",
-        "tonalRamp": [
-          "#0f0a07",
-          "#2a2420",
-          "#47413c",
-          "#67605b",
-          "#88817c",
-          "#aba39e",
-          "#cfc7c2",
-          "#f5ede7"
-        ]
-      },
-      "rule-line": {
-        "role": "neutral",
-        "displayName": "Rule Line",
-        "canonical": "#e7e5e4",
-        "tonalRamp": [
-          "#0c0b0a",
-          "#262524",
-          "#434241",
-          "#626160",
-          "#848281",
-          "#a6a4a4",
-          "#cac9c8",
-          "#f0eeed"
-        ]
-      },
-      "track-stone": {
-        "role": "neutral",
-        "displayName": "Track Stone",
-        "canonical": "#f5f5f4",
-        "tonalRamp": [
-          "#0b0b0b",
-          "#252524",
-          "#424241",
-          "#616160",
-          "#828281",
-          "#a5a5a4",
-          "#c9c9c8",
-          "#eeeeed"
-        ]
-      },
-      "ember-ink": {
-        "role": "neutral",
-        "displayName": "Ember Ink",
-        "canonical": "#431407",
+      "sunflower-bright": {
+        "role": "secondary",
+        "displayName": "Sunflower Bright",
+        "canonical": "#ffd447",
         "tonalRamp": [
           "#220000",
-          "#431407",
-          "#643224",
-          "#875142",
-          "#ab7262",
-          "#d09484",
-          "#f6b8a7",
-          "#ffddcb"
+          "#3f1800",
+          "#5e3700",
+          "#7e5600",
+          "#a37a00",
+          "#c99f00",
+          "#f0c634",
+          "#feeebf"
         ]
       },
-      "selection-blush": {
-        "role": "neutral",
-        "displayName": "Selection Blush",
-        "canonical": "#fecdd3",
-        "tonalRamp": [
-          "#1d0106",
-          "#3b181f",
-          "#5c353b",
-          "#7d545a",
-          "#a1757b",
-          "#c5979d",
-          "#ebbbc1",
-          "#ffe0e6"
-        ]
-      },
-      "selection-ink": {
-        "role": "neutral",
-        "displayName": "Selection Ink",
-        "canonical": "#4c0519",
-        "tonalRamp": [
-          "#280002",
-          "#4a0317",
-          "#6d2633",
-          "#914752",
-          "#b66872",
-          "#dc8a94",
-          "#ffaeb8",
-          "#ffd3dc"
-        ]
-      },
-      "gold-light": {
+      "cherry": {
         "role": "tertiary",
-        "displayName": "Collector's Gold, light",
-        "canonical": "#fef08a",
+        "displayName": "Cherry",
+        "canonical": "#c8102e",
         "tonalRamp": [
-          "#170700",
-          "#332300",
-          "#514200",
-          "#716200",
-          "#92840b",
-          "#b5a73f",
-          "#dacc66",
-          "#fff28c"
-        ]
-      },
-      "gold-mid": {
-        "role": "tertiary",
-        "displayName": "Collector's Gold",
-        "canonical": "#fbbf24",
-        "tonalRamp": [
-          "#270000",
-          "#471100",
-          "#693300",
-          "#8b5400",
-          "#af7600",
-          "#d49a00",
-          "#fbbf23",
-          "#ffe459"
-        ]
-      },
-      "gold-deep": {
-        "role": "tertiary",
-        "displayName": "Collector's Gold, deep",
-        "canonical": "#ca8a04",
-        "tonalRamp": [
-          "#280000",
-          "#490e00",
-          "#6b3000",
-          "#8e5100",
-          "#b27300",
-          "#d79723",
-          "#febb51",
-          "#ffe179"
-        ]
-      },
-      "gold-ink": {
-        "role": "tertiary",
-        "displayName": "Gold Ink",
-        "canonical": "#451a03",
-        "tonalRamp": [
-          "#210000",
-          "#411600",
-          "#62341e",
-          "#84533c",
-          "#a8745d",
-          "#cd977e",
-          "#f3bba1",
-          "#ffe0c5"
+          "#410000",
+          "#680000",
+          "#8f0000",
+          "#b6001f",
+          "#e13542",
+          "#ff6166",
+          "#ff8a8b",
+          "#ffd9d5"
         ]
       },
       "type-normal-soft": {
-        "role": "secondary",
-        "displayName": "Normal tint",
+        "role": "neutral",
+        "displayName": "Normal Tint",
         "canonical": "#f5f5f4",
         "tonalRamp": [
-          "#0b0b0b",
-          "#252524",
-          "#424241",
-          "#616160",
-          "#828281",
-          "#a5a5a4",
-          "#c9c9c8",
-          "#eeeeed"
+          "#1c1917",
+          "#292524",
+          "#44403c",
+          "#57534e",
+          "#78716c",
+          "#a8a29e",
+          "#e7e5e4",
+          "#f5f5f4"
         ]
       },
       "type-normal-ink": {
-        "role": "secondary",
-        "displayName": "Normal ink",
+        "role": "neutral",
+        "displayName": "Normal Ink",
         "canonical": "#292524",
         "tonalRamp": [
-          "#0e0a09",
-          "#282423",
-          "#454140",
-          "#65605f",
-          "#868180",
-          "#a9a4a2",
-          "#cdc8c6",
-          "#f3edec"
+          "#1c1917",
+          "#292524",
+          "#44403c",
+          "#57534e",
+          "#78716c",
+          "#a8a29e",
+          "#e7e5e4",
+          "#f5f5f4"
         ]
       },
       "type-fire-soft": {
-        "role": "secondary",
-        "displayName": "Fire tint",
+        "role": "neutral",
+        "displayName": "Fire Tint",
         "canonical": "#ffedd5",
         "tonalRamp": [
-          "#140800",
-          "#30220f",
-          "#4e3f2c",
-          "#6e5f4a",
-          "#90806a",
-          "#b3a28c",
-          "#d8c6af",
-          "#feecd4"
+          "#7c2d12",
+          "#9a3412",
+          "#c2410c",
+          "#ea580c",
+          "#f97316",
+          "#fb923c",
+          "#fed7aa",
+          "#ffedd5"
         ]
       },
       "type-fire-ink": {
-        "role": "secondary",
-        "displayName": "Fire ink",
+        "role": "neutral",
+        "displayName": "Fire Ink",
         "canonical": "#9a3412",
         "tonalRamp": [
-          "#320000",
-          "#570000",
-          "#7c1400",
-          "#a23b1b",
-          "#c85e3f",
-          "#f08261",
-          "#ffa684",
-          "#ffcba9"
+          "#7c2d12",
+          "#9a3412",
+          "#c2410c",
+          "#ea580c",
+          "#f97316",
+          "#fb923c",
+          "#fed7aa",
+          "#ffedd5"
         ]
       },
       "type-water-soft": {
-        "role": "secondary",
-        "displayName": "Water tint",
+        "role": "neutral",
+        "displayName": "Water Tint",
         "canonical": "#dbeafe",
         "tonalRamp": [
-          "#030b18",
-          "#1b2634",
-          "#374353",
-          "#566273",
-          "#768496",
-          "#98a6b9",
-          "#bccbde",
-          "#e1f0ff"
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#3b82f6",
+          "#60a5fa",
+          "#bfdbfe",
+          "#dbeafe"
         ]
       },
       "type-water-ink": {
-        "role": "secondary",
-        "displayName": "Water ink",
+        "role": "neutral",
+        "displayName": "Water Ink",
         "canonical": "#1e40af",
         "tonalRamp": [
-          "#0c0056",
-          "#05007b",
-          "#1431a0",
-          "#2f56c6",
-          "#4e7aed",
-          "#6e9eff",
-          "#91c3ff",
-          "#b4eaff"
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#3b82f6",
+          "#60a5fa",
+          "#bfdbfe",
+          "#dbeafe"
         ]
       },
       "type-electric-soft": {
-        "role": "secondary",
-        "displayName": "Electric tint",
+        "role": "neutral",
+        "displayName": "Electric Tint",
         "canonical": "#fef9c3",
         "tonalRamp": [
-          "#110b00",
-          "#2b2600",
-          "#494310",
-          "#686332",
-          "#8a8453",
-          "#aca774",
-          "#d1cc97",
-          "#f6f1bc"
+          "#713f12",
+          "#854d0e",
+          "#a16207",
+          "#ca8a04",
+          "#eab308",
+          "#facc15",
+          "#fef08a",
+          "#fef9c3"
         ]
       },
       "type-electric-ink": {
-        "role": "secondary",
-        "displayName": "Electric ink",
+        "role": "neutral",
+        "displayName": "Electric Ink",
         "canonical": "#854d0e",
         "tonalRamp": [
-          "#250000",
-          "#461200",
-          "#673200",
-          "#8a5215",
-          "#ae733c",
-          "#d4965f",
-          "#faba82",
-          "#ffdfa6"
+          "#713f12",
+          "#854d0e",
+          "#a16207",
+          "#ca8a04",
+          "#eab308",
+          "#facc15",
+          "#fef08a",
+          "#fef9c3"
         ]
       },
       "type-grass-soft": {
-        "role": "secondary",
-        "displayName": "Grass tint",
+        "role": "neutral",
+        "displayName": "Grass Tint",
         "canonical": "#dcfce7",
         "tonalRamp": [
-          "#001004",
-          "#112b1c",
-          "#2e4939",
-          "#4d6957",
-          "#6d8b78",
-          "#90ae9a",
-          "#b3d2be",
-          "#d8f8e3"
+          "#14532d",
+          "#166534",
+          "#15803d",
+          "#16a34a",
+          "#22c55e",
+          "#4ade80",
+          "#bbf7d0",
+          "#dcfce7"
         ]
       },
       "type-grass-ink": {
-        "role": "secondary",
-        "displayName": "Grass ink",
+        "role": "neutral",
+        "displayName": "Grass Ink",
         "canonical": "#166534",
         "tonalRamp": [
-          "#001500",
-          "#003203",
-          "#005121",
-          "#277240",
-          "#4b9561",
-          "#6fb982",
-          "#93dea5",
-          "#b8ffca"
+          "#14532d",
+          "#166534",
+          "#15803d",
+          "#16a34a",
+          "#22c55e",
+          "#4ade80",
+          "#bbf7d0",
+          "#dcfce7"
         ]
       },
       "type-ice-soft": {
-        "role": "secondary",
-        "displayName": "Ice tint",
+        "role": "neutral",
+        "displayName": "Ice Tint",
         "canonical": "#cffafe",
         "tonalRamp": [
-          "#001013",
-          "#012b2f",
-          "#22494d",
-          "#42696d",
-          "#638b8e",
-          "#85aeb2",
-          "#a8d2d6",
-          "#cdf8fc"
+          "#164e63",
+          "#155e75",
+          "#0e7490",
+          "#0891b2",
+          "#06b6d4",
+          "#22d3ee",
+          "#a5f3fc",
+          "#cffafe"
         ]
       },
       "type-ice-ink": {
-        "role": "secondary",
-        "displayName": "Ice ink",
+        "role": "neutral",
+        "displayName": "Ice Ink",
         "canonical": "#155e75",
         "tonalRamp": [
-          "#000f23",
-          "#002b40",
-          "#004a60",
-          "#256a82",
-          "#4a8ca5",
-          "#6db0c9",
-          "#91d5ef",
-          "#b6faff"
+          "#164e63",
+          "#155e75",
+          "#0e7490",
+          "#0891b2",
+          "#06b6d4",
+          "#22d3ee",
+          "#a5f3fc",
+          "#cffafe"
         ]
       },
       "type-fighting-soft": {
-        "role": "secondary",
-        "displayName": "Fighting tint",
+        "role": "neutral",
+        "displayName": "Fighting Tint",
         "canonical": "#fee2e2",
         "tonalRamp": [
-          "#160607",
-          "#331f1f",
-          "#513c3c",
-          "#725a5b",
-          "#947b7b",
-          "#b89e9e",
-          "#ddc2c2",
-          "#ffe7e7"
+          "#7f1d1d",
+          "#991b1b",
+          "#b91c1c",
+          "#dc2626",
+          "#ef4444",
+          "#f87171",
+          "#fecaca",
+          "#fee2e2"
         ]
       },
       "type-fighting-ink": {
-        "role": "secondary",
-        "displayName": "Fighting ink",
+        "role": "neutral",
+        "displayName": "Fighting Ink",
         "canonical": "#991b1b",
         "tonalRamp": [
-          "#370000",
-          "#5d0000",
-          "#830004",
-          "#aa2e2a",
-          "#d1534b",
-          "#fa786c",
-          "#ff9c8f",
-          "#ffc2b3"
+          "#7f1d1d",
+          "#991b1b",
+          "#b91c1c",
+          "#dc2626",
+          "#ef4444",
+          "#f87171",
+          "#fecaca",
+          "#fee2e2"
         ]
       },
       "type-poison-soft": {
-        "role": "secondary",
-        "displayName": "Poison tint",
+        "role": "neutral",
+        "displayName": "Poison Tint",
         "canonical": "#f3e8ff",
         "tonalRamp": [
-          "#0f0716",
-          "#292132",
-          "#473e50",
-          "#665d70",
-          "#877d92",
-          "#aaa0b5",
-          "#cfc4da",
-          "#f4e9ff"
+          "#581c87",
+          "#6b21a8",
+          "#7e22ce",
+          "#9333ea",
+          "#a855f7",
+          "#c084fc",
+          "#e9d5ff",
+          "#f3e8ff"
         ]
       },
       "type-poison-ink": {
-        "role": "secondary",
-        "displayName": "Poison ink",
+        "role": "neutral",
+        "displayName": "Poison Ink",
         "canonical": "#6b21a8",
         "tonalRamp": [
-          "#21004c",
-          "#3c0070",
-          "#5a0094",
-          "#7b35ba",
-          "#9d5be1",
-          "#c07fff",
-          "#e5a4ff",
-          "#ffcaff"
+          "#581c87",
+          "#6b21a8",
+          "#7e22ce",
+          "#9333ea",
+          "#a855f7",
+          "#c084fc",
+          "#e9d5ff",
+          "#f3e8ff"
         ]
       },
       "type-ground-soft": {
-        "role": "secondary",
-        "displayName": "Ground tint",
+        "role": "neutral",
+        "displayName": "Ground Tint",
         "canonical": "#fef3c7",
         "tonalRamp": [
-          "#130a00",
-          "#2e2400",
-          "#4b421b",
-          "#6b613a",
-          "#8d825a",
-          "#b0a57c",
-          "#d4ca9f",
-          "#faefc3"
+          "#78350f",
+          "#92400e",
+          "#b45309",
+          "#d97706",
+          "#f59e0b",
+          "#fbbf24",
+          "#fde68a",
+          "#fef3c7"
         ]
       },
       "type-ground-ink": {
-        "role": "secondary",
-        "displayName": "Ground ink",
+        "role": "neutral",
+        "displayName": "Ground Ink",
         "canonical": "#92400e",
         "tonalRamp": [
-          "#2d0000",
-          "#500000",
-          "#742400",
-          "#984616",
-          "#be683c",
-          "#e58b5f",
-          "#ffaf82",
-          "#ffd4a6"
+          "#78350f",
+          "#92400e",
+          "#b45309",
+          "#d97706",
+          "#f59e0b",
+          "#fbbf24",
+          "#fde68a",
+          "#fef3c7"
         ]
       },
       "type-flying-soft": {
-        "role": "secondary",
-        "displayName": "Flying tint",
+        "role": "neutral",
+        "displayName": "Flying Tint",
         "canonical": "#e0f2fe",
         "tonalRamp": [
-          "#020d14",
-          "#192730",
-          "#36444e",
-          "#54646e",
-          "#758590",
-          "#97a8b3",
-          "#bbccd8",
+          "#0c4a6e",
+          "#075985",
+          "#0369a1",
+          "#0284c7",
+          "#0ea5e9",
+          "#38bdf8",
+          "#bae6fd",
           "#e0f2fe"
         ]
       },
       "type-flying-ink": {
-        "role": "secondary",
-        "displayName": "Flying ink",
+        "role": "neutral",
+        "displayName": "Flying Ink",
         "canonical": "#075985",
         "tonalRamp": [
-          "#000830",
-          "#002750",
-          "#004771",
-          "#1e6794",
-          "#448ab8",
-          "#68adde",
-          "#8cd2ff",
-          "#b1f8ff"
+          "#0c4a6e",
+          "#075985",
+          "#0369a1",
+          "#0284c7",
+          "#0ea5e9",
+          "#38bdf8",
+          "#bae6fd",
+          "#e0f2fe"
         ]
       },
       "type-psychic-soft": {
-        "role": "secondary",
-        "displayName": "Psychic tint",
+        "role": "neutral",
+        "displayName": "Psychic Tint",
         "canonical": "#fae8ff",
         "tonalRamp": [
-          "#110615",
-          "#2d1f30",
-          "#4a3c4e",
-          "#6a5b6f",
-          "#8c7c90",
-          "#af9eb4",
-          "#d4c2d8",
-          "#f9e7fe"
+          "#701a75",
+          "#86198f",
+          "#a21caf",
+          "#c026d3",
+          "#d946ef",
+          "#e879f9",
+          "#f5d0fe",
+          "#fae8ff"
         ]
       },
       "type-psychic-ink": {
-        "role": "secondary",
-        "displayName": "Psychic ink",
+        "role": "neutral",
+        "displayName": "Psychic Ink",
         "canonical": "#86198f",
         "tonalRamp": [
-          "#2a0035",
-          "#4c0056",
-          "#6f0078",
-          "#93299c",
-          "#b850c1",
-          "#df74e7",
-          "#ff99ff",
-          "#ffbfff"
+          "#701a75",
+          "#86198f",
+          "#a21caf",
+          "#c026d3",
+          "#d946ef",
+          "#e879f9",
+          "#f5d0fe",
+          "#fae8ff"
         ]
       },
       "type-bug-soft": {
-        "role": "secondary",
-        "displayName": "Bug tint",
+        "role": "neutral",
+        "displayName": "Bug Tint",
         "canonical": "#ecfccb",
         "tonalRamp": [
-          "#070e00",
-          "#202a00",
-          "#3c471d",
-          "#5b673c",
-          "#7b895c",
-          "#9eac7e",
-          "#c1d1a1",
-          "#e6f6c6"
+          "#365314",
+          "#3f6212",
+          "#4d7c0f",
+          "#65a30d",
+          "#84cc16",
+          "#a3e635",
+          "#d9f99d",
+          "#ecfccb"
         ]
       },
       "type-bug-ink": {
-        "role": "secondary",
-        "displayName": "Bug ink",
+        "role": "neutral",
+        "displayName": "Bug Ink",
         "canonical": "#3f6212",
         "tonalRamp": [
-          "#001100",
-          "#0e2e00",
-          "#2b4d00",
-          "#4a6e21",
-          "#6a9044",
-          "#8cb467",
-          "#afd98a",
-          "#d4ffae"
+          "#365314",
+          "#3f6212",
+          "#4d7c0f",
+          "#65a30d",
+          "#84cc16",
+          "#a3e635",
+          "#d9f99d",
+          "#ecfccb"
         ]
       },
       "type-rock-soft": {
-        "role": "secondary",
-        "displayName": "Rock tint",
+        "role": "neutral",
+        "displayName": "Rock Tint",
         "canonical": "#fefce8",
         "tonalRamp": [
-          "#0d0b01",
-          "#272617",
-          "#454333",
-          "#646251",
-          "#858371",
-          "#a8a693",
-          "#cccab7",
-          "#f2f0dc"
+          "#713f12",
+          "#854d0e",
+          "#a16207",
+          "#ca8a04",
+          "#eab308",
+          "#facc15",
+          "#fef08a",
+          "#fef9c3"
         ]
       },
       "type-rock-ink": {
-        "role": "secondary",
-        "displayName": "Rock ink",
+        "role": "neutral",
+        "displayName": "Rock Ink",
         "canonical": "#713f12",
         "tonalRamp": [
-          "#230000",
-          "#431500",
-          "#643302",
-          "#875329",
-          "#ab744a",
-          "#d0976c",
-          "#f6bb8f",
-          "#ffe0b3"
+          "#713f12",
+          "#854d0e",
+          "#a16207",
+          "#ca8a04",
+          "#eab308",
+          "#facc15",
+          "#fef08a",
+          "#fef9c3"
         ]
       },
       "type-ghost-soft": {
-        "role": "secondary",
-        "displayName": "Ghost tint",
+        "role": "neutral",
+        "displayName": "Ghost Tint",
         "canonical": "#ede9fe",
         "tonalRamp": [
-          "#0c0916",
-          "#262232",
-          "#433f50",
-          "#625e70",
-          "#837f92",
-          "#a6a2b6",
-          "#cac6da",
-          "#efebff"
+          "#4c1d95",
+          "#5b21b6",
+          "#6d28d9",
+          "#7c3aed",
+          "#8b5cf6",
+          "#a78bfa",
+          "#ddd6fe",
+          "#ede9fe"
         ]
       },
       "type-ghost-ink": {
-        "role": "secondary",
-        "displayName": "Ghost ink",
+        "role": "neutral",
+        "displayName": "Ghost Ink",
         "canonical": "#5b21b6",
         "tonalRamp": [
-          "#1d0056",
-          "#32007a",
-          "#4d0e9f",
-          "#6a3dc6",
-          "#8a62ed",
-          "#ac87ff",
-          "#cfacff",
-          "#f4d2ff"
+          "#4c1d95",
+          "#5b21b6",
+          "#6d28d9",
+          "#7c3aed",
+          "#8b5cf6",
+          "#a78bfa",
+          "#ddd6fe",
+          "#ede9fe"
         ]
       },
       "type-dragon-soft": {
-        "role": "secondary",
-        "displayName": "Dragon tint",
+        "role": "neutral",
+        "displayName": "Dragon Tint",
         "canonical": "#e0e7ff",
         "tonalRamp": [
-          "#070a19",
-          "#1f2435",
-          "#3c4154",
-          "#5b6075",
-          "#7b8197",
-          "#9ea4bb",
-          "#c1c8e0",
-          "#e7eeff"
+          "#312e81",
+          "#3730a3",
+          "#4338ca",
+          "#4f46e5",
+          "#6366f1",
+          "#818cf8",
+          "#c7d2fe",
+          "#e0e7ff"
         ]
       },
       "type-dragon-ink": {
-        "role": "secondary",
-        "displayName": "Dragon ink",
+        "role": "neutral",
+        "displayName": "Dragon Ink",
         "canonical": "#3730a3",
         "tonalRamp": [
-          "#120053",
-          "#1e0077",
-          "#33299c",
-          "#4d4ec3",
-          "#6b72ea",
-          "#8c96ff",
-          "#aebbff",
-          "#d2e1ff"
+          "#312e81",
+          "#3730a3",
+          "#4338ca",
+          "#4f46e5",
+          "#6366f1",
+          "#818cf8",
+          "#c7d2fe",
+          "#e0e7ff"
         ]
       },
       "type-dark-soft": {
-        "role": "secondary",
-        "displayName": "Dark tint",
+        "role": "neutral",
+        "displayName": "Dark Tint",
         "canonical": "#e4e4e7",
         "tonalRamp": [
-          "#0b0b0d",
-          "#252527",
-          "#424244",
-          "#616163",
-          "#828285",
-          "#a5a5a7",
-          "#c9c9cc",
-          "#eeeef1"
+          "#18181b",
+          "#27272a",
+          "#3f3f46",
+          "#52525b",
+          "#71717a",
+          "#a1a1aa",
+          "#e4e4e7",
+          "#f4f4f5"
         ]
       },
       "type-dark-ink": {
-        "role": "secondary",
-        "displayName": "Dark ink",
+        "role": "neutral",
+        "displayName": "Dark Ink",
         "canonical": "#27272a",
         "tonalRamp": [
-          "#0b0b0d",
-          "#252528",
-          "#424245",
-          "#616164",
-          "#828285",
-          "#a4a4a8",
-          "#c9c9cd",
-          "#eeeef2"
+          "#18181b",
+          "#27272a",
+          "#3f3f46",
+          "#52525b",
+          "#71717a",
+          "#a1a1aa",
+          "#e4e4e7",
+          "#f4f4f5"
         ]
       },
       "type-steel-soft": {
-        "role": "secondary",
-        "displayName": "Steel tint",
+        "role": "neutral",
+        "displayName": "Steel Tint",
         "canonical": "#f1f5f9",
         "tonalRamp": [
-          "#090b0e",
-          "#222528",
-          "#3f4246",
-          "#5e6265",
-          "#7f8386",
-          "#a2a5a9",
-          "#c6cacd",
-          "#ebeff3"
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f1f5f9"
         ]
       },
       "type-steel-ink": {
-        "role": "secondary",
-        "displayName": "Steel ink",
+        "role": "neutral",
+        "displayName": "Steel Ink",
         "canonical": "#1e293b",
         "tonalRamp": [
-          "#030b1a",
-          "#1a2537",
-          "#374256",
-          "#556277",
-          "#768399",
-          "#98a6bd",
-          "#bbcae2",
-          "#e0f0ff"
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#e2e8f0",
+          "#f1f5f9"
         ]
       },
       "type-fairy-soft": {
-        "role": "secondary",
-        "displayName": "Fairy tint",
+        "role": "neutral",
+        "displayName": "Fairy Tint",
         "canonical": "#fce7f3",
         "tonalRamp": [
-          "#13070e",
-          "#2f2029",
-          "#4d3c46",
-          "#6d5b66",
-          "#8f7c87",
-          "#b29faa",
-          "#d7c2ce",
-          "#fde8f4"
+          "#831843",
+          "#9d174d",
+          "#be185d",
+          "#db2777",
+          "#ec4899",
+          "#f472b6",
+          "#fbcfe8",
+          "#fce7f3"
         ]
       },
       "type-fairy-ink": {
-        "role": "secondary",
-        "displayName": "Fairy ink",
+        "role": "neutral",
+        "displayName": "Fairy Ink",
         "canonical": "#9d174d",
         "tonalRamp": [
-          "#350004",
-          "#5b001c",
-          "#820038",
-          "#a92556",
-          "#d04d77",
-          "#f97199",
-          "#ff96bd",
-          "#ffbbe2"
+          "#831843",
+          "#9d174d",
+          "#be185d",
+          "#db2777",
+          "#ec4899",
+          "#f472b6",
+          "#fbcfe8",
+          "#fce7f3"
         ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "The Pokédex title on the binder page only (48px mobile, 72px desktop)."
+        "purpose": "Album title only: sunflower fill in a 0.12em navy keyline. 3.75rem on phones, 6rem from 640px."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "The Pokémon's name on its detail page (36px mobile, 48px desktop)."
+        "purpose": "Pokémon name on the info sheet band; 2.25rem rising to 3.75rem."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Section headings on the information sheet."
+        "purpose": "Album page band titles, section headings, measurements; 1.5rem rising to 1.875rem."
       },
-      "card-name": {
-        "displayName": "Card Name",
-        "purpose": "Names inside trading cards (15px two-column mobile, 24px large card, 14px mini card)."
-      },
-      "card-name-compact": {
-        "displayName": "Card Name, compact",
-        "purpose": "Names on two-column phone grids."
-      },
-      "caption-compact": {
-        "displayName": "Caption, compact",
-        "purpose": "Card captions on two-column phone grids."
+      "sticker-name": {
+        "displayName": "Sticker Name",
+        "purpose": "Name on each sticker; 1.0625rem to 1.25rem, 1.875rem on the large sticker, 1rem on mini stickers."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Pokédex entries and general copy, max 65ch."
+        "purpose": "Page copy, empty and error messages."
+      },
+      "body-lead": {
+        "displayName": "Body Lead",
+        "purpose": "The Pokédex entry on the info sheet, max 65ch."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Chips, buttons, the cry button and large badges."
-      },
-      "label-small": {
-        "displayName": "Label Small",
-        "purpose": "Type badges and the rarity label on cards."
-      },
-      "caption": {
-        "displayName": "Caption",
-        "purpose": "Dex numbers, species lines and the card total, with tabular figures."
+        "purpose": "Type badges, divider tabs (0.8125rem), buttons (0.875rem)."
       }
     },
     "shadows": [
       {
-        "name": "card-rest",
-        "value": "0 10px 15px -3px rgb(76 5 25 / 0.2), 0 4px 6px -4px rgb(76 5 25 / 0.2)",
-        "purpose": "Every trading card at rest."
+        "name": "album-page",
+        "value": "0 24px 40px -24px rgb(0 0 0 / 0.55)",
+        "purpose": "Every album page, info sheet and state card on the board."
       },
       {
-        "name": "card-in-hand",
-        "value": "0 20px 40px -12px rgb(76 5 25 / 0.35)",
-        "purpose": "A card under the pointer while it tilts."
+        "name": "search-field",
+        "value": "0 10px 24px -12px rgb(0 0 0 / 0.5)",
+        "purpose": "The search pill on the board."
       },
       {
-        "name": "sheet",
-        "value": "0 20px 25px -5px rgb(136 19 55 / 0.15), 0 8px 10px -6px rgb(136 19 55 / 0.15)",
-        "purpose": "The detail page's information sheet."
+        "name": "sticker-rest",
+        "value": "drop-shadow(0 1px 1px rgb(18 41 106 / 0.25)) drop-shadow(0 6px 7px rgb(18 41 106 / 0.26))",
+        "purpose": "Filter on the sticker wrapper; follows the die-cut outline and the peeled corner."
       },
       {
-        "name": "field",
-        "value": "0 1px 2px 0 rgb(136 19 55 / 0.1)",
-        "purpose": "The search input."
+        "name": "sticker-lifted",
+        "value": "drop-shadow(0 2px 2px rgb(18 41 106 / 0.2)) drop-shadow(0 16px 16px rgb(18 41 106 / 0.34))",
+        "purpose": "Sticker on hover, with a 6px rise."
       },
       {
-        "name": "art-inset",
-        "value": "inset 0 2px 4px 0 rgb(0 0 0 / 0.1)",
-        "purpose": "The recessed art window inside each card."
+        "name": "artwork",
+        "value": "drop-shadow(0 6px 8px rgb(18 41 106 / 0.3))",
+        "purpose": "Pokémon artwork on its print."
+      },
+      {
+        "name": "title-print",
+        "value": "0 0.08em 0.18em rgb(8 20 60 / 0.45)",
+        "purpose": "Text shadow under the album title lettering."
+      },
+      {
+        "name": "peel-flap",
+        "value": "drop-shadow(-2px 3px 2.5px rgb(18 41 106 / 0.35))",
+        "purpose": "The folded corner flap casting onto the sticker."
       }
     ],
     "motion": [
       {
-        "name": "ease-expo-out",
+        "name": "ease-album",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Card tilt settle and the card morph."
+        "purpose": "The one ease-out curve for every transition."
       },
       {
-        "name": "card-tilt-settle",
-        "value": "500ms",
-        "purpose": "Card returning to flat after the pointer leaves."
+        "name": "sticker-lift",
+        "value": "380ms",
+        "purpose": "Tilt-to-straight and shadow lift on hover."
       },
       {
-        "name": "card-tilt-follow",
-        "value": "120ms",
-        "purpose": "Card following the pointer while hovered."
-      },
-      {
-        "name": "card-morph",
+        "name": "sticker-peel",
         "value": "420ms",
-        "purpose": "Card growing from the binder into its detail page (view transition, 3px blur at 30%)."
+        "purpose": "Transition of the registered --peel length (0 to 1.6rem)."
       },
       {
-        "name": "foil-reveal",
-        "value": "300ms ease-out",
-        "purpose": "Foil and glare fading in on hover."
+        "name": "gloss-glare",
+        "value": "800ms",
+        "purpose": "Glare sweep across the sticker on hover."
+      },
+      {
+        "name": "morph",
+        "value": "420ms",
+        "purpose": "Shared view transition from album sticker to info sheet, 3px blur at 30%."
+      },
+      {
+        "name": "foil-shift",
+        "value": "6s ease-in-out infinite alternate",
+        "purpose": "Holo foil drift on legendary and mythical stickers."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Transitions, foil loop and view transitions stop; hover keeps the tilt."
       }
     ],
     "breakpoints": [
@@ -923,220 +766,166 @@
       {
         "name": "lg",
         "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      },
+      {
+        "name": "coarse",
+        "value": "(pointer: coarse)"
       }
-    ],
-    "typeFrames": {
-      "normal": [
-        "#d6d3d1",
-        "#78716c"
-      ],
-      "fire": [
-        "#fcd34d",
-        "#ef4444"
-      ],
-      "water": [
-        "#7dd3fc",
-        "#2563eb"
-      ],
-      "electric": [
-        "#fef08a",
-        "#fbbf24"
-      ],
-      "grass": [
-        "#bef264",
-        "#16a34a"
-      ],
-      "ice": [
-        "#cffafe",
-        "#38bdf8"
-      ],
-      "fighting": [
-        "#fb923c",
-        "#b91c1c"
-      ],
-      "poison": [
-        "#f0abfc",
-        "#9333ea"
-      ],
-      "ground": [
-        "#fde68a",
-        "#a16207"
-      ],
-      "flying": [
-        "#bae6fd",
-        "#818cf8"
-      ],
-      "psychic": [
-        "#f9a8d4",
-        "#c026d3"
-      ],
-      "bug": [
-        "#d9f99d",
-        "#65a30d"
-      ],
-      "rock": [
-        "#eab308",
-        "#57534e"
-      ],
-      "ghost": [
-        "#a78bfa",
-        "#3730a3"
-      ],
-      "dragon": [
-        "#818cf8",
-        "#6d28d9"
-      ],
-      "dark": [
-        "#71717a",
-        "#27272a"
-      ],
-      "steel": [
-        "#e2e8f0",
-        "#64748b"
-      ],
-      "fairy": [
-        "#fbcfe8",
-        "#fb7185"
-      ],
-      "rare": [
-        "#fef9c3",
-        "#fbbf24",
-        "#ca8a04"
-      ]
-    }
+    ]
   },
   "components": [
     {
-      "name": "Trading Card",
+      "name": "Sticker",
       "kind": "card",
-      "refersTo": "card-face",
-      "description": "The signature unit: type-gradient frame, cream face, halftone art window, species and footer. Tilts and shows foil on hover.",
-      "html": "<a class=\"ds-card\" href=\"#\"><span class=\"ds-card-face\"><span class=\"ds-card-head\"><span class=\"ds-card-name\">Charizard</span><span class=\"ds-card-num\">#006</span></span><span class=\"ds-card-art\"><svg viewBox=\"0 0 100 100\" width=\"100%\" height=\"100%\" aria-hidden=\"true\"><circle cx=\"50\" cy=\"55\" r=\"26\" fill=\"#fb923c\"/><path d=\"M30 40 10 20l28 8zM70 40l20-20-28 8z\" fill=\"#0e7490\"/></svg></span><span class=\"ds-card-genus\">Flame Pokémon</span><span class=\"ds-card-foot\"><span class=\"ds-badge\">Fire</span><span class=\"ds-badge ds-badge-flying\">Flying</span><span class=\"ds-card-total\">Total <b>534</b></span></span></span></a>",
-      "css": ".ds-card{display:block;width:240px;padding:6px;border-radius:16px;background:linear-gradient(to bottom right,#fcd34d,#ef4444);box-shadow:0 10px 15px -3px rgb(76 5 25 / .2),0 4px 6px -4px rgb(76 5 25 / .2);text-decoration:none;color:#1c1917;transition:transform 500ms cubic-bezier(.16,1,.3,1),box-shadow 300ms ease-out}.ds-card:hover{transform:perspective(900px) rotateX(4deg) rotateY(-5deg);box-shadow:0 20px 40px -12px rgb(76 5 25 / .35)}.ds-card:focus-visible{outline:2px solid #1c1917;outline-offset:4px}.ds-card-face{display:flex;flex-direction:column;padding:10px;border-radius:12px;background:#fffaf3}.ds-card-head{display:flex;justify-content:space-between;align-items:baseline}.ds-card-name{font-family:Fraunces, Georgia, serif;font-weight:600;font-size:18px;font-variation-settings:'SOFT' 50}.ds-card-num{font:500 12px Inter, system-ui, sans-serif;color:#78716c;font-variant-numeric:tabular-nums}.ds-card-art{display:block;margin-top:8px;aspect-ratio:1;border-radius:8px;background-color:#ffedd5;background-image:radial-gradient(rgb(0 0 0 / .07) 1px,transparent 1.3px);background-size:9px 9px;box-shadow:inset 0 2px 4px 0 rgb(0 0 0 / .1);padding:12px}.ds-card-genus{margin-top:8px;font:400 12px Inter, system-ui, sans-serif;color:#57534e}.ds-card-foot{display:flex;align-items:center;gap:4px;padding-top:8px}.ds-card-total{margin-left:auto;font:400 12px Inter, system-ui, sans-serif;color:#78716c}.ds-card-total b{color:#292524;font-variant-numeric:tabular-nums}.ds-badge{border-radius:9999px;padding:2px 10px;font:600 12px Inter, system-ui, sans-serif;background:#ffedd5;color:#9a3412}.ds-badge-flying{background:#e0f2fe;color:#075985}"
+      "refersTo": "sticker-sm",
+      "description": "Gloss die-cut sticker in its dashed numbered slot: white edge, type frame gradient with Ben-Day dots, number chip, name on the type tint. Tilted at rest; lifts, straightens and peels its top-right corner on hover.",
+      "html": "<div class=\"ds-slot\"><a href=\"#\" class=\"ds-sticker\" style=\"--tilt:-0.6deg\"><span class=\"ds-sticker-body\"><span class=\"ds-sticker-face\"><span class=\"ds-sticker-art\"><span class=\"ds-ben-day\"></span><span class=\"ds-chip\">#006</span></span><span class=\"ds-sticker-text\"><span class=\"ds-sticker-name\">Charizard</span><span class=\"ds-sticker-genus\">Flame Pokémon</span><span class=\"ds-sticker-foot\"><span><span class=\"ds-badge\" style=\"background:#9a3412\">Fire</span> <span class=\"ds-badge\" style=\"background:#075985\">Flying</span></span><span class=\"ds-total\">Total <b>534</b></span></span></span></span></span></a><p class=\"ds-slot-caption\">#006</p></div>",
+      "css": "@property --peel { syntax: '<length>'; inherits: true; initial-value: 0px; } .ds-slot { width: 220px; padding: 6px; border: 2px dashed rgb(27 58 140 / 0.22); border-radius: 22px; background: #fbfcff; } .ds-slot-caption { margin: 0; padding-top: 4px; text-align: center; font-family: 'Lilita One', system-ui, sans-serif; font-size: 0.875rem; color: rgb(27 58 140 / 0.8); font-variant-numeric: tabular-nums; } .ds-sticker { display: block; position: relative; border-radius: 18px; text-decoration: none; color: #12296a; transform: rotate(var(--tilt, 0deg)); filter: drop-shadow(0 1px 1px rgb(18 41 106 / 0.25)) drop-shadow(0 6px 7px rgb(18 41 106 / 0.26)); transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1), filter 380ms cubic-bezier(0.16, 1, 0.3, 1), --peel 420ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-sticker:hover { --peel: 1.6rem; transform: translateY(-6px) rotate(0deg); filter: drop-shadow(0 2px 2px rgb(18 41 106 / 0.2)) drop-shadow(0 16px 16px rgb(18 41 106 / 0.34)); } .ds-sticker:focus-visible { outline: 3px solid #12296a; outline-offset: 3px; } .ds-sticker-body { position: relative; display: block; padding: 6px; border-radius: 18px; background: #ffffff; mask-image: linear-gradient(225deg, transparent var(--peel), #000 var(--peel)); } .ds-sticker-body::before { content: ''; position: absolute; top: 0; right: 0; z-index: 2; width: calc(var(--peel) * 1.4142); height: calc(var(--peel) * 1.4142); border-bottom-left-radius: 45%; background: linear-gradient(45deg, #dde3ee 0%, #ffffff 20%, #eef1f7 40%, #bcc5d6 49%, transparent 50%); filter: drop-shadow(-2px 3px 2.5px rgb(18 41 106 / 0.35)); pointer-events: none; } .ds-sticker-body::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; background: linear-gradient(110deg, transparent 38%, rgb(255 255 255 / 0.5) 47%, rgb(255 255 255 / 0.15) 53%, transparent 60%) 120% 0 / 260% 100% no-repeat, linear-gradient(155deg, rgb(255 255 255 / 0.34), transparent 26%); transition: background-position 800ms cubic-bezier(0.16, 1, 0.3, 1); pointer-events: none; } .ds-sticker:hover .ds-sticker-body::after { background-position: -20% 0, 0 0; } .ds-sticker-face { display: flex; flex-direction: column; overflow: hidden; border-radius: 13px; background: #ffedd5; } .ds-sticker-art { position: relative; display: block; aspect-ratio: 1; background: linear-gradient(to bottom right, #fcd34d, #ef4444); } .ds-ben-day { position: absolute; inset: 0; background-image: radial-gradient(rgb(255 255 255 / 0.4) 30%, transparent 34%); background-size: 10px 10px; mask-image: linear-gradient(to bottom, transparent 10%, black 95%); } .ds-chip { position: absolute; left: 8px; top: 8px; padding: 2px 8px; border-radius: 9999px; background: rgb(255 255 255 / 0.9); font-family: 'Lilita One', system-ui, sans-serif; font-size: 0.75rem; color: #12296a; } .ds-sticker-text { display: flex; flex-direction: column; padding: 8px 10px 10px; font-family: Inter, system-ui, sans-serif; } .ds-sticker-name { font-family: 'Lilita One', system-ui, sans-serif; font-size: 1.25rem; line-height: 1.25; } .ds-sticker-genus { font-size: 0.75rem; color: rgb(18 41 106 / 0.8); margin-top: 2px; } .ds-sticker-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; } .ds-badge { display: inline-block; padding: 2px 10px; border-radius: 9999px; color: #fff; font: 600 0.75rem/1.33 Inter, system-ui, sans-serif; } .ds-total { font-size: 0.75rem; color: rgb(18 41 106 / 0.8); } .ds-total b { color: #12296a; } @media (prefers-reduced-motion: reduce) { .ds-sticker, .ds-sticker-body::after { transition: none; } .ds-sticker:hover { transform: rotate(var(--tilt, 0deg)); } }"
     },
     {
-      "name": "Rare Trading Card",
+      "name": "Foil Sticker Edge",
+      "kind": "custom",
+      "refersTo": "sticker-sm",
+      "description": "Silver holo foil edge and rarity pill, for legendary and mythical Pokémon only.",
+      "html": "<div class=\"ds-foil\"><div class=\"ds-foil-face\"><span class=\"ds-foil-name\">Mewtwo</span><span class=\"ds-foil-label\">Legendary</span></div></div>",
+      "css": ".ds-foil { width: 200px; padding: 6px; border-radius: 18px; background: linear-gradient(120deg, rgb(255 120 160 / 0.6), rgb(255 230 120 / 0.6) 20%, rgb(120 255 200 / 0.6) 40%, rgb(120 180 255 / 0.6) 60%, rgb(210 140 255 / 0.6) 80%) 0 0 / 300% 300%, linear-gradient(135deg, #eef1f6, #aab3c1 22%, #f7f9fc 42%, #bcc4d0 62%, #f1f4f8 80%, #a5aebb); animation: ds-foil-shift 6s ease-in-out infinite alternate; filter: drop-shadow(0 6px 7px rgb(18 41 106 / 0.26)); } .ds-foil-face { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px; border-radius: 13px; background: #fae8ff; color: #12296a; } .ds-foil-name { font-family: 'Lilita One', system-ui, sans-serif; font-size: 1.25rem; } .ds-foil-label { padding: 2px 8px; border-radius: 9999px; background: linear-gradient(135deg, #f2f4f8, #b9c1cd 40%, #f7f9fc 60%, #c3cad5); font: 600 0.75rem Inter, system-ui, sans-serif; } @keyframes ds-foil-shift { to { background-position: 100% 100%, 0 0; } } @media (prefers-reduced-motion: reduce) { .ds-foil { animation: none; } }"
+    },
+    {
+      "name": "Album Page",
       "kind": "card",
-      "refersTo": "rarity-label",
-      "description": "Legendary and mythical Pokémon: gold frame, permanent faint foil, gold rarity label.",
-      "html": "<span class=\"ds-rare\"><span class=\"ds-rare-face\"><span class=\"ds-rare-name\">Mewtwo</span><span class=\"ds-rare-art\"></span><span class=\"ds-rare-row\"><span class=\"ds-rare-genus\">Genetic Pokémon</span><span class=\"ds-rare-label\">Legendary</span></span></span></span>",
-      "css": ".ds-rare{display:block;width:240px;padding:6px;border-radius:16px;background:linear-gradient(to bottom right,#fef9c3,#fbbf24,#ca8a04);box-shadow:0 10px 15px -3px rgb(76 5 25 / .2)}.ds-rare-face{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:12px;background:#fffaf3}.ds-rare-name{font-family:Fraunces, Georgia, serif;font-weight:600;font-size:18px}.ds-rare-art{display:block;aspect-ratio:1;border-radius:8px;background:repeating-linear-gradient(115deg,rgb(255 119 115 / .2) 0%,rgb(255 237 95 / .2) 7%,rgb(168 255 95 / .2) 14%,rgb(131 255 247 / .2) 21%,rgb(120 148 255 / .2) 28%,rgb(216 117 255 / .2) 35%,rgb(255 119 115 / .2) 42%),#fae8ff}.ds-rare-row{display:flex;justify-content:space-between;align-items:center;font:12px Inter, system-ui, sans-serif}.ds-rare-genus{color:#57534e}.ds-rare-label{border-radius:9999px;padding:2px 8px;font-weight:600;color:#451a03;background:linear-gradient(to right,#fef08a,#fcd34d)}"
+      "refersTo": "album-page",
+      "description": "White album page on the board: sunflower header band with title and dex range, empty dashed slots with captions, cherry page number at the foot.",
+      "html": "<div class=\"ds-board\"><section class=\"ds-page\"><header class=\"ds-band\"><h2>Page 1</h2><p>#001 – #012</p></header><ul class=\"ds-grid\"><li><span class=\"ds-pslot\"></span><p>#001</p></li><li><span class=\"ds-pslot\"></span><p>#002</p></li><li><span class=\"ds-pslot\"></span><p>#003</p></li></ul><p class=\"ds-pageno\">– 1 –</p></section></div>",
+      "css": ".ds-board { padding: 24px; background-color: #1b3a8c; background-image: radial-gradient(70rem 36rem at 50% -8rem, rgb(255 255 255 / 0.14), transparent 70%); } .ds-page { overflow: hidden; border-radius: 26px; background: #fbfcff; color: #12296a; box-shadow: 0 24px 40px -24px rgb(0 0 0 / 0.55); } .ds-band { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 28px; background: #f6c21c; font-family: 'Lilita One', system-ui, sans-serif; } .ds-band h2 { margin: 0; font-size: 1.875rem; font-weight: 400; } .ds-band p { margin: 0; font-size: 1.25rem; font-variant-numeric: tabular-nums; } .ds-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 0; padding: 24px; list-style: none; } .ds-grid li { text-align: center; font-family: 'Lilita One', system-ui, sans-serif; font-size: 0.875rem; color: rgb(27 58 140 / 0.8); } .ds-grid p { margin: 4px 0 0; } .ds-pslot { display: block; aspect-ratio: 3 / 4; border: 2px dashed rgb(27 58 140 / 0.22); border-radius: 22px; } .ds-pageno { margin: 0; padding-bottom: 16px; text-align: center; font-family: 'Lilita One', system-ui, sans-serif; color: #c8102e; }"
     },
     {
       "name": "Type Badge",
       "kind": "chip",
       "refersTo": "type-badge",
-      "description": "Pill in the type's tint with its ink; small on cards, medium on the sheet.",
-      "html": "<span class=\"ds-type ds-type-grass\">Grass</span> <span class=\"ds-type ds-type-poison\">Poison</span> <span class=\"ds-type ds-type-water\">Water</span>",
-      "css": ".ds-type{display:inline-block;border-radius:9999px;padding:4px 12px;font:600 14px Inter, system-ui, sans-serif}.ds-type-grass{background:#dcfce7;color:#166534}.ds-type-poison{background:#f3e8ff;color:#6b21a8}.ds-type-water{background:#dbeafe;color:#1e40af}"
+      "description": "Full pill in the type's ink with white Inter 600 lettering.",
+      "html": "<span class=\"ds-tb\" style=\"background:#9a3412\">Fire</span> <span class=\"ds-tb\" style=\"background:#166534\">Grass</span> <span class=\"ds-tb\" style=\"background:#854d0e\">Electric</span> <span class=\"ds-tb\" style=\"background:#86198f\">Psychic</span>",
+      "css": ".ds-tb { display: inline-block; padding: 2px 10px; border-radius: 9999px; color: #ffffff; font: 600 0.75rem/1.33 Inter, system-ui, sans-serif; }"
     },
     {
-      "name": "Type Filter Chips",
-      "kind": "chip",
-      "refersTo": "filter-chip",
-      "description": "Single-select filter row: translucent white when off, the type's tint and ink with an inset ring when on.",
-      "html": "<span class=\"ds-chips\"><button class=\"ds-chip\">All types</button><button class=\"ds-chip\"><i style=\"background:#f97316\"></i>Fire</button><button class=\"ds-chip ds-chip-on\"><i style=\"background:#d946ef\"></i>Psychic</button></span>",
-      "css": ".ds-chips{display:flex;gap:8px;padding:16px;background:linear-gradient(120deg,#fdba74,#fda4af)}.ds-chip{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:9999px;padding:6px 12px;font:600 14px Inter, system-ui, sans-serif;background:rgb(255 255 255 / .6);color:#292524;cursor:pointer;transition:background-color 150ms}.ds-chip:hover{background:#fff}.ds-chip:focus-visible{outline:2px solid #1c1917;outline-offset:4px}.ds-chip i{width:8px;height:8px;border-radius:9999px}.ds-chip-on{background:#fae8ff;color:#86198f;box-shadow:inset 0 0 0 2px currentColor}"
+      "name": "Divider Tabs",
+      "kind": "nav",
+      "refersTo": "divider-tab",
+      "description": "Type filter tabs along the album's top edge: tucked in on the type tint, raised in the type's ink when active; All types turns sunflower.",
+      "html": "<div class=\"ds-tabs\" role=\"group\" aria-label=\"Filter by type\"><button class=\"ds-tab\" aria-pressed=\"false\" style=\"background:#ffffff;color:#12296a\">All types</button><button class=\"ds-tab\" aria-pressed=\"true\" style=\"background:#9a3412;color:#ffffff\">Fire</button><button class=\"ds-tab\" aria-pressed=\"false\" style=\"background:#dbeafe;color:#1e40af\">Water</button><button class=\"ds-tab\" aria-pressed=\"false\" style=\"background:#dcfce7;color:#166534\">Grass</button></div>",
+      "css": ".ds-tabs { display: flex; align-items: flex-end; gap: 3px; padding: 6px 16px 0; background: #1b3a8c; } .ds-tab { display: inline-flex; align-items: center; padding: 8px 10px; border: 0; border-radius: 12px 12px 0 0; font: 600 0.8125rem Inter, system-ui, sans-serif; cursor: pointer; transition: padding 150ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-tab:hover { padding-bottom: 10px; } .ds-tab[aria-pressed='true'] { padding-bottom: 12px; } .ds-tab:focus-visible { outline: 3px solid #f6c21c; outline-offset: 3px; } @media (pointer: coarse) { .ds-tab { min-height: 44px; min-width: 44px; justify-content: center; } }"
     },
     {
       "name": "Search Field",
       "kind": "input",
-      "refersTo": "search-input",
-      "description": "White field with an inset magnifier, no border, a faint rose shadow.",
-      "html": "<label class=\"ds-search\"><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"9\" r=\"5.5\"/><path d=\"m13 13 4 4\" stroke-linecap=\"round\"/></svg><input type=\"search\" placeholder=\"Search by name or number\"></label>",
-      "css": ".ds-search{position:relative;display:block;width:420px}.ds-search svg{position:absolute;left:16px;top:50%;width:20px;height:20px;transform:translateY(-50%);color:#78716c}.ds-search input{width:100%;box-sizing:border-box;border:0;border-radius:12px;padding:12px 16px 12px 48px;font:400 16px Inter, system-ui, sans-serif;color:#1c1917;background:#fff;box-shadow:0 1px 2px 0 rgb(136 19 55 / .1)}.ds-search input::placeholder{color:#78716c}.ds-search input:focus-visible{outline:2px solid #1c1917;outline-offset:2px}"
+      "refersTo": "search-field",
+      "description": "White 48px pill on the board with an inline navy magnifier.",
+      "html": "<div class=\"ds-search-wrap\"><svg aria-hidden=\"true\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" class=\"ds-search-icon\"><circle cx=\"9\" cy=\"9\" r=\"5.5\"/><path d=\"m13 13 4 4\" stroke-linecap=\"round\"/></svg><input class=\"ds-search\" type=\"search\" placeholder=\"Search by name or number\" aria-label=\"Search by name or number\"></div>",
+      "css": ".ds-search-wrap { position: relative; max-width: 448px; padding: 24px; background: #1b3a8c; } .ds-search-icon { position: absolute; left: 44px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); color: #1b3a8c; pointer-events: none; } .ds-search { width: 100%; height: 48px; padding: 0 20px 0 48px; border: 0; border-radius: 9999px; background: #ffffff; color: #12296a; font: 400 1rem Inter, system-ui, sans-serif; box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.5); } .ds-search::placeholder { color: rgb(18 41 106 / 0.7); } .ds-search:focus-visible { outline: 3px solid #f6c21c; outline-offset: 3px; }"
     },
     {
-      "name": "Back and Previous/Next Links",
+      "name": "Sunflower Button",
+      "kind": "button",
+      "refersTo": "button-sun",
+      "description": "Primary action pill: navy on sunflower with an inline SVG icon (Play cry, Try again).",
+      "html": "<button class=\"ds-btn-sun\" type=\"button\"><svg aria-hidden=\"true\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" width=\"16\" height=\"16\"><path d=\"M3 8v4h3l4 3V5L6 8H3Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M13.5 7.5a3.5 3.5 0 0 1 0 5M15.5 5.5a6.5 6.5 0 0 1 0 9\" stroke-linecap=\"round\"/></svg>Play cry</button>",
+      "css": ".ds-btn-sun { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border: 0; border-radius: 9999px; background: #f6c21c; color: #12296a; font: 600 0.875rem Inter, system-ui, sans-serif; cursor: pointer; transition: background-color 150ms; } .ds-btn-sun:hover { background: #ffd447; } .ds-btn-sun:focus-visible { outline: 3px solid #12296a; outline-offset: 3px; } @media (pointer: coarse) { .ds-btn-sun { min-height: 44px; } }"
+    },
+    {
+      "name": "Previous / Next Pills",
       "kind": "nav",
-      "refersTo": "",
-      "description": "Ember Ink text with a chevron on the backdrop; darkens on hover, previous/next get a white wash.",
-      "html": "<nav class=\"ds-nav\"><a href=\"#\"><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M12.5 15 7.5 10l5-5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span class=\"ds-n\">#005</span><b>Charmeleon</b></a><a href=\"#\"><span class=\"ds-n\">#007</span><b>Squirtle</b><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\" style=\"transform:rotate(180deg)\"><path d=\"M12.5 15 7.5 10l5-5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a></nav>",
-      "css": ".ds-nav{display:flex;justify-content:space-between;width:520px;padding:16px;background:linear-gradient(120deg,#fdba74,#fda4af)}.ds-nav a{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;font:400 14px Inter, system-ui, sans-serif;color:rgb(67 20 7 / .8);text-decoration:none;transition:color 150ms,background-color 150ms}.ds-nav a:hover{color:#1c1917;background:rgb(255 255 255 / .4)}.ds-nav a:focus-visible{outline:2px solid #1c1917;outline-offset:4px}.ds-nav b{font-weight:600}.ds-n{font-variant-numeric:tabular-nums}.ds-nav svg{width:16px;height:16px}"
-    },
-    {
-      "name": "Primary Button",
-      "kind": "button",
-      "refersTo": "button-primary",
-      "description": "Solid Ink, white label; used for recovery actions such as Try again.",
-      "html": "<button class=\"ds-btn\">Try again</button>",
-      "css": ".ds-btn{border:0;border-radius:8px;padding:10px 20px;font:600 14px Inter, system-ui, sans-serif;background:#1c1917;color:#fff;cursor:pointer;transition:background-color 150ms}.ds-btn:hover{background:#44403c}.ds-btn:focus-visible{outline:2px solid #1c1917;outline-offset:4px}"
-    },
-    {
-      "name": "Cry Button",
-      "kind": "button",
-      "refersTo": "cry-button",
-      "description": "Quiet stone pill with a speaker icon.",
-      "html": "<button class=\"ds-cry\"><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" aria-hidden=\"true\"><path d=\"M3 8v4h3l4 3V5L6 8H3Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M13.5 7.5a3.5 3.5 0 0 1 0 5M15.5 5.5a6.5 6.5 0 0 1 0 9\" stroke-linecap=\"round\"/></svg>Play cry</button>",
-      "css": ".ds-cry{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:9999px;padding:4px 12px;font:600 14px Inter, system-ui, sans-serif;background:#f5f5f4;color:#292524;cursor:pointer;transition:background-color 150ms}.ds-cry:hover{background:#e7e5e4}.ds-cry:focus-visible{outline:2px solid #1c1917;outline-offset:4px}.ds-cry svg{width:16px;height:16px}"
+      "refersTo": "board-pill",
+      "description": "Translucent white pills on the board for browsing to neighbouring Pokémon.",
+      "html": "<nav class=\"ds-pager\" aria-label=\"Previous and next Pokémon\"><a href=\"#\" class=\"ds-pill\"><svg aria-hidden=\"true\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" width=\"16\" height=\"16\"><path d=\"M12.5 15 7.5 10l5-5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span>#005</span><b>Charmeleon</b></a><a href=\"#\" class=\"ds-pill\"><span>#007</span><b>Squirtle</b><svg aria-hidden=\"true\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" width=\"16\" height=\"16\" style=\"transform:rotate(180deg)\"><path d=\"M12.5 15 7.5 10l5-5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a></nav>",
+      "css": ".ds-pager { display: flex; justify-content: space-between; gap: 16px; padding: 24px; background: #1b3a8c; } .ds-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 9999px; background: rgb(255 255 255 / 0.1); color: #ffffff; font: 400 0.875rem Inter, system-ui, sans-serif; text-decoration: none; transition: background-color 150ms; } .ds-pill span { font-variant-numeric: tabular-nums; } .ds-pill b { font-weight: 600; } .ds-pill:hover { background: rgb(255 255 255 / 0.2); } .ds-pill:focus-visible { outline: 3px solid #f6c21c; outline-offset: 3px; } @media (pointer: coarse) { .ds-pill { min-height: 44px; } }"
     },
     {
       "name": "Stat Bar",
       "kind": "custom",
-      "refersTo": "stat-track",
-      "description": "Label, tabular value and an 8px pill filled with the type's frame gradient, scaled to 255.",
-      "html": "<div class=\"ds-stat\"><span>Sp. Atk</span><b>109</b><i><s style=\"width:43%\"></s></i></div>",
-      "css": ".ds-stat{display:grid;grid-template-columns:4.5rem 2.25rem 260px;align-items:center;gap:12px;font:14px Inter, system-ui, sans-serif}.ds-stat span{color:#57534e}.ds-stat b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.ds-stat i{display:block;height:8px;border-radius:9999px;background:#f5f5f4;overflow:hidden}.ds-stat s{display:block;height:100%;border-radius:9999px;background:linear-gradient(to right,#fcd34d,#ef4444)}"
+      "refersTo": "album-page",
+      "description": "Printed base-stat bar: the type's ink overprinted with Ben-Day dots inside a dashed pill track, scaled to 255.",
+      "html": "<dl class=\"ds-stats\"><div class=\"ds-stat\"><dt>Sp. Atk</dt><dd class=\"ds-val\">109</dd><dd class=\"ds-track\"><div class=\"ds-bar\" style=\"width:42.7%\"></div></dd></div><div class=\"ds-stat\"><dt>Speed</dt><dd class=\"ds-val\">100</dd><dd class=\"ds-track\"><div class=\"ds-bar\" style=\"width:39.2%\"></div></dd></div></dl>",
+      "css": ".ds-stats { margin: 0; padding: 24px; background: #fbfcff; color: #12296a; font-family: Inter, system-ui, sans-serif; } .ds-stat { display: grid; grid-template-columns: 4.5rem 2.25rem 1fr; align-items: center; gap: 12px; margin-bottom: 10px; } .ds-stat dt { font-size: 0.875rem; color: rgb(18 41 106 / 0.8); } .ds-stat dd { margin: 0; } .ds-val { text-align: right; font-size: 0.875rem; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-track { height: 16px; padding: 2px; border: 2px dashed rgb(27 58 140 / 0.2); border-radius: 9999px; box-sizing: border-box; } .ds-bar { height: 100%; border-radius: 9999px; background-color: #9a3412; background-image: radial-gradient(rgb(255 255 255 / 0.4) 30%, transparent 34%); background-size: 10px 10px; }"
     }
   ],
   "narrative": {
-    "northStar": "The Collector's Binder",
-    "overview": "The site is a cherished collection, not a database. Every Pokémon is a card you would slide into a sleeve: a type-coloured frame, a cream face, an art window printed with halftone dots, and a foil that wakes up when you reach for it. The home page is a binder spread of those cards; the detail page lifts one card out and lays it beside its information sheet, and the evolution chain is a row of smaller cards from the same set.\n\nThe mood is nostalgic and crafted. It should feel like childhood card collecting, made with care, without borrowing any official card design. Warmth comes from a late-afternoon orange-to-rose backdrop with a fine paper grain; craft comes from physical details (frames, halftone, foil, tilt) that reward a second look. Everything that isn't a card stays quiet so the cards carry the colour.\n\nDensity is generous on the binder page (cards breathe at 12–24px gaps) and focused on detail pages (one large card, one sheet). Motion is reserved for moments that feel physical: a card tilting toward your hand, a card growing out of the binder into its own page.",
+    "northStar": "The Playground Sticker Album",
+    "overview": "The Pokédex is a sticker album you would have traded at school: a royal-blue album board printed with small white sparkles, bright white album pages with a sunflower header band and a red page number, and on every page a grid of dashed, numbered slots, each holding one gloss die-cut sticker. Every Pokémon is a sticker card with a thick white die-cut edge, its artwork on a type-coloured Ben-Day dot print, its name in chunky printed lettering on the type's pale tint. Legendary and mythical Pokémon earn silver holo foil instead of white.\n\nThe world is tactile and a little playful but always legible. Stickers sit slightly askew in their slots, peel up at the top-right corner under the pointer to show the printed slot beneath, and grow out of the album into their own page when clicked. Density is a full album spread: 12 stickers per page, pages stacked down the board. Everything that is printed (names, numbers, headings, measurements) is set in Lilita One; everything that is read (entries, labels, controls) is set in Inter.\n\nIt refuses the white database grid with badges on soft grey, and it refuses the official trading card game layout: these are stickers in an album, not cards in a game.",
     "keyCharacteristics": [
-      "Original trading cards are the core unit of the interface, at three sizes.",
-      "Type colour is the only saturated colour system; the chrome around it is warm neutrals.",
-      "Soft serif (Fraunces) for names and headings, Inter for everything you read or operate.",
-      "Physical texture: paper grain, halftone dots, reverse-holo foil.",
-      "Motion that behaves like handling a card, switched off for reduced-motion users."
+      "Royal-blue sparkle board as the only backdrop; white album pages float on it.",
+      "Sunflower header band on every album page and info sheet; red page numbers at the foot.",
+      "Dashed printed slots, each captioned with its dex number.",
+      "Gloss die-cut stickers: white edge, Ben-Day dot print behind the art, gloss sheen, corner peel on hover.",
+      "Silver holo foil reserved for legendary and mythical Pokémon.",
+      "Lilita One for print, Inter for reading."
     ],
     "rules": [
       {
-        "name": "The One Saturated System Rule",
-        "body": "Saturated colour comes only from the type palette and Collector's Gold. Chrome (search, chips, links, buttons) stays neutral or translucent white.",
+        "name": "The Printed Ink Rule",
+        "body": "White text on a type colour always sits on the type's ink, never on its bar or frame shade. The lighter shades are art, not text grounds.",
         "section": "colors"
       },
       {
-        "name": "The Gold Is Earned Rule",
-        "body": "Gold appears only on Pokémon the data marks legendary or mythical. Never use it for decoration, emphasis or a \"featured\" card.",
+        "name": "The One Red Rule",
+        "body": "Cherry prints page numbers and nothing else. Errors, emphasis and links stay navy.",
         "section": "colors"
       },
       {
-        "name": "The Ink On Tint Rule",
-        "body": "Text on a type tint always uses that type's ink, never grey or black.",
-        "section": "colors"
-      },
-      {
-        "name": "The Names In Serif Rule",
-        "body": "Fraunces is used for Pokémon names and section headings, and for nothing operational. Buttons, chips, numbers and data stay in Inter.",
+        "name": "The Print and Read Rule",
+        "body": "If it would be printed on the album (a name, a number, a heading, a measurement, a page number) it is Lilita One. If it is read or operated (an entry, a label, a button, a field) it is Inter.",
         "section": "typography"
       },
       {
-        "name": "The Tabular Numbers Rule",
-        "body": "Every dex number, stat and total uses tabular figures so columns and card corners align.",
+        "name": "The Six-Rem Ceiling",
+        "body": "Display type never exceeds 6rem.",
         "section": "typography"
       },
       {
-        "name": "The Cards Lift, Chrome Stays Flat Rule",
-        "body": "Only cards and the information sheet cast shadows. Chips, badges, buttons and links never do.",
+        "name": "The Album Page Rule",
+        "body": "Content lives on white album pages; the board holds only the title, the search, the back link and page-to-page navigation. Stickers are never placed loose on the board in the site (share images are the one exception).",
+        "section": "layout"
+      },
+      {
+        "name": "The Stuck-Down Rule",
+        "body": "Shadows describe paper resting on paper: soft, navy-tinted, offset only downward. A sticker gains depth by lifting off its slot, never by a hard offset block.",
         "section": "elevation"
+      },
+      {
+        "name": "The Die-Cut Rule",
+        "body": "Every sticker is a rounded face inside a white (or foil) edge of 4–10px. No square corners, no thin hairline borders.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Foil-Is-Earned Rule",
+        "body": "Foil marks real rarity from the species data and nothing else: never decoration, never a hover effect.",
+        "section": "components"
       }
     ],
     "dos": [
-      "**Do** present every Pokémon as a Trading Card, with the frame and tint from its first type.",
-      "**Do** keep card faces Card Cream (#fffaf3) and the information sheet Sleeve White, so the card reads as printed stock.",
-      "**Do** tint text that sits on the backdrop with Ember Ink at 80%, never grey.",
-      "**Do** use tabular figures for every number.",
-      "**Do** give every focusable element the 2px Ink outline at a 4px offset, and keep reduced-motion users free of tilt and morph.",
-      "**Do** let card text wrap rather than truncate, and give touch controls a 44px target with `coarse:min-h-11`.",
-      "**Do** name each card's view transition `card-<id>` and keep that name unique on the page."
+      "Do put every Pokémon in a numbered slot on a white album page, as a sticker with a white (or foil) die-cut edge.",
+      "Do use Lilita One for everything printed (names, numbers, headings, measurements) and Inter for everything read or operated.",
+      "Do print white text on type colours only on the type's ink (at least 6.85:1).",
+      "Do keep sunflower for header bands, primary buttons, the active \"All types\" tab, the title and the focus ring on the board; keep cherry for page numbers.",
+      "Do draw page lines as 2px dashed navy at 20–22%.",
+      "Do keep shadows soft and navy-tinted, and let depth come from stickers lifting off their slots.",
+      "Do use real PokeAPI data only, and derive counts from the data rather than writing 151.",
+      "Do meet WCAG 2.2 AA: text at least 4.5:1, a visible focus ring (sunflower on the board, navy on pages), touch targets at least 44px on coarse pointers, and reduced-motion fallbacks for tilt, peel, foil and morph.",
+      "Do draw icons as inline SVG strokes in currentColor."
     ],
     "donts": [
-      "**Don't** copy the official Pokémon Trading Card Game layout: no HP corner, energy symbols, attack boxes or weakness rows.",
-      "**Don't** use Collector's Gold for anything but legendary and mythical Pokémon.",
-      "**Don't** introduce a second saturated colour system for chrome; buttons, chips and links stay neutral.",
-      "**Don't** put foil over the artwork itself; it lives behind the Pokémon so the art stays crisp.",
-      "**Don't** add shadows to chips, badges or buttons.",
-      "**Don't** set controls, numbers or data in Fraunces."
+      "Don't use official Pokémon logos; this is an unofficial fan project.",
+      "Don't copy the official trading card layout: no HP, energy symbols, attack boxes or weakness rows.",
+      "Don't use rising-sun rays or radiating bursts behind anything.",
+      "Don't apply foil to anything that is not legendary or mythical.",
+      "Don't add eyebrow or kicker labels above headings.",
+      "Don't use unicode symbols or emoji as icons.",
+      "Don't use hard offset shadows.",
+      "Don't set display type larger than 6rem.",
+      "Don't place text on a type's bar or frame shade.",
+      "Don't put content loose on the board; it belongs on an album page."
     ]
   }
 }

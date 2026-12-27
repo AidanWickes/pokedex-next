@@ -10,10 +10,15 @@ module.exports = {
     extend: {
       // Touch screens: `coarse:min-h-11` lifts small controls to a 44px target.
       screens: { coarse: { raw: "(pointer: coarse)" } },
-      // Named in DESIGN.md: text on the sunset backdrop, and every card face.
-      colors: { "ember-ink": "#431407", "card-cream": "#fffaf3" },
+      // The sticker album (DESIGN.md): blue album board, white pages, sunflower bands, navy print ink.
+      colors: {
+        board: { DEFAULT: "#1b3a8c", deep: "#12296a" },
+        page: "#fbfcff",
+        sun: "#f6c21c",
+        cherry: "#c8102e",
+      },
       fontFamily: {
-        display: ["var(--font-display)", "Georgia", "serif"],
+        display: ["var(--font-display)", "system-ui", "sans-serif"],
       },
     },
   },

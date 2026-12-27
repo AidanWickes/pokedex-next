@@ -3,10 +3,19 @@ import { notFound } from "next/navigation";
 import BackLink from "@/components/BackLink";
 import CryButton from "@/components/CryButton";
 import Evolution from "@/components/Evolution";
+import KeyHint from "@/components/KeyHint";
 import KeyboardNav from "@/components/KeyboardNav";
 import TradingCard from "@/components/TradingCard";
-import TypeBadge from "@/components/TypeBadge";
-import { cardData, dexNumber, displayName, getAllPokemon, getPokemon, getSpeciesInfo, typeStyle } from "@/lib/pokemon";
+import {
+  PAGE_SIZE,
+  cardData,
+  dexNumber,
+  displayName,
+  getAllPokemon,
+  getPokemon,
+  getSpeciesInfo,
+  typeStyle,
+} from "@/lib/pokemon";
 
 const STAT_LABELS = {
   hp: "HP",
@@ -30,8 +39,19 @@ export async function generateStaticParams() {
 
 function Chevron({ flip }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" className={`size-4 shrink-0 ${flip ? "rotate-180" : ""}`}>
-      <path d="M12.5 15 7.5 10l5-5" strokeLinecap="round" strokeLinejoin="round" />
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      className={`size-4 shrink-0 ${flip ? "rotate-180" : ""}`}
+    >
+      <path
+        d="M12.5 15 7.5 10l5-5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
@@ -42,7 +62,7 @@ function Neighbour({ pokemon, next }) {
       href={`/pokemon/${pokemon.id}`}
       rel={next ? "next" : "prev"}
       aria-keyshortcuts={next ? "ArrowRight" : "ArrowLeft"}
-      className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-ember-ink/80 coarse:min-h-11 transition-colors hover:bg-white/40 hover:text-stone-900 ${next ? "ml-auto" : ""}`}
+      className={`inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm text-white transition-colors hover:bg-white/20 coarse:min-h-11`}
     >
       {!next && <Chevron />}
       <span className="tabular-nums">{dexNumber(pokemon.id)}</span>
@@ -64,92 +84,139 @@ export default async function Page({ params }) {
   const data = await getData(id);
   const name = displayName(data.name);
   const tone = typeStyle(data.types[0].type.name);
-  const [all, { genus, rarity, flavor, stages }] = await Promise.all([getAllPokemon(), getSpeciesInfo(data)]);
+  const [all, { genus, rarity, flavor, stages }] = await Promise.all([
+    getAllPokemon(),
+    getSpeciesInfo(data),
+  ]);
   const card = cardData(data, { genus, rarity });
+  // The album page this sticker lives on, so the back link returns to it (and the morph finds its slot).
+  const albumPage = Math.ceil(data.id / PAGE_SIZE);
   // Evolution members as mini cards (types come from each Pokémon's own data).
   const evolution = await Promise.all(
-    stages.map((stage) => Promise.all(stage.map(async (m) => ({ ...m, card: cardData(await getPokemon(m.id)) })))),
+    stages.map((stage) =>
+      Promise.all(
+        stage.map(async (m) => ({
+          ...m,
+          card: cardData(await getPokemon(m.id)),
+        })),
+      ),
+    ),
   );
   const prev = all[data.id - 2];
   const next = all[data.id];
 
   return (
     <article>
-      <BackLink />
-      <div className="mt-6 grid overflow-hidden rounded-2xl bg-white shadow-xl shadow-rose-900/15 md:grid-cols-2">
-        <div className={`halftone flex items-center justify-center p-8 sm:p-12 ${tone.soft}`}>
-          <div className="w-full max-w-xs">
-            <TradingCard pokemon={card} size="lg" preload decorative />
-          </div>
-        </div>
-
-        <div className="p-6 sm:p-10">
-          <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+      <BackLink href={albumPage > 1 ? `/?page=${albumPage}` : "/"} />
+      <div className="album-page mt-6 overflow-hidden rounded-[26px] bg-page shadow-[0_24px_40px_-24px_rgb(0_0_0/0.55)]">
+        <header className="bg-sun px-6 py-4 sm:px-10 sm:py-5">
+          <h1 className="flex flex-wrap items-baseline justify-between gap-x-4 font-display text-4xl sm:text-6xl">
             {name}{" "}
-            <span className="font-medium tabular-nums text-stone-500">
+            <span className="text-2xl tabular-nums sm:text-4xl">
               {dexNumber(data.id)}
             </span>
           </h1>
-          {genus && <p className="mt-1 text-stone-600">{genus}</p>}
+        </header>
 
-          <div className="mt-4 flex flex-wrap items-center gap-2">
-            <ul className="flex gap-2" aria-label="Types">
-              {data.types.map(({ type }) => (
-                <li key={type.name}>
-                  <TypeBadge type={type.name} size="md" />
-                </li>
-              ))}
-            </ul>
-            {data.cries?.latest && (
-              <span className="ml-auto">
-                <CryButton src={data.cries.latest} />
+        <div className="grid md:grid-cols-2">
+          <div className="flex items-center justify-center p-8 sm:p-12 md:border-r-2 md:border-dashed md:border-board/20">
+            {/* The sticker carries species, types and total, so the column beside it doesn't repeat them. */}
+            <div className="slot relative w-full max-w-xs p-2">
+              <span
+                aria-hidden="true"
+                className="absolute right-4 top-2.5 font-display text-base tabular-nums text-board/45"
+              >
+                {dexNumber(data.id)}
               </span>
-            )}
+              <TradingCard pokemon={card} size="lg" preload />
+              <p
+                aria-hidden="true"
+                className="pt-2 text-center font-display text-base tabular-nums text-board/80"
+              >
+                {dexNumber(data.id)}
+              </p>
+            </div>
           </div>
 
-          {flavor && <p className="mt-6 max-w-prose leading-relaxed text-stone-700">{flavor}</p>}
+          <div className="p-6 sm:p-10">
+            {data.cries?.latest && <CryButton src={data.cries.latest} />}
 
-          <dl className="mt-8 grid grid-cols-2 gap-4">
-            <div>
-              <dt className="text-sm text-stone-500">Height</dt>
-              <dd className="text-2xl font-semibold tabular-nums">{data.height / 10} m</dd>
-            </div>
-            <div>
-              <dt className="text-sm text-stone-500">Weight</dt>
-              <dd className="text-2xl font-semibold tabular-nums">{data.weight / 10} kg</dd>
-            </div>
-          </dl>
+            {flavor && (
+              <p className="mt-5 max-w-prose text-lg leading-relaxed">
+                {flavor}
+              </p>
+            )}
 
-          <h2 className="mt-10 font-display text-xl font-semibold">Base stats</h2>
-          <dl className="mt-3 space-y-2.5">
-            {data.stats.map(({ stat, base_stat }) => (
-              <div key={stat.name} className="grid grid-cols-[4.5rem_2.25rem_1fr] items-center gap-3">
-                <dt className="text-sm text-stone-600">{STAT_LABELS[stat.name] ?? stat.name}</dt>
-                <dd className="text-right text-sm font-semibold tabular-nums">{base_stat}</dd>
-                <dd aria-hidden="true" className="h-2 overflow-hidden rounded-full bg-stone-100">
-                  <div className={`h-full rounded-full bg-gradient-to-r ${tone.frame}`} style={{ width: `${(base_stat / STAT_MAX) * 100}%` }} />
+            <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-2 border-y-2 border-dashed border-board/20 py-4">
+              <div className="flex items-baseline gap-2">
+                <dt className="text-sm text-board-deep/80">Height</dt>
+                <dd className="font-display text-2xl tabular-nums">
+                  {data.height / 10} m
                 </dd>
               </div>
-            ))}
-            <div className="grid grid-cols-[4.5rem_2.25rem_1fr] items-center gap-3 border-t border-stone-200 pt-2.5">
-              <dt className="text-sm font-semibold">Total</dt>
-              <dd className="text-right text-sm font-semibold tabular-nums">{card.total}</dd>
-            </div>
-          </dl>
-        </div>
+              <div className="flex items-baseline gap-2">
+                <dt className="text-sm text-board-deep/80">Weight</dt>
+                <dd className="font-display text-2xl tabular-nums">
+                  {data.weight / 10} kg
+                </dd>
+              </div>
+            </dl>
 
-        <Evolution stages={evolution} currentId={data.id} />
+            <h2 className="mt-8 font-display text-2xl">Base stats</h2>
+            <dl className="mt-3 space-y-2.5">
+              {data.stats.map(({ stat, base_stat }) => (
+                <div
+                  key={stat.name}
+                  className="grid grid-cols-[4.5rem_2.25rem_1fr] items-center gap-3"
+                >
+                  <dt className="text-sm text-board-deep/80">
+                    {STAT_LABELS[stat.name] ?? stat.name}
+                  </dt>
+                  <dd className="text-right text-sm font-semibold tabular-nums">
+                    {base_stat}
+                  </dd>
+                  {/* A printed bar: dot-screened ink inside a dashed outline. */}
+                  <dd
+                    aria-hidden="true"
+                    className="h-4 rounded-full border-2 border-dashed border-board/20 p-0.5"
+                  >
+                    <div
+                      className={`relative h-full overflow-hidden rounded-full ${tone.solid}`}
+                      style={{ width: `${(base_stat / STAT_MAX) * 100}%` }}
+                    >
+                      <span className="ben-day absolute inset-0" />
+                    </div>
+                  </dd>
+                </div>
+              ))}
+              <div className="grid grid-cols-[4.5rem_2.25rem_1fr] items-center gap-3 border-t-2 border-dashed border-board/20 pt-2.5">
+                <dt className="text-sm font-semibold">Total</dt>
+                <dd className="text-right text-sm font-semibold tabular-nums">
+                  {card.total}
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <Evolution stages={evolution} currentId={data.id} />
+        </div>
       </div>
 
-      <nav aria-label="Previous and next Pokémon" className="mt-6 flex items-center gap-4">
-        {prev && <Neighbour pokemon={prev} />}
-        <p className="mx-auto hidden text-xs text-ember-ink/80 md:block">
-          <kbd className="rounded border border-ember-ink/20 bg-white/40 px-1.5 py-0.5 font-sans">←</kbd>{" "}
-          <kbd className="rounded border border-ember-ink/20 bg-white/40 px-1.5 py-0.5 font-sans">→</kbd> to browse
-        </p>
-        {next && <Neighbour pokemon={next} next />}
+      <nav
+        aria-label="Previous and next Pokémon"
+        className="mt-6 grid grid-cols-[1fr_auto_1fr] items-center gap-4"
+      >
+        {/* Three columns, so the hint sits on the page's centre whatever the names' widths. */}
+        <div>{prev && <Neighbour pokemon={prev} />}</div>
+        <KeyHint action="to browse" className="hidden md:flex" />
+        <div className="col-start-3 text-right">
+          {next && <Neighbour pokemon={next} next />}
+        </div>
       </nav>
-      <KeyboardNav prev={prev && `/pokemon/${prev.id}`} next={next && `/pokemon/${next.id}`} />
+      <KeyboardNav
+        prev={prev && `/pokemon/${prev.id}`}
+        next={next && `/pokemon/${next.id}`}
+      />
     </article>
   );
 }
