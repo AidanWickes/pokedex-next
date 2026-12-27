@@ -30,7 +30,7 @@ Most Pokédex sites show today's data whatever game you are playing. This one ad
 - Search by name or number and filter by type, with both kept in the URL.
 - Detail pages: species, Pokédex entry, type matchups, where to find it in the chosen game (place, method, levels, encounter rate, version exclusives; or how to evolve it when it isn't in the wild), height, weight, base stats, the moves it learns in the chosen game (level-up, TM/HM/TR, egg, tutor, with that game's power, accuracy, PP, type and category), evolution chain, cry, previous/next (also the ← → keys).
 - PokeAPI has no location data for some newer games (Scarlet & Violet, Legends: Arceus, Brilliant Diamond & Shining Pearl); the page says so rather than implying the Pokémon can't be caught.
-- Planned: marking Pokémon that are not in the chosen game.
+- Pokémon that aren't in the chosen game (not in its Pokédex and not found in it) fade in the album and the evolution chain, and their detail page says so.
 - No backend, accounts or user data. PokeAPI is the only data source.
 - Scope today is the original 151 (prerendered); other Pokémon render on demand through links.
 - **Scope will expand to more generations later.** New work must not hard-code 151 in layout, copy or logic; anything that does today (such as the "All 151 original Pokémon" subtitle and the list fetch limit) is a known place to change.
