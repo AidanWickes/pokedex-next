@@ -3,6 +3,7 @@ import {
   catchRows,
   chartFor,
   genNumber,
+  learnset,
   matchups,
   typesFor,
 } from "./games.js";
@@ -365,6 +366,101 @@ export async function getWhereToFind(id) {
   return Object.fromEntries(
     GAMES.map((game) => [game.id, catchRows(encounters, game, lookup)]),
   );
+}
+
+// A version group's generation ("x-y" → 6), for reading moves' past values.
+const gameGen = Object.fromEntries(GAMES.map((g) => [g.id, g.gen]));
+async function versionGroupGen(slug) {
+  gameGen[slug] ??= getJson(`${API}/version-group/${slug}`).then((g) =>
+    genNumber(g.generation.name),
+  );
+  return gameGen[slug];
+}
+
+// "tm24" → "TM24", from a machine resource.
+const machineLabel = (url) =>
+  getJson(url).then((m) => m.item.name.toUpperCase());
+
+// The moves a Pokémon learns in every game the picker offers. Move rows repeat across games,
+// so each distinct move version is sent once: { moves: [move], byGame: { [gameId]:
+// { status, level: [[i, level]], machine: [[i, "TM24"]], egg: [[i]], tutor: [[i]] } } }, i indexing moves.
+export async function getMoves(pokemon) {
+  const gameIds = new Set(GAMES.map((g) => g.id));
+  const learned = pokemon.moves.filter((m) =>
+    m.version_group_details.some((d) => gameIds.has(d.version_group.name)),
+  );
+  const resolved = (
+    await Promise.all(
+      learned.map(async ({ move, version_group_details }) => {
+        // By name: PokeAPI answers some numbered move URLs (/move/520/) with an empty "OK".
+        const data = await getJson(`${API}/move/${move.name}`);
+        if (!data?.id) return null;
+        const byMachine = new Set(
+          version_group_details
+            .filter((d) => d.move_learn_method.name === "machine")
+            .map((d) => d.version_group.name),
+        );
+        const [past, machines] = await Promise.all([
+          Promise.all(
+            data.past_values.map(async (v) => ({
+              gen: await versionGroupGen(v.version_group.name),
+              type: v.type?.name ?? null,
+              power: v.power,
+              accuracy: v.accuracy,
+              pp: v.pp,
+            })),
+          ),
+          Promise.all(
+            data.machines
+              .filter((m) => byMachine.has(m.version_group.name))
+              .map(async (m) => [
+                m.version_group.name,
+                await machineLabel(m.machine.url),
+              ]),
+          ),
+        ]);
+        return [
+          move.name,
+          {
+            name: english(data.names)[0]?.name ?? titleCase(move.name),
+            type: data.type.name,
+            power: data.power,
+            accuracy: data.accuracy,
+            pp: data.pp,
+            damageClass: data.damage_class.name,
+            past,
+            machines: Object.fromEntries(machines),
+          },
+        ];
+      }),
+    )
+  ).filter(Boolean);
+  const info = Object.fromEntries(resolved);
+  const known = learned.filter(({ move }) => info[move.name]);
+
+  const moves = [];
+  const index = new Map();
+  const keyOf = (row) => {
+    const { level, machine, ...move } = row;
+    const key = JSON.stringify(move);
+    if (!index.has(key)) index.set(key, moves.push(move) - 1);
+    return index.get(key);
+  };
+  const byGame = {};
+  for (const game of GAMES) {
+    const set = learnset(known, game, (slug) => info[slug]);
+    byGame[game.id] =
+      set.status === "found"
+        ? {
+            status: "found",
+            level: set.level.map((r) => [keyOf(r), r.level]),
+            machine: set.machine.map((r) => [keyOf(r), r.machine]),
+            egg: set.egg.map((r) => [keyOf(r)]),
+            tutor: set.tutor.map((r) => [keyOf(r)]),
+          }
+        : set;
+  }
+  return { moves, byGame };
 }
 
 // Match by name ("char") or dex number ("6", "#006", "15" → 15, 150, 151),

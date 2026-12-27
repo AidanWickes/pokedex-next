@@ -379,3 +379,92 @@ export function catchRows(encounters, game, { covered, place, condition }) {
   }
   return { status: "found", rows: [...merged.values()] };
 }
+
+// Before Gen 4 a damaging move was physical or special by its type, not by the move.
+const PHYSICAL_TYPES = new Set([
+  "normal",
+  "fighting",
+  "flying",
+  "poison",
+  "ground",
+  "rock",
+  "bug",
+  "ghost",
+  "steel",
+]);
+
+// A move as it was in a generation. `move.past` holds PokeAPI's past_values as
+// { gen, type, power, accuracy, pp }: "before generation `gen`, these fields were…" (null = unchanged).
+export function moveIn(move, gen) {
+  const later = move.past
+    .filter((p) => p.gen > gen)
+    .sort((a, b) => a.gen - b.gen);
+  const pick = (field) =>
+    later.find((p) => p[field] != null)?.[field] ?? move[field];
+  const type = pick("type");
+  const category =
+    move.damageClass === "status"
+      ? "status"
+      : gen <= 3
+        ? PHYSICAL_TYPES.has(type)
+          ? "physical"
+          : "special"
+        : move.damageClass;
+  return {
+    name: move.name,
+    type,
+    category,
+    power: pick("power"),
+    accuracy: pick("accuracy"),
+    pp: pick("pp"),
+  };
+}
+
+const LEARN_METHODS = {
+  "level-up": "level",
+  machine: "machine",
+  egg: "egg",
+  tutor: "tutor",
+};
+const MACHINE_ORDER = ["TM", "HM", "TR"];
+const machineRank = (label) => {
+  const [, kind, n] = /^(TM|HM|TR)(\d+)/.exec(label ?? "") ?? [, "TR", "999"];
+  return MACHINE_ORDER.indexOf(kind) * 1000 + Number(n);
+};
+
+// The moves a Pokémon learns in one game, grouped by how: level-up (by level; 0 means on
+// evolving), TM/HM/TR (by machine number), egg and tutor (by name). `moves` is PokeAPI's
+// pokemon.moves; `info(slug)` gives { name, type, power, accuracy, pp, damageClass, past, machines },
+// where machines maps a game id to "TM24". Returns { status: "no-data" } | { status: "found", ...groups }.
+export function learnset(moves, game, info) {
+  const groups = { level: [], machine: [], egg: [], tutor: [] };
+  let any = false;
+  for (const { move, version_group_details } of moves) {
+    for (const d of version_group_details) {
+      if (d.version_group.name !== game.id) continue;
+      any = true;
+      const group = LEARN_METHODS[d.move_learn_method.name];
+      if (!group) continue;
+      const m = info(move.name);
+      const row = moveIn(m, game.gen);
+      if (group === "level") row.level = d.level_learned_at;
+      if (group === "machine") row.machine = m.machines[game.id] ?? null;
+      if (
+        !groups[group].some((r) => r.name === row.name && r.level === row.level)
+      )
+        groups[group].push(row);
+    }
+  }
+  if (!any) return { status: "no-data" };
+  groups.level.sort(
+    (a, b) => a.level - b.level || a.name.localeCompare(b.name),
+  );
+  groups.machine.sort(
+    (a, b) =>
+      machineRank(a.machine) - machineRank(b.machine) ||
+      a.name.localeCompare(b.name),
+  );
+  groups.egg.sort((a, b) => a.name.localeCompare(b.name));
+  groups.tutor.sort((a, b) => a.name.localeCompare(b.name));
+  return { status: "found", ...groups };
+}
