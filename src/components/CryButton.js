@@ -21,7 +21,7 @@ export default function CryButton({ src }) {
     <button
       type="button"
       onClick={play}
-      className="inline-flex items-center gap-1.5 rounded-full bg-stone-100 px-3 py-1 text-sm font-semibold text-stone-800 transition-colors hover:bg-stone-200"
+      className="inline-flex items-center gap-1.5 rounded-full bg-stone-100 px-3 py-1 text-sm coarse:min-h-11 font-semibold text-stone-800 transition-colors hover:bg-stone-200"
     >
       <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.75" className="size-4">
         <path d="M3 8v4h3l4 3V5L6 8H3Z" fill="currentColor" stroke="none" />

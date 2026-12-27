@@ -8,6 +8,10 @@ module.exports = {
   ],
   theme: {
     extend: {
+      // Touch screens: `coarse:min-h-11` lifts small controls to a 44px target.
+      screens: { coarse: { raw: "(pointer: coarse)" } },
+      // Named in DESIGN.md: text on the sunset backdrop, and every card face.
+      colors: { "ember-ink": "#431407", "card-cream": "#fffaf3" },
       fontFamily: {
         display: ["var(--font-display)", "Georgia", "serif"],
       },

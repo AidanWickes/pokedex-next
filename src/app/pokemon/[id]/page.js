@@ -42,7 +42,7 @@ function Neighbour({ pokemon, next }) {
       href={`/pokemon/${pokemon.id}`}
       rel={next ? "next" : "prev"}
       aria-keyshortcuts={next ? "ArrowRight" : "ArrowLeft"}
-      className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-orange-950/80 transition-colors hover:bg-white/40 hover:text-stone-900 ${next ? "ml-auto" : ""}`}
+      className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-ember-ink/80 coarse:min-h-11 transition-colors hover:bg-white/40 hover:text-stone-900 ${next ? "ml-auto" : ""}`}
     >
       {!next && <Chevron />}
       <span className="tabular-nums">{dexNumber(pokemon.id)}</span>
@@ -143,9 +143,9 @@ export default async function Page({ params }) {
 
       <nav aria-label="Previous and next Pokémon" className="mt-6 flex items-center gap-4">
         {prev && <Neighbour pokemon={prev} />}
-        <p className="mx-auto hidden text-xs text-orange-950/80 md:block">
-          <kbd className="rounded border border-orange-950/20 bg-white/40 px-1.5 py-0.5 font-sans">←</kbd>{" "}
-          <kbd className="rounded border border-orange-950/20 bg-white/40 px-1.5 py-0.5 font-sans">→</kbd> to browse
+        <p className="mx-auto hidden text-xs text-ember-ink/80 md:block">
+          <kbd className="rounded border border-ember-ink/20 bg-white/40 px-1.5 py-0.5 font-sans">←</kbd>{" "}
+          <kbd className="rounded border border-ember-ink/20 bg-white/40 px-1.5 py-0.5 font-sans">→</kbd> to browse
         </p>
         {next && <Neighbour pokemon={next} next />}
       </nav>
