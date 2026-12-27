@@ -10,9 +10,9 @@ A fast, searchable Pokédex for the original 151 Pokémon, built with the Next.j
 
 ## Features
 
-- **Collectible cards:** every Pokémon is an original trading-card design with a frame coloured by type, a halftone art window and its species and base stat total. Cards tilt toward the pointer, with a reverse-holo foil that shimmers behind the artwork.
+- **Collectible cards:** every Pokémon is an original trading-card design with a frame coloured by type, a halftone art window and its species and base stat total. Cards tilt toward the pointer, with a reverse-holo foil that shimmers behind the artwork. Legendary and mythical Pokémon get gold cards with a permanent foil.
 - **Browse, search and filter:** find any of the 151 by name (`char`) or number (`6`, `#006`), and filter by type. The search lives in the URL (`/?type=fire&q=char`), so it survives the back button and can be shared.
-- **Detail pages:** official artwork, species and Pokédex entry, colour-coded type badges, height and weight in metric units, base stats as bars, the full evolution chain with how each stage evolves, a button to play the Pokémon's cry, and previous/next links (or the ← → keys).
+- **Detail pages:** official artwork, species and Pokédex entry, colour-coded type badges, height and weight in metric units, base stats as bars, the full evolution chain as mini cards with how each stage evolves, a button to play the Pokémon's cry, and previous/next links (or the ← → keys).
 - **Smooth navigation:** the card you click grows into the large card on its detail page using React's `<ViewTransition>` and the browser View Transitions API. Turned off for visitors who prefer reduced motion.
 - **Share previews:** every page has its own generated preview image (`next/og`) for links shared on Slack, X or LinkedIn, with the artwork, types and species.
 - **Static by default:** the home page and all 151 detail pages are prerendered at build time. Any other ID or name (`/pokemon/pikachu`, `/pokemon/200`) renders on demand and is then cached.

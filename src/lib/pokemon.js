@@ -63,10 +63,12 @@ export async function getAllPokemon() {
 // Genus, latest English Pokédex entry and evolution stages for a Pokémon.
 const english = (list) => list.filter((e) => e.language.name === "en");
 
-// "Flame Pokémon"
-export async function getGenus(pokemon) {
+const rarityOf = (species) => (species.is_mythical ? "mythical" : species.is_legendary ? "legendary" : "");
+
+// What a card needs from the species: "Flame Pokémon" and "legendary"/"mythical"/"".
+export async function getCardSpecies(pokemon) {
   const species = await getJson(pokemon.species.url);
-  return english(species.genera)[0]?.genus ?? "";
+  return { genus: english(species.genera)[0]?.genus ?? "", rarity: rarityOf(species) };
 }
 
 export async function getSpeciesInfo(pokemon) {
@@ -74,6 +76,7 @@ export async function getSpeciesInfo(pokemon) {
   const chain = await getJson(species.evolution_chain.url);
   return {
     genus: english(species.genera)[0]?.genus ?? "",
+    rarity: rarityOf(species),
     flavor: english(species.flavor_text_entries).at(-1)?.flavor_text.replace(/\s+/g, " ").trim() ?? "",
     stages: evolutionStages(chain.chain),
   };
@@ -113,11 +116,12 @@ export function evolutionStages(root) {
 // Match by name ("char") or dex number ("6", "#006", "15" → 15, 150, 151),
 // optionally limited to one type.
 // The fields a trading card shows.
-export const cardData = (pokemon, genus) => ({
+export const cardData = (pokemon, { genus = "", rarity = "" } = {}) => ({
   id: pokemon.id,
   name: displayName(pokemon.name),
   types: pokemon.types.map((t) => t.type.name),
   genus,
+  rarity,
   total: pokemon.stats.reduce((sum, s) => sum + s.base_stat, 0),
 });
 

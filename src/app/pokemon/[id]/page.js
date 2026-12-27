@@ -64,8 +64,12 @@ export default async function Page({ params }) {
   const data = await getData(id);
   const name = displayName(data.name);
   const tone = typeStyle(data.types[0].type.name);
-  const [all, { genus, flavor, stages }] = await Promise.all([getAllPokemon(), getSpeciesInfo(data)]);
-  const card = cardData(data, genus);
+  const [all, { genus, rarity, flavor, stages }] = await Promise.all([getAllPokemon(), getSpeciesInfo(data)]);
+  const card = cardData(data, { genus, rarity });
+  // Evolution members as mini cards (types come from each Pokémon's own data).
+  const evolution = await Promise.all(
+    stages.map((stage) => Promise.all(stage.map(async (m) => ({ ...m, card: cardData(await getPokemon(m.id)) })))),
+  );
   const prev = all[data.id - 2];
   const next = all[data.id];
 
@@ -134,7 +138,7 @@ export default async function Page({ params }) {
           </dl>
         </div>
 
-        <Evolution stages={stages} currentId={data.id} />
+        <Evolution stages={evolution} currentId={data.id} />
       </div>
 
       <nav aria-label="Previous and next Pokémon" className="mt-6 flex items-center gap-4">
