@@ -40,7 +40,7 @@ async function getData(id) {
   return (await getPokemon(id)) ?? notFound();
 }
 
-// Prerender the original 151; any other ID or name still renders on demand.
+// Prerender every species; forms and names (/pokemon/pikachu) render on demand.
 export async function generateStaticParams() {
   const all = await getAllPokemon();
   return all.map(({ id }) => ({ id: String(id) }));
@@ -85,15 +85,15 @@ export async function generateMetadata({ params }) {
   const { id } = await params;
   const data = await getData(id);
   const { flavor } = await getSpeciesInfo(data);
-  return { title: displayName(data.name), description: flavor };
+  return { title: displayName(data.species.name), description: flavor };
 }
 
 export default async function Page({ params }) {
   const { id } = await params;
   const data = await getData(id);
-  const name = displayName(data.name);
+  const name = displayName(data.species.name);
   const tone = typeStyle(data.types[0].type.name);
-  const [all, { genus, rarity, flavor, stages }] = await Promise.all([
+  const [all, { genus, rarity, gen, flavor, stages }] = await Promise.all([
     getAllPokemon(),
     getSpeciesInfo(data),
   ]);
@@ -170,7 +170,7 @@ export default async function Page({ params }) {
           </div>
 
           <div className="p-6 sm:p-10">
-            <GameNotice missingIn={card.missingIn} />
+            <GameNotice missingIn={card.missingIn} gen={gen} />
             {data.cries?.latest && <CryButton src={data.cries.latest} />}
 
             {flavor && (
@@ -180,7 +180,11 @@ export default async function Page({ params }) {
             )}
 
             <Matchups byGen={matchups} />
-            <WhereToFind byGame={whereToFind} evolveFrom={evolveFrom} />
+            <WhereToFind
+              byGame={whereToFind}
+              evolveFrom={evolveFrom}
+              missingIn={card.missingIn}
+            />
 
             <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-2 border-y-2 border-dashed border-board/20 py-4">
               <div className="flex items-baseline gap-2">
@@ -233,7 +237,11 @@ export default async function Page({ params }) {
             </dl>
           </div>
 
-          <Moves moves={moves.moves} byGame={moves.byGame} />
+          <Moves
+            moves={moves.moves}
+            byGame={moves.byGame}
+            missingIn={card.missingIn}
+          />
           <Evolution stages={evolution} currentId={data.id} />
         </div>
       </div>

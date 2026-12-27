@@ -27,7 +27,7 @@ export default async function Home() {
           Pokédex
         </h1>
         <p className="mt-3 font-display text-xl text-white sm:text-2xl">
-          All {pokemon.length} original Pokémon
+          All {pokemon.length} Pokémon
         </p>
         <GamePicker className="mt-6 justify-center" />
       </header>

@@ -6,9 +6,11 @@ import { useGame } from "@/lib/useGame";
 
 // The moves this Pokémon learns in the player's game, as that game had them (power,
 // type and physical/special can differ between games). Data shape: see getMoves.
-export default function Moves({ moves, byGame }) {
+export default function Moves({ moves, byGame, missingIn }) {
   const game = useGame();
   const set = byGame[game.id];
+  // Not in this game and no moves for it: GameNotice already says so.
+  if (set.status === "no-data" && missingIn.includes(game.id)) return null;
   const machines = set.machine?.map(([, label]) => label) ?? [];
   const kinds = ["TM", "HM", "TR"].filter((k) =>
     machines.some((m) => m?.startsWith(k)),

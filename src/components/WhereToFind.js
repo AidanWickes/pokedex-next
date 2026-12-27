@@ -7,9 +7,11 @@ const SHOWN = 6; // places listed before the rest fold away
 
 // Where and how to catch this Pokémon in the player's game. `byGame` is precomputed on the
 // server for every game; `evolveFrom` ({ id, name, how }) is the hint when it isn't in the wild.
-export default function WhereToFind({ byGame, evolveFrom }) {
+export default function WhereToFind({ byGame, evolveFrom, missingIn }) {
   const game = useGame();
   const where = byGame[game.id];
+  // Not in this game, so nowhere to find it: GameNotice already says so.
+  if (missingIn.includes(game.id)) return null;
   const places = groupByPlace(where.rows ?? []);
 
   return (

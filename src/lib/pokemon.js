@@ -18,16 +18,30 @@ export const dexNumber = (id) => `#${pad(id)}`;
 // Stickers per album page. The album runs in Pokédex order, so #n sits on page ceil(n / PAGE_SIZE).
 export const PAGE_SIZE = 12;
 
-// PokeAPI slugs that don't title-case into the real name.
+// Species slugs that don't title-case into the English name (checked against all 1025).
 const NAMES = {
   "nidoran-f": "Nidoran♀",
   "nidoran-m": "Nidoran♂",
-  "mr-mime": "Mr. Mime",
   farfetchd: "Farfetch’d",
+  "mr-mime": "Mr. Mime",
+  "ho-oh": "Ho-Oh",
+  "mime-jr": "Mime Jr.",
+  "porygon-z": "Porygon-Z",
+  flabebe: "Flabébé",
+  "type-null": "Type: Null",
+  "jangmo-o": "Jangmo-o",
+  "hakamo-o": "Hakamo-o",
+  "kommo-o": "Kommo-o",
+  sirfetchd: "Sirfetch’d",
+  "mr-rime": "Mr. Rime",
+  "wo-chien": "Wo-Chien",
+  "chien-pao": "Chien-Pao",
+  "ting-lu": "Ting-Lu",
+  "chi-yu": "Chi-Yu",
 };
 
-export const displayName = (slug) =>
-  NAMES[slug] ?? slug.charAt(0).toUpperCase() + slug.slice(1);
+// Takes a species slug ("iron-moth"), not a Pokémon slug, which can carry a form ("deoxys-normal").
+export const displayName = (slug) => NAMES[slug] ?? titleCase(slug);
 
 // Full class strings so Tailwind can see them. `frame` is a gradient (pair with bg-gradient-*);
 // `solid` is the type's printed ink, for white text.
@@ -178,10 +192,10 @@ export const getPokemon = (idOrName) =>
     `${API}/pokemon/${encodeURIComponent(String(idOrName).toLowerCase())}`,
   );
 
-// The original 151, as { id, slug }.
+// Every species in National Dex order, as { id, slug }.
 export async function getAllPokemon() {
-  const { results } = await getJson(`${API}/pokemon?limit=151`);
-  return results.map((p, index) => ({ id: index + 1, slug: p.name }));
+  const { results } = await getJson(`${API}/pokemon-species?limit=10000`);
+  return results.map((p) => ({ id: idFromUrl(p.url), slug: p.name }));
 }
 
 // Genus, latest English Pokédex entry and evolution stages for a Pokémon.
@@ -205,6 +219,7 @@ export async function getSpeciesInfo(pokemon) {
   return {
     genus: english(species.genera)[0]?.genus ?? "",
     rarity: rarityOf(species),
+    gen: genNumber(species.generation.name),
     flavor:
       english(species.flavor_text_entries)
         .at(-1)
@@ -258,7 +273,7 @@ const typeNames = (list) => list.map((t) => t.type.name);
 // lets the card show the types of the game the player picked: see typesFor in games.js.
 export const cardData = (pokemon, { genus = "", rarity = "" } = {}) => ({
   id: pokemon.id,
-  name: displayName(pokemon.name),
+  name: displayName(pokemon.species.name),
   types: typeNames(pokemon.types),
   ...(pokemon.past_types?.length && {
     pastTypes: pokemon.past_types.map((p) => ({

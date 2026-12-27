@@ -2,12 +2,12 @@ import { ImageResponse } from "next/og";
 import OgSticker from "@/components/OgSticker";
 import { DISPLAY, OG_BACKGROUND, OG_SIZE, SANS, loadGoogleFont } from "@/lib/og";
 
-export const alt = "Pokédex: all 151 original Pokémon as a sticker album";
+export const alt = "Pokédex: every Pokémon as a sticker album, for the game you’re playing";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
 const TITLE = "Pokédex";
-const SUBTITLE = "All 151 original Pokémon";
+const SUBTITLE = "Every Pokémon, for the game you’re playing";
 const STARTERS = [
   { id: 1, name: "Bulbasaur", type: "grass", rotate: -5, top: 70, left: 640 },
   { id: 4, name: "Charmander", type: "fire", rotate: 3, top: 150, left: 820 },

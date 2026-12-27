@@ -12,7 +12,8 @@ const lilita = Lilita_One({
 
 export const metadata = {
   title: { default: "Pokédex", template: "%s | Pokédex" },
-  description: "Browse the original 151 Pokémon.",
+  description:
+    "A Pokédex that adapts to the game you’re playing: matchups, where to catch, and moves.",
   openGraph: { siteName: "Pokédex", type: "website" },
   twitter: { card: "summary_large_image" },
 };
