@@ -4,6 +4,7 @@ import {
   cardData,
   getAllPokemon,
   getCardSpecies,
+  getMissingIn,
   getPokemon,
 } from "@/lib/pokemon";
 
@@ -12,7 +13,10 @@ export default async function Home() {
   const pokemon = await Promise.all(
     all.map(async ({ id }) => {
       const data = await getPokemon(id);
-      return cardData(data, await getCardSpecies(data));
+      return {
+        ...cardData(data, await getCardSpecies(data)),
+        missingIn: await getMissingIn(id),
+      };
     }),
   );
 

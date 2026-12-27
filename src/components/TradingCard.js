@@ -77,7 +77,10 @@ export default function TradingCard({
 }) {
   const { id, name, genus, rarity, total } = pokemon;
   // Types as they are in the player's game (Clefairy is Normal before Gen 6).
-  const types = typesFor(pokemon, useGame().gen);
+  const game = useGame();
+  const types = typesFor(pokemon, game.gen);
+  // Not in the player's game: the print fades to grey and says so.
+  const absent = pokemon.missingIn?.includes(game.id);
   const tone = typeStyle(types[0]);
   const s = SIZES[size];
   const Root = href ? Link : "div";
@@ -96,7 +99,9 @@ export default function TradingCard({
         <span
           className={`flex h-full flex-col overflow-hidden ${s.face} ${tone.soft}`}
         >
-          <span className={`relative block bg-gradient-to-br ${tone.frame}`}>
+          <span
+            className={`relative block bg-gradient-to-br ${tone.frame} transition-[filter,opacity] duration-300 motion-reduce:transition-none ${absent ? "opacity-60 grayscale" : ""}`}
+          >
             <span aria-hidden="true" className="ben-day absolute inset-0" />
             <Image
               src={artwork(id)}
@@ -115,6 +120,16 @@ export default function TradingCard({
               </span>
             )}
           </span>
+          {absent &&
+            (mini ? (
+              <span className="sr-only">Not in {game.name}</span>
+            ) : (
+              <span
+                className={`relative -mt-3.5 self-center rounded-full bg-board-deep px-2.5 py-0.5 font-semibold text-white ${s.small}`}
+              >
+                Not in this game
+              </span>
+            ))}
           <span className={`flex flex-1 flex-col ${s.text}`}>
             <span
               className={`min-w-0 hyphens-auto break-words font-display leading-tight ${s.name}`}

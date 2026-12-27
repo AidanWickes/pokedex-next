@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import BackLink from "@/components/BackLink";
 import CryButton from "@/components/CryButton";
 import Evolution from "@/components/Evolution";
+import GameNotice from "@/components/GameNotice";
 import GamePicker from "@/components/GamePicker";
 import KeyHint from "@/components/KeyHint";
 import KeyboardNav from "@/components/KeyboardNav";
@@ -17,6 +18,7 @@ import {
   displayName,
   getAllPokemon,
   getMatchups,
+  getMissingIn,
   getMoves,
   getPokemon,
   getSpeciesInfo,
@@ -95,7 +97,10 @@ export default async function Page({ params }) {
     getAllPokemon(),
     getSpeciesInfo(data),
   ]);
-  const card = cardData(data, { genus, rarity });
+  const card = {
+    ...cardData(data, { genus, rarity }),
+    missingIn: await getMissingIn(data.id),
+  };
   const [matchups, whereToFind, moves] = await Promise.all([
     getMatchups(card),
     getWhereToFind(data.id),
@@ -117,7 +122,10 @@ export default async function Page({ params }) {
       Promise.all(
         stage.map(async (m) => ({
           ...m,
-          card: cardData(await getPokemon(m.id)),
+          card: {
+            ...cardData(await getPokemon(m.id)),
+            missingIn: await getMissingIn(m.id),
+          },
         })),
       ),
     ),
@@ -162,6 +170,7 @@ export default async function Page({ params }) {
           </div>
 
           <div className="p-6 sm:p-10">
+            <GameNotice missingIn={card.missingIn} />
             {data.cries?.latest && <CryButton src={data.cries.latest} />}
 
             {flavor && (

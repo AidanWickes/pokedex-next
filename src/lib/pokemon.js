@@ -463,6 +463,40 @@ export async function getMoves(pokemon) {
   return { moves, byGame };
 }
 
+// Each game's Pokédex as a set of species ids (Sword & Shield and Scarlet & Violet include their DLC dexes).
+let dexes;
+function getDexes() {
+  dexes ??= Promise.all(
+    GAMES.map(async (game) => {
+      const group = await getJson(`${API}/version-group/${game.id}`);
+      const lists = await Promise.all(
+        group.pokedexes.map((d) => getJson(d.url)),
+      );
+      return [
+        game.id,
+        new Set(
+          lists.flatMap((d) =>
+            d.pokemon_entries.map((e) => idFromUrl(e.pokemon_species.url)),
+          ),
+        ),
+      ];
+    }),
+  ).then(Object.fromEntries);
+  return dexes;
+}
+
+// The games a Pokémon isn't in: not in that game's Pokédex and not found anywhere in it
+// (Black & White's dex has none of the original 151, but some turn up after the story).
+export async function getMissingIn(id) {
+  const [dex, encounters] = await Promise.all([getDexes(), encountersOf(id)]);
+  const versions = new Set(
+    encounters.flatMap((e) => e.version_details.map((v) => v.version.name)),
+  );
+  return GAMES.filter(
+    (g) => !dex[g.id].has(id) && !g.versions.some(([v]) => versions.has(v)),
+  ).map((g) => g.id);
+}
+
 // Match by name ("char") or dex number ("6", "#006", "15" → 15, 150, 151),
 // optionally limited to one type.
 
