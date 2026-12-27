@@ -1,18 +1,18 @@
 // Run: npm test
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { searchPokemon, displayName } from "./pokemon.js";
+import { displayName, evolutionStages, filterPokemon } from "./pokemon.js";
 
 const list = [
-  { id: 6, name: "Charizard" },
-  { id: 15, name: "Beedrill" },
-  { id: 122, name: "Mr. Mime" },
-  { id: 150, name: "Mewtwo" },
-  { id: 151, name: "Mew" },
+  { id: 6, name: "Charizard", types: ["fire", "flying"] },
+  { id: 15, name: "Beedrill", types: ["bug", "poison"] },
+  { id: 122, name: "Mr. Mime", types: ["psychic", "fairy"] },
+  { id: 150, name: "Mewtwo", types: ["psychic"] },
+  { id: 151, name: "Mew", types: ["psychic"] },
 ];
-const ids = (q) => searchPokemon(list, q).map((p) => p.id);
+const ids = (q, type) => filterPokemon(list, q, type).map((p) => p.id);
 
-test("search", () => {
+test("search by name or number", () => {
   assert.deepEqual(ids(""), [6, 15, 122, 150, 151]);
   assert.deepEqual(ids("  CHAR "), [6]);
   assert.deepEqual(ids("mew"), [150, 151]);
@@ -20,6 +20,37 @@ test("search", () => {
   assert.deepEqual(ids("15"), [15, 150, 151]);
   assert.deepEqual(ids("mr."), [122]);
   assert.deepEqual(ids("zzz"), []);
+});
+
+test("filter by type, alone and with search", () => {
+  assert.deepEqual(ids("", "psychic"), [122, 150, 151]);
+  assert.deepEqual(ids("mew", "psychic"), [150, 151]);
+  assert.deepEqual(ids("char", "psychic"), []);
+});
+
+test("evolution stages and methods", () => {
+  const node = (name, id, details, evolves_to = []) => ({
+    species: { name, url: `https://pokeapi.co/api/v2/pokemon-species/${id}/` },
+    evolution_details: details,
+    evolves_to,
+  });
+  const chain = node("eevee", 133, [], [
+    node("vaporeon", 134, [{ item: { name: "water-stone" }, trigger: { name: "use-item" } }]),
+    node("espeon", 196, [{ min_happiness: 160, trigger: { name: "level-up" } }]),
+  ]);
+  assert.deepEqual(evolutionStages(chain), [
+    [{ id: 133, slug: "eevee", how: "" }],
+    [
+      { id: 134, slug: "vaporeon", how: "Water Stone" },
+      { id: 196, slug: "espeon", how: "Friendship" },
+    ],
+  ]);
+  const linear = node("abra", 63, [], [
+    node("kadabra", 64, [{ min_level: 16, trigger: { name: "level-up" } }], [
+      node("alakazam", 65, [{ trigger: { name: "trade" } }]),
+    ]),
+  ]);
+  assert.deepEqual(evolutionStages(linear).map((s) => s[0].how), ["", "Level 16", "Trade"]);
 });
 
 test("displayName", () => {

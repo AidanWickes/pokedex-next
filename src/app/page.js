@@ -1,9 +1,14 @@
 import PokemonGrid from "@/components/PokemonGrid";
-import { displayName, getAllPokemon } from "@/lib/pokemon";
+import { displayName, getAllPokemon, getPokemon } from "@/lib/pokemon";
 
 export default async function Home() {
   const all = await getAllPokemon();
-  const pokemon = all.map(({ id, slug }) => ({ id, name: displayName(slug) }));
+  const pokemon = await Promise.all(
+    all.map(async ({ id }) => {
+      const data = await getPokemon(id);
+      return { id, name: displayName(data.name), types: data.types.map((t) => t.type.name) };
+    }),
+  );
 
   return (
     <>
