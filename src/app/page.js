@@ -1,8 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 
 async function getData() {
-  const res = await fetch('https://pokeapi.co/api/v2/pokemon?limit=151');
+  const res = await fetch('https://pokeapi.co/api/v2/pokemon?limit=151', { cache: 'force-cache' });
 
   if (!res.ok) {
     throw new Error('Failed to fetch data');
@@ -24,10 +23,10 @@ export default async function Home() {
 
   return (
     <main className="container mx-auto pt-8 min-h-screen">
-      <h1 className="text-4xl font-bold mb-8 text-center">NEXTJS</h1>
+      <h1 className="text-4xl font-bold mb-8 text-center">Pokédex</h1>
       <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {data.map((pokemon, index) => (
-          <li key={index}>
+        {data.map((pokemon) => (
+          <li key={pokemon.id}>
             <Link href={`/pokemon/${pokemon.id}`} className="flex flex-col justify-center items-center max-w-sm bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700">
               <img src={pokemon.image} alt={pokemon.name} className="rounded-t-lg" />
               <div className="p-5">
