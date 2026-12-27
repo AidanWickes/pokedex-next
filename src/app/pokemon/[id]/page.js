@@ -7,6 +7,7 @@ import GamePicker from "@/components/GamePicker";
 import KeyHint from "@/components/KeyHint";
 import KeyboardNav from "@/components/KeyboardNav";
 import Matchups from "@/components/Matchups";
+import Moves from "@/components/Moves";
 import TradingCard from "@/components/TradingCard";
 import WhereToFind from "@/components/WhereToFind";
 import {
@@ -16,6 +17,7 @@ import {
   displayName,
   getAllPokemon,
   getMatchups,
+  getMoves,
   getPokemon,
   getSpeciesInfo,
   getWhereToFind,
@@ -94,9 +96,10 @@ export default async function Page({ params }) {
     getSpeciesInfo(data),
   ]);
   const card = cardData(data, { genus, rarity });
-  const [matchups, whereToFind] = await Promise.all([
+  const [matchups, whereToFind, moves] = await Promise.all([
     getMatchups(card),
     getWhereToFind(data.id),
+    getMoves(data),
   ]);
   // The stage before this one, for "Evolve it from …" when it isn't found in the wild.
   const stage = stages.findIndex((s) => s.some((m) => m.id === data.id));
@@ -221,6 +224,7 @@ export default async function Page({ params }) {
             </dl>
           </div>
 
+          <Moves moves={moves.moves} byGame={moves.byGame} />
           <Evolution stages={evolution} currentId={data.id} />
         </div>
       </div>

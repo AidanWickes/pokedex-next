@@ -1,7 +1,7 @@
 // Run: npm test
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { GAMES, catchRows, chartFor, genNumber, matchups, typesFor } from "./games.js";
+import { GAMES, catchRows, chartFor, genNumber, learnset, matchups, moveIn, typesFor } from "./games.js";
 
 const rel = (double = [], half = [], none = []) => ({
   double_damage_to: double.map((name) => ({ name })),
@@ -64,4 +64,30 @@ test("where to catch it, per game", () => {
   ]);
   assert.deepEqual(catchRows(encounters, game("crystal"), names), { status: "no-data" });
   assert.deepEqual(catchRows([], game("red-blue"), names), { status: "none" });
+});
+
+test("moves as they were in each game", () => {
+  const bite = { name: "Bite", type: "dark", power: 60, accuracy: 100, pp: 25, damageClass: "physical", past: [{ gen: 2, type: "normal", power: null, accuracy: null, pp: null }] };
+  const thunderbolt = { name: "Thunderbolt", type: "electric", power: 90, accuracy: 100, pp: 15, damageClass: "special", past: [{ gen: 6, type: null, power: 95, accuracy: null, pp: null }], machines: { "red-blue": "TM24" } };
+  assert.deepEqual(moveIn(bite, 1), { name: "Bite", type: "normal", category: "physical", power: 60, accuracy: 100, pp: 25 });
+  // Gen 3: Dark moves were special, whatever the move.
+  assert.equal(moveIn(bite, 3).category, "special");
+  assert.equal(moveIn(bite, 4).category, "physical");
+  assert.equal(moveIn(thunderbolt, 5).power, 95);
+  assert.equal(moveIn(thunderbolt, 6).power, 90);
+
+  const moves = [
+    { move: { name: "thunderbolt" }, version_group_details: [
+      { version_group: { name: "red-blue" }, move_learn_method: { name: "machine" }, level_learned_at: 0 },
+      { version_group: { name: "yellow" }, move_learn_method: { name: "level-up" }, level_learned_at: 26 },
+    ] },
+    { move: { name: "bite" }, version_group_details: [{ version_group: { name: "red-blue" }, move_learn_method: { name: "stadium-surfing-pikachu" }, level_learned_at: 0 }] },
+  ];
+  const info = (slug) => ({ thunderbolt, bite })[slug];
+  const game = (id) => GAMES.find((g) => g.id === id);
+  const rb = learnset(moves, game("red-blue"), info);
+  assert.deepEqual(rb.machine, [{ name: "Thunderbolt", type: "electric", category: "special", power: 95, accuracy: 100, pp: 15, machine: "TM24" }]);
+  assert.deepEqual([rb.level, rb.egg, rb.tutor], [[], [], []]);
+  assert.equal(learnset(moves, game("yellow"), info).level[0].level, 26);
+  assert.deepEqual(learnset(moves, game("scarlet-violet"), info), { status: "no-data" });
 });
