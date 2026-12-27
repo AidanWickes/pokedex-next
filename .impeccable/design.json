@@ -1,0 +1,1133 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-27T15:42:00+00:00",
+  "title": "Design System: Pokédex",
+  "extensions": {
+    "colorMeta": {
+      "sunset-apricot": {
+        "role": "primary",
+        "displayName": "Sunset Apricot",
+        "canonical": "#fdba74",
+        "tonalRamp": [
+          "#270000",
+          "#471000",
+          "#693100",
+          "#8c5100",
+          "#b17329",
+          "#d6964f",
+          "#fdba74",
+          "#ffdf98"
+        ]
+      },
+      "sunset-rose": {
+        "role": "primary",
+        "displayName": "Sunset Rose",
+        "canonical": "#fda4af",
+        "tonalRamp": [
+          "#290002",
+          "#4c0017",
+          "#6f2433",
+          "#934551",
+          "#b86672",
+          "#df8894",
+          "#ffacb7",
+          "#ffd1dc"
+        ]
+      },
+      "binder-glow": {
+        "role": "primary",
+        "displayName": "Binder Glow",
+        "canonical": "#f472b6",
+        "tonalRamp": [
+          "#320015",
+          "#570031",
+          "#7d004f",
+          "#a4266f",
+          "#cb4c91",
+          "#f371b5",
+          "#ff95da",
+          "#ffbbff"
+        ]
+      },
+      "card-cream": {
+        "role": "neutral",
+        "displayName": "Card Cream",
+        "canonical": "#fffaf3",
+        "tonalRamp": [
+          "#0e0b07",
+          "#28241f",
+          "#45413c",
+          "#65615b",
+          "#86827b",
+          "#a9a49e",
+          "#cdc8c2",
+          "#f3eee7"
+        ]
+      },
+      "sleeve-white": {
+        "role": "neutral",
+        "displayName": "Sleeve White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1c1917",
+        "tonalRamp": [
+          "#0d0b09",
+          "#272422",
+          "#45413f",
+          "#64605e",
+          "#85817f",
+          "#a8a4a1",
+          "#ccc8c5",
+          "#f2edeb"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Ink Soft",
+        "canonical": "#44403c",
+        "tonalRamp": [
+          "#0e0a07",
+          "#282421",
+          "#45413d",
+          "#65605c",
+          "#86817d",
+          "#a9a49f",
+          "#cdc8c3",
+          "#f3ede8"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "#57534e",
+        "tonalRamp": [
+          "#0e0b07",
+          "#282420",
+          "#45413c",
+          "#65605b",
+          "#86827c",
+          "#a9a49f",
+          "#cdc8c2",
+          "#f2eee8"
+        ]
+      },
+      "ink-quiet": {
+        "role": "neutral",
+        "displayName": "Ink Quiet",
+        "canonical": "#78716c",
+        "tonalRamp": [
+          "#0f0a07",
+          "#2a2420",
+          "#47413c",
+          "#67605b",
+          "#88817c",
+          "#aba39e",
+          "#cfc7c2",
+          "#f5ede7"
+        ]
+      },
+      "rule-line": {
+        "role": "neutral",
+        "displayName": "Rule Line",
+        "canonical": "#e7e5e4",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262524",
+          "#434241",
+          "#626160",
+          "#848281",
+          "#a6a4a4",
+          "#cac9c8",
+          "#f0eeed"
+        ]
+      },
+      "track-stone": {
+        "role": "neutral",
+        "displayName": "Track Stone",
+        "canonical": "#f5f5f4",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252524",
+          "#424241",
+          "#616160",
+          "#828281",
+          "#a5a5a4",
+          "#c9c9c8",
+          "#eeeeed"
+        ]
+      },
+      "ember-ink": {
+        "role": "neutral",
+        "displayName": "Ember Ink",
+        "canonical": "#431407",
+        "tonalRamp": [
+          "#220000",
+          "#431407",
+          "#643224",
+          "#875142",
+          "#ab7262",
+          "#d09484",
+          "#f6b8a7",
+          "#ffddcb"
+        ]
+      },
+      "selection-blush": {
+        "role": "neutral",
+        "displayName": "Selection Blush",
+        "canonical": "#fecdd3",
+        "tonalRamp": [
+          "#1d0106",
+          "#3b181f",
+          "#5c353b",
+          "#7d545a",
+          "#a1757b",
+          "#c5979d",
+          "#ebbbc1",
+          "#ffe0e6"
+        ]
+      },
+      "selection-ink": {
+        "role": "neutral",
+        "displayName": "Selection Ink",
+        "canonical": "#4c0519",
+        "tonalRamp": [
+          "#280002",
+          "#4a0317",
+          "#6d2633",
+          "#914752",
+          "#b66872",
+          "#dc8a94",
+          "#ffaeb8",
+          "#ffd3dc"
+        ]
+      },
+      "gold-light": {
+        "role": "tertiary",
+        "displayName": "Collector's Gold, light",
+        "canonical": "#fef08a",
+        "tonalRamp": [
+          "#170700",
+          "#332300",
+          "#514200",
+          "#716200",
+          "#92840b",
+          "#b5a73f",
+          "#dacc66",
+          "#fff28c"
+        ]
+      },
+      "gold-mid": {
+        "role": "tertiary",
+        "displayName": "Collector's Gold",
+        "canonical": "#fbbf24",
+        "tonalRamp": [
+          "#270000",
+          "#471100",
+          "#693300",
+          "#8b5400",
+          "#af7600",
+          "#d49a00",
+          "#fbbf23",
+          "#ffe459"
+        ]
+      },
+      "gold-deep": {
+        "role": "tertiary",
+        "displayName": "Collector's Gold, deep",
+        "canonical": "#ca8a04",
+        "tonalRamp": [
+          "#280000",
+          "#490e00",
+          "#6b3000",
+          "#8e5100",
+          "#b27300",
+          "#d79723",
+          "#febb51",
+          "#ffe179"
+        ]
+      },
+      "gold-ink": {
+        "role": "tertiary",
+        "displayName": "Gold Ink",
+        "canonical": "#451a03",
+        "tonalRamp": [
+          "#210000",
+          "#411600",
+          "#62341e",
+          "#84533c",
+          "#a8745d",
+          "#cd977e",
+          "#f3bba1",
+          "#ffe0c5"
+        ]
+      },
+      "type-normal-soft": {
+        "role": "secondary",
+        "displayName": "Normal tint",
+        "canonical": "#f5f5f4",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252524",
+          "#424241",
+          "#616160",
+          "#828281",
+          "#a5a5a4",
+          "#c9c9c8",
+          "#eeeeed"
+        ]
+      },
+      "type-normal-ink": {
+        "role": "secondary",
+        "displayName": "Normal ink",
+        "canonical": "#292524",
+        "tonalRamp": [
+          "#0e0a09",
+          "#282423",
+          "#454140",
+          "#65605f",
+          "#868180",
+          "#a9a4a2",
+          "#cdc8c6",
+          "#f3edec"
+        ]
+      },
+      "type-fire-soft": {
+        "role": "secondary",
+        "displayName": "Fire tint",
+        "canonical": "#ffedd5",
+        "tonalRamp": [
+          "#140800",
+          "#30220f",
+          "#4e3f2c",
+          "#6e5f4a",
+          "#90806a",
+          "#b3a28c",
+          "#d8c6af",
+          "#feecd4"
+        ]
+      },
+      "type-fire-ink": {
+        "role": "secondary",
+        "displayName": "Fire ink",
+        "canonical": "#9a3412",
+        "tonalRamp": [
+          "#320000",
+          "#570000",
+          "#7c1400",
+          "#a23b1b",
+          "#c85e3f",
+          "#f08261",
+          "#ffa684",
+          "#ffcba9"
+        ]
+      },
+      "type-water-soft": {
+        "role": "secondary",
+        "displayName": "Water tint",
+        "canonical": "#dbeafe",
+        "tonalRamp": [
+          "#030b18",
+          "#1b2634",
+          "#374353",
+          "#566273",
+          "#768496",
+          "#98a6b9",
+          "#bccbde",
+          "#e1f0ff"
+        ]
+      },
+      "type-water-ink": {
+        "role": "secondary",
+        "displayName": "Water ink",
+        "canonical": "#1e40af",
+        "tonalRamp": [
+          "#0c0056",
+          "#05007b",
+          "#1431a0",
+          "#2f56c6",
+          "#4e7aed",
+          "#6e9eff",
+          "#91c3ff",
+          "#b4eaff"
+        ]
+      },
+      "type-electric-soft": {
+        "role": "secondary",
+        "displayName": "Electric tint",
+        "canonical": "#fef9c3",
+        "tonalRamp": [
+          "#110b00",
+          "#2b2600",
+          "#494310",
+          "#686332",
+          "#8a8453",
+          "#aca774",
+          "#d1cc97",
+          "#f6f1bc"
+        ]
+      },
+      "type-electric-ink": {
+        "role": "secondary",
+        "displayName": "Electric ink",
+        "canonical": "#854d0e",
+        "tonalRamp": [
+          "#250000",
+          "#461200",
+          "#673200",
+          "#8a5215",
+          "#ae733c",
+          "#d4965f",
+          "#faba82",
+          "#ffdfa6"
+        ]
+      },
+      "type-grass-soft": {
+        "role": "secondary",
+        "displayName": "Grass tint",
+        "canonical": "#dcfce7",
+        "tonalRamp": [
+          "#001004",
+          "#112b1c",
+          "#2e4939",
+          "#4d6957",
+          "#6d8b78",
+          "#90ae9a",
+          "#b3d2be",
+          "#d8f8e3"
+        ]
+      },
+      "type-grass-ink": {
+        "role": "secondary",
+        "displayName": "Grass ink",
+        "canonical": "#166534",
+        "tonalRamp": [
+          "#001500",
+          "#003203",
+          "#005121",
+          "#277240",
+          "#4b9561",
+          "#6fb982",
+          "#93dea5",
+          "#b8ffca"
+        ]
+      },
+      "type-ice-soft": {
+        "role": "secondary",
+        "displayName": "Ice tint",
+        "canonical": "#cffafe",
+        "tonalRamp": [
+          "#001013",
+          "#012b2f",
+          "#22494d",
+          "#42696d",
+          "#638b8e",
+          "#85aeb2",
+          "#a8d2d6",
+          "#cdf8fc"
+        ]
+      },
+      "type-ice-ink": {
+        "role": "secondary",
+        "displayName": "Ice ink",
+        "canonical": "#155e75",
+        "tonalRamp": [
+          "#000f23",
+          "#002b40",
+          "#004a60",
+          "#256a82",
+          "#4a8ca5",
+          "#6db0c9",
+          "#91d5ef",
+          "#b6faff"
+        ]
+      },
+      "type-fighting-soft": {
+        "role": "secondary",
+        "displayName": "Fighting tint",
+        "canonical": "#fee2e2",
+        "tonalRamp": [
+          "#160607",
+          "#331f1f",
+          "#513c3c",
+          "#725a5b",
+          "#947b7b",
+          "#b89e9e",
+          "#ddc2c2",
+          "#ffe7e7"
+        ]
+      },
+      "type-fighting-ink": {
+        "role": "secondary",
+        "displayName": "Fighting ink",
+        "canonical": "#991b1b",
+        "tonalRamp": [
+          "#370000",
+          "#5d0000",
+          "#830004",
+          "#aa2e2a",
+          "#d1534b",
+          "#fa786c",
+          "#ff9c8f",
+          "#ffc2b3"
+        ]
+      },
+      "type-poison-soft": {
+        "role": "secondary",
+        "displayName": "Poison tint",
+        "canonical": "#f3e8ff",
+        "tonalRamp": [
+          "#0f0716",
+          "#292132",
+          "#473e50",
+          "#665d70",
+          "#877d92",
+          "#aaa0b5",
+          "#cfc4da",
+          "#f4e9ff"
+        ]
+      },
+      "type-poison-ink": {
+        "role": "secondary",
+        "displayName": "Poison ink",
+        "canonical": "#6b21a8",
+        "tonalRamp": [
+          "#21004c",
+          "#3c0070",
+          "#5a0094",
+          "#7b35ba",
+          "#9d5be1",
+          "#c07fff",
+          "#e5a4ff",
+          "#ffcaff"
+        ]
+      },
+      "type-ground-soft": {
+        "role": "secondary",
+        "displayName": "Ground tint",
+        "canonical": "#fef3c7",
+        "tonalRamp": [
+          "#130a00",
+          "#2e2400",
+          "#4b421b",
+          "#6b613a",
+          "#8d825a",
+          "#b0a57c",
+          "#d4ca9f",
+          "#faefc3"
+        ]
+      },
+      "type-ground-ink": {
+        "role": "secondary",
+        "displayName": "Ground ink",
+        "canonical": "#92400e",
+        "tonalRamp": [
+          "#2d0000",
+          "#500000",
+          "#742400",
+          "#984616",
+          "#be683c",
+          "#e58b5f",
+          "#ffaf82",
+          "#ffd4a6"
+        ]
+      },
+      "type-flying-soft": {
+        "role": "secondary",
+        "displayName": "Flying tint",
+        "canonical": "#e0f2fe",
+        "tonalRamp": [
+          "#020d14",
+          "#192730",
+          "#36444e",
+          "#54646e",
+          "#758590",
+          "#97a8b3",
+          "#bbccd8",
+          "#e0f2fe"
+        ]
+      },
+      "type-flying-ink": {
+        "role": "secondary",
+        "displayName": "Flying ink",
+        "canonical": "#075985",
+        "tonalRamp": [
+          "#000830",
+          "#002750",
+          "#004771",
+          "#1e6794",
+          "#448ab8",
+          "#68adde",
+          "#8cd2ff",
+          "#b1f8ff"
+        ]
+      },
+      "type-psychic-soft": {
+        "role": "secondary",
+        "displayName": "Psychic tint",
+        "canonical": "#fae8ff",
+        "tonalRamp": [
+          "#110615",
+          "#2d1f30",
+          "#4a3c4e",
+          "#6a5b6f",
+          "#8c7c90",
+          "#af9eb4",
+          "#d4c2d8",
+          "#f9e7fe"
+        ]
+      },
+      "type-psychic-ink": {
+        "role": "secondary",
+        "displayName": "Psychic ink",
+        "canonical": "#86198f",
+        "tonalRamp": [
+          "#2a0035",
+          "#4c0056",
+          "#6f0078",
+          "#93299c",
+          "#b850c1",
+          "#df74e7",
+          "#ff99ff",
+          "#ffbfff"
+        ]
+      },
+      "type-bug-soft": {
+        "role": "secondary",
+        "displayName": "Bug tint",
+        "canonical": "#ecfccb",
+        "tonalRamp": [
+          "#070e00",
+          "#202a00",
+          "#3c471d",
+          "#5b673c",
+          "#7b895c",
+          "#9eac7e",
+          "#c1d1a1",
+          "#e6f6c6"
+        ]
+      },
+      "type-bug-ink": {
+        "role": "secondary",
+        "displayName": "Bug ink",
+        "canonical": "#3f6212",
+        "tonalRamp": [
+          "#001100",
+          "#0e2e00",
+          "#2b4d00",
+          "#4a6e21",
+          "#6a9044",
+          "#8cb467",
+          "#afd98a",
+          "#d4ffae"
+        ]
+      },
+      "type-rock-soft": {
+        "role": "secondary",
+        "displayName": "Rock tint",
+        "canonical": "#fefce8",
+        "tonalRamp": [
+          "#0d0b01",
+          "#272617",
+          "#454333",
+          "#646251",
+          "#858371",
+          "#a8a693",
+          "#cccab7",
+          "#f2f0dc"
+        ]
+      },
+      "type-rock-ink": {
+        "role": "secondary",
+        "displayName": "Rock ink",
+        "canonical": "#713f12",
+        "tonalRamp": [
+          "#230000",
+          "#431500",
+          "#643302",
+          "#875329",
+          "#ab744a",
+          "#d0976c",
+          "#f6bb8f",
+          "#ffe0b3"
+        ]
+      },
+      "type-ghost-soft": {
+        "role": "secondary",
+        "displayName": "Ghost tint",
+        "canonical": "#ede9fe",
+        "tonalRamp": [
+          "#0c0916",
+          "#262232",
+          "#433f50",
+          "#625e70",
+          "#837f92",
+          "#a6a2b6",
+          "#cac6da",
+          "#efebff"
+        ]
+      },
+      "type-ghost-ink": {
+        "role": "secondary",
+        "displayName": "Ghost ink",
+        "canonical": "#5b21b6",
+        "tonalRamp": [
+          "#1d0056",
+          "#32007a",
+          "#4d0e9f",
+          "#6a3dc6",
+          "#8a62ed",
+          "#ac87ff",
+          "#cfacff",
+          "#f4d2ff"
+        ]
+      },
+      "type-dragon-soft": {
+        "role": "secondary",
+        "displayName": "Dragon tint",
+        "canonical": "#e0e7ff",
+        "tonalRamp": [
+          "#070a19",
+          "#1f2435",
+          "#3c4154",
+          "#5b6075",
+          "#7b8197",
+          "#9ea4bb",
+          "#c1c8e0",
+          "#e7eeff"
+        ]
+      },
+      "type-dragon-ink": {
+        "role": "secondary",
+        "displayName": "Dragon ink",
+        "canonical": "#3730a3",
+        "tonalRamp": [
+          "#120053",
+          "#1e0077",
+          "#33299c",
+          "#4d4ec3",
+          "#6b72ea",
+          "#8c96ff",
+          "#aebbff",
+          "#d2e1ff"
+        ]
+      },
+      "type-dark-soft": {
+        "role": "secondary",
+        "displayName": "Dark tint",
+        "canonical": "#e4e4e7",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#252527",
+          "#424244",
+          "#616163",
+          "#828285",
+          "#a5a5a7",
+          "#c9c9cc",
+          "#eeeef1"
+        ]
+      },
+      "type-dark-ink": {
+        "role": "secondary",
+        "displayName": "Dark ink",
+        "canonical": "#27272a",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#252528",
+          "#424245",
+          "#616164",
+          "#828285",
+          "#a4a4a8",
+          "#c9c9cd",
+          "#eeeef2"
+        ]
+      },
+      "type-steel-soft": {
+        "role": "secondary",
+        "displayName": "Steel tint",
+        "canonical": "#f1f5f9",
+        "tonalRamp": [
+          "#090b0e",
+          "#222528",
+          "#3f4246",
+          "#5e6265",
+          "#7f8386",
+          "#a2a5a9",
+          "#c6cacd",
+          "#ebeff3"
+        ]
+      },
+      "type-steel-ink": {
+        "role": "secondary",
+        "displayName": "Steel ink",
+        "canonical": "#1e293b",
+        "tonalRamp": [
+          "#030b1a",
+          "#1a2537",
+          "#374256",
+          "#556277",
+          "#768399",
+          "#98a6bd",
+          "#bbcae2",
+          "#e0f0ff"
+        ]
+      },
+      "type-fairy-soft": {
+        "role": "secondary",
+        "displayName": "Fairy tint",
+        "canonical": "#fce7f3",
+        "tonalRamp": [
+          "#13070e",
+          "#2f2029",
+          "#4d3c46",
+          "#6d5b66",
+          "#8f7c87",
+          "#b29faa",
+          "#d7c2ce",
+          "#fde8f4"
+        ]
+      },
+      "type-fairy-ink": {
+        "role": "secondary",
+        "displayName": "Fairy ink",
+        "canonical": "#9d174d",
+        "tonalRamp": [
+          "#350004",
+          "#5b001c",
+          "#820038",
+          "#a92556",
+          "#d04d77",
+          "#f97199",
+          "#ff96bd",
+          "#ffbbe2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The Pokédex title on the binder page only (48px mobile, 72px desktop)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The Pokémon's name on its detail page (36px mobile, 48px desktop)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings on the information sheet."
+      },
+      "card-name": {
+        "displayName": "Card Name",
+        "purpose": "Names inside trading cards (15px two-column mobile, 24px large card, 14px mini card)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Pokédex entries and general copy, max 65ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Chips, buttons, the cry button and large badges."
+      },
+      "label-small": {
+        "displayName": "Label Small",
+        "purpose": "Type badges and the rarity label on cards."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Dex numbers, species lines and the card total, with tabular figures."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-rest",
+        "value": "0 10px 15px -3px rgb(76 5 25 / 0.2), 0 4px 6px -4px rgb(76 5 25 / 0.2)",
+        "purpose": "Every trading card at rest."
+      },
+      {
+        "name": "card-in-hand",
+        "value": "0 20px 40px -12px rgb(76 5 25 / 0.35)",
+        "purpose": "A card under the pointer while it tilts."
+      },
+      {
+        "name": "sheet",
+        "value": "0 20px 25px -5px rgb(136 19 55 / 0.15), 0 8px 10px -6px rgb(136 19 55 / 0.15)",
+        "purpose": "The detail page's information sheet."
+      },
+      {
+        "name": "field",
+        "value": "0 1px 2px 0 rgb(136 19 55 / 0.1)",
+        "purpose": "The search input."
+      },
+      {
+        "name": "art-inset",
+        "value": "inset 0 2px 4px 0 rgb(0 0 0 / 0.1)",
+        "purpose": "The recessed art window inside each card."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-expo-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Card tilt settle and the card morph."
+      },
+      {
+        "name": "card-tilt-settle",
+        "value": "500ms",
+        "purpose": "Card returning to flat after the pointer leaves."
+      },
+      {
+        "name": "card-tilt-follow",
+        "value": "120ms",
+        "purpose": "Card following the pointer while hovered."
+      },
+      {
+        "name": "card-morph",
+        "value": "420ms",
+        "purpose": "Card growing from the binder into its detail page (view transition, 3px blur at 30%)."
+      },
+      {
+        "name": "foil-reveal",
+        "value": "300ms ease-out",
+        "purpose": "Foil and glare fading in on hover."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ],
+    "typeFrames": {
+      "normal": [
+        "#d6d3d1",
+        "#78716c"
+      ],
+      "fire": [
+        "#fcd34d",
+        "#ef4444"
+      ],
+      "water": [
+        "#7dd3fc",
+        "#2563eb"
+      ],
+      "electric": [
+        "#fef08a",
+        "#fbbf24"
+      ],
+      "grass": [
+        "#bef264",
+        "#16a34a"
+      ],
+      "ice": [
+        "#cffafe",
+        "#38bdf8"
+      ],
+      "fighting": [
+        "#fb923c",
+        "#b91c1c"
+      ],
+      "poison": [
+        "#f0abfc",
+        "#9333ea"
+      ],
+      "ground": [
+        "#fde68a",
+        "#a16207"
+      ],
+      "flying": [
+        "#bae6fd",
+        "#818cf8"
+      ],
+      "psychic": [
+        "#f9a8d4",
+        "#c026d3"
+      ],
+      "bug": [
+        "#d9f99d",
+        "#65a30d"
+      ],
+      "rock": [
+        "#eab308",
+        "#57534e"
+      ],
+      "ghost": [
+        "#a78bfa",
+        "#3730a3"
+      ],
+      "dragon": [
+        "#818cf8",
+        "#6d28d9"
+      ],
+      "dark": [
+        "#71717a",
+        "#27272a"
+      ],
+      "steel": [
+        "#e2e8f0",
+        "#64748b"
+      ],
+      "fairy": [
+        "#fbcfe8",
+        "#fb7185"
+      ],
+      "rare": [
+        "#fef9c3",
+        "#fbbf24",
+        "#ca8a04"
+      ]
+    }
+  },
+  "components": [
+    {
+      "name": "Trading Card",
+      "kind": "card",
+      "refersTo": "card-face",
+      "description": "The signature unit: type-gradient frame, cream face, halftone art window, species and footer. Tilts and shows foil on hover.",
+      "html": "<a class=\"ds-card\" href=\"#\"><span class=\"ds-card-face\"><span class=\"ds-card-head\"><span class=\"ds-card-name\">Charizard</span><span class=\"ds-card-num\">#006</span></span><span class=\"ds-card-art\"><svg viewBox=\"0 0 100 100\" width=\"100%\" height=\"100%\" aria-hidden=\"true\"><circle cx=\"50\" cy=\"55\" r=\"26\" fill=\"#fb923c\"/><path d=\"M30 40 10 20l28 8zM70 40l20-20-28 8z\" fill=\"#0e7490\"/></svg></span><span class=\"ds-card-genus\">Flame Pokémon</span><span class=\"ds-card-foot\"><span class=\"ds-badge\">Fire</span><span class=\"ds-badge ds-badge-flying\">Flying</span><span class=\"ds-card-total\">Total <b>534</b></span></span></span></a>",
+      "css": ".ds-card{display:block;width:240px;padding:6px;border-radius:16px;background:linear-gradient(to bottom right,#fcd34d,#ef4444);box-shadow:0 10px 15px -3px rgb(76 5 25 / .2),0 4px 6px -4px rgb(76 5 25 / .2);text-decoration:none;color:#1c1917;transition:transform 500ms cubic-bezier(.16,1,.3,1),box-shadow 300ms ease-out}.ds-card:hover{transform:perspective(900px) rotateX(4deg) rotateY(-5deg);box-shadow:0 20px 40px -12px rgb(76 5 25 / .35)}.ds-card:focus-visible{outline:2px solid #1c1917;outline-offset:4px}.ds-card-face{display:flex;flex-direction:column;padding:10px;border-radius:12px;background:#fffaf3}.ds-card-head{display:flex;justify-content:space-between;align-items:baseline}.ds-card-name{font-family:Fraunces, Georgia, serif;font-weight:600;font-size:18px;font-variation-settings:'SOFT' 50}.ds-card-num{font:500 12px Inter, system-ui, sans-serif;color:#78716c;font-variant-numeric:tabular-nums}.ds-card-art{display:block;margin-top:8px;aspect-ratio:1;border-radius:8px;background-color:#ffedd5;background-image:radial-gradient(rgb(0 0 0 / .07) 1px,transparent 1.3px);background-size:9px 9px;box-shadow:inset 0 2px 4px 0 rgb(0 0 0 / .1);padding:12px}.ds-card-genus{margin-top:8px;font:400 12px Inter, system-ui, sans-serif;color:#57534e}.ds-card-foot{display:flex;align-items:center;gap:4px;padding-top:8px}.ds-card-total{margin-left:auto;font:400 12px Inter, system-ui, sans-serif;color:#78716c}.ds-card-total b{color:#292524;font-variant-numeric:tabular-nums}.ds-badge{border-radius:9999px;padding:2px 10px;font:600 12px Inter, system-ui, sans-serif;background:#ffedd5;color:#9a3412}.ds-badge-flying{background:#e0f2fe;color:#075985}"
+    },
+    {
+      "name": "Rare Trading Card",
+      "kind": "card",
+      "refersTo": "rarity-label",
+      "description": "Legendary and mythical Pokémon: gold frame, permanent faint foil, gold rarity label.",
+      "html": "<span class=\"ds-rare\"><span class=\"ds-rare-face\"><span class=\"ds-rare-name\">Mewtwo</span><span class=\"ds-rare-art\"></span><span class=\"ds-rare-row\"><span class=\"ds-rare-genus\">Genetic Pokémon</span><span class=\"ds-rare-label\">Legendary</span></span></span></span>",
+      "css": ".ds-rare{display:block;width:240px;padding:6px;border-radius:16px;background:linear-gradient(to bottom right,#fef9c3,#fbbf24,#ca8a04);box-shadow:0 10px 15px -3px rgb(76 5 25 / .2)}.ds-rare-face{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:12px;background:#fffaf3}.ds-rare-name{font-family:Fraunces, Georgia, serif;font-weight:600;font-size:18px}.ds-rare-art{display:block;aspect-ratio:1;border-radius:8px;background:repeating-linear-gradient(115deg,rgb(255 119 115 / .2) 0%,rgb(255 237 95 / .2) 7%,rgb(168 255 95 / .2) 14%,rgb(131 255 247 / .2) 21%,rgb(120 148 255 / .2) 28%,rgb(216 117 255 / .2) 35%,rgb(255 119 115 / .2) 42%),#fae8ff}.ds-rare-row{display:flex;justify-content:space-between;align-items:center;font:12px Inter, system-ui, sans-serif}.ds-rare-genus{color:#57534e}.ds-rare-label{border-radius:9999px;padding:2px 8px;font-weight:600;color:#451a03;background:linear-gradient(to right,#fef08a,#fcd34d)}"
+    },
+    {
+      "name": "Type Badge",
+      "kind": "chip",
+      "refersTo": "type-badge",
+      "description": "Pill in the type's tint with its ink; small on cards, medium on the sheet.",
+      "html": "<span class=\"ds-type ds-type-grass\">Grass</span> <span class=\"ds-type ds-type-poison\">Poison</span> <span class=\"ds-type ds-type-water\">Water</span>",
+      "css": ".ds-type{display:inline-block;border-radius:9999px;padding:4px 12px;font:600 14px Inter, system-ui, sans-serif}.ds-type-grass{background:#dcfce7;color:#166534}.ds-type-poison{background:#f3e8ff;color:#6b21a8}.ds-type-water{background:#dbeafe;color:#1e40af}"
+    },
+    {
+      "name": "Type Filter Chips",
+      "kind": "chip",
+      "refersTo": "filter-chip",
+      "description": "Single-select filter row: translucent white when off, the type's tint and ink with an inset ring when on.",
+      "html": "<span class=\"ds-chips\"><button class=\"ds-chip\">All types</button><button class=\"ds-chip\"><i style=\"background:#f97316\"></i>Fire</button><button class=\"ds-chip ds-chip-on\"><i style=\"background:#d946ef\"></i>Psychic</button></span>",
+      "css": ".ds-chips{display:flex;gap:8px;padding:16px;background:linear-gradient(120deg,#fdba74,#fda4af)}.ds-chip{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:9999px;padding:6px 12px;font:600 14px Inter, system-ui, sans-serif;background:rgb(255 255 255 / .6);color:#292524;cursor:pointer;transition:background-color 150ms}.ds-chip:hover{background:#fff}.ds-chip:focus-visible{outline:2px solid #1c1917;outline-offset:4px}.ds-chip i{width:8px;height:8px;border-radius:9999px}.ds-chip-on{background:#fae8ff;color:#86198f;box-shadow:inset 0 0 0 2px currentColor}"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "search-input",
+      "description": "White field with an inset magnifier, no border, a faint rose shadow.",
+      "html": "<label class=\"ds-search\"><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"9\" r=\"5.5\"/><path d=\"m13 13 4 4\" stroke-linecap=\"round\"/></svg><input type=\"search\" placeholder=\"Search by name or number\"></label>",
+      "css": ".ds-search{position:relative;display:block;width:420px}.ds-search svg{position:absolute;left:16px;top:50%;width:20px;height:20px;transform:translateY(-50%);color:#78716c}.ds-search input{width:100%;box-sizing:border-box;border:0;border-radius:12px;padding:12px 16px 12px 48px;font:400 16px Inter, system-ui, sans-serif;color:#1c1917;background:#fff;box-shadow:0 1px 2px 0 rgb(136 19 55 / .1)}.ds-search input::placeholder{color:#78716c}.ds-search input:focus-visible{outline:2px solid #1c1917;outline-offset:2px}"
+    },
+    {
+      "name": "Back and Previous/Next Links",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Ember Ink text with a chevron on the backdrop; darkens on hover, previous/next get a white wash.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\"><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M12.5 15 7.5 10l5-5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span class=\"ds-n\">#005</span><b>Charmeleon</b></a><a href=\"#\"><span class=\"ds-n\">#007</span><b>Squirtle</b><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\" style=\"transform:rotate(180deg)\"><path d=\"M12.5 15 7.5 10l5-5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a></nav>",
+      "css": ".ds-nav{display:flex;justify-content:space-between;width:520px;padding:16px;background:linear-gradient(120deg,#fdba74,#fda4af)}.ds-nav a{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;font:400 14px Inter, system-ui, sans-serif;color:rgb(67 20 7 / .8);text-decoration:none;transition:color 150ms,background-color 150ms}.ds-nav a:hover{color:#1c1917;background:rgb(255 255 255 / .4)}.ds-nav a:focus-visible{outline:2px solid #1c1917;outline-offset:4px}.ds-nav b{font-weight:600}.ds-n{font-variant-numeric:tabular-nums}.ds-nav svg{width:16px;height:16px}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Solid Ink, white label; used for recovery actions such as Try again.",
+      "html": "<button class=\"ds-btn\">Try again</button>",
+      "css": ".ds-btn{border:0;border-radius:8px;padding:10px 20px;font:600 14px Inter, system-ui, sans-serif;background:#1c1917;color:#fff;cursor:pointer;transition:background-color 150ms}.ds-btn:hover{background:#44403c}.ds-btn:focus-visible{outline:2px solid #1c1917;outline-offset:4px}"
+    },
+    {
+      "name": "Cry Button",
+      "kind": "button",
+      "refersTo": "cry-button",
+      "description": "Quiet stone pill with a speaker icon.",
+      "html": "<button class=\"ds-cry\"><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" aria-hidden=\"true\"><path d=\"M3 8v4h3l4 3V5L6 8H3Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M13.5 7.5a3.5 3.5 0 0 1 0 5M15.5 5.5a6.5 6.5 0 0 1 0 9\" stroke-linecap=\"round\"/></svg>Play cry</button>",
+      "css": ".ds-cry{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:9999px;padding:4px 12px;font:600 14px Inter, system-ui, sans-serif;background:#f5f5f4;color:#292524;cursor:pointer;transition:background-color 150ms}.ds-cry:hover{background:#e7e5e4}.ds-cry:focus-visible{outline:2px solid #1c1917;outline-offset:4px}.ds-cry svg{width:16px;height:16px}"
+    },
+    {
+      "name": "Stat Bar",
+      "kind": "custom",
+      "refersTo": "stat-track",
+      "description": "Label, tabular value and an 8px pill filled with the type's frame gradient, scaled to 255.",
+      "html": "<div class=\"ds-stat\"><span>Sp. Atk</span><b>109</b><i><s style=\"width:43%\"></s></i></div>",
+      "css": ".ds-stat{display:grid;grid-template-columns:4.5rem 2.25rem 260px;align-items:center;gap:12px;font:14px Inter, system-ui, sans-serif}.ds-stat span{color:#57534e}.ds-stat b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.ds-stat i{display:block;height:8px;border-radius:9999px;background:#f5f5f4;overflow:hidden}.ds-stat s{display:block;height:100%;border-radius:9999px;background:linear-gradient(to right,#fcd34d,#ef4444)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Collector's Binder",
+    "overview": "The site is a cherished collection, not a database. Every Pokémon is a card you would slide into a sleeve: a type-coloured frame, a cream face, an art window printed with halftone dots, and a foil that wakes up when you reach for it. The home page is a binder spread of those cards; the detail page lifts one card out and lays it beside its information sheet, and the evolution chain is a row of smaller cards from the same set.\n\nThe mood is nostalgic and crafted. It should feel like childhood card collecting, made with care, without borrowing any official card design. Warmth comes from a late-afternoon orange-to-rose backdrop with a fine paper grain; craft comes from physical details (frames, halftone, foil, tilt) that reward a second look. Everything that isn't a card stays quiet so the cards carry the colour.\n\nDensity is generous on the binder page (cards breathe at 12–24px gaps) and focused on detail pages (one large card, one sheet). Motion is reserved for moments that feel physical: a card tilting toward your hand, a card growing out of the binder into its own page.",
+    "keyCharacteristics": [
+      "Original trading cards are the core unit of the interface, at three sizes.",
+      "Type colour is the only saturated colour system; the chrome around it is warm neutrals.",
+      "Soft serif (Fraunces) for names and headings, Inter for everything you read or operate.",
+      "Physical texture: paper grain, halftone dots, reverse-holo foil.",
+      "Motion that behaves like handling a card, switched off for reduced-motion users."
+    ],
+    "rules": [
+      {
+        "name": "The One Saturated System Rule",
+        "body": "Saturated colour comes only from the type palette and Collector's Gold. Chrome (search, chips, links, buttons) stays neutral or translucent white.",
+        "section": "colors"
+      },
+      {
+        "name": "The Gold Is Earned Rule",
+        "body": "Gold appears only on Pokémon the data marks legendary or mythical. Never use it for decoration, emphasis or a \"featured\" card.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink On Tint Rule",
+        "body": "Text on a type tint always uses that type's ink, never grey or black.",
+        "section": "colors"
+      },
+      {
+        "name": "The Names In Serif Rule",
+        "body": "Fraunces is used for Pokémon names and section headings, and for nothing operational. Buttons, chips, numbers and data stay in Inter.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Numbers Rule",
+        "body": "Every dex number, stat and total uses tabular figures so columns and card corners align.",
+        "section": "typography"
+      },
+      {
+        "name": "The Cards Lift, Chrome Stays Flat Rule",
+        "body": "Only cards and the information sheet cast shadows. Chips, badges, buttons and links never do.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** present every Pokémon as a Trading Card, with the frame and tint from its first type.",
+      "**Do** keep card faces Card Cream (#fffaf3) and the information sheet Sleeve White, so the card reads as printed stock.",
+      "**Do** tint text that sits on the backdrop with Ember Ink at 80%, never grey.",
+      "**Do** use tabular figures for every number.",
+      "**Do** give every focusable element the 2px Ink outline at a 4px offset, and keep reduced-motion users free of tilt and morph.",
+      "**Do** name each card's view transition `card-<id>` and keep that name unique on the page."
+    ],
+    "donts": [
+      "**Don't** copy the official Pokémon Trading Card Game layout: no HP corner, energy symbols, attack boxes or weakness rows.",
+      "**Don't** use Collector's Gold for anything but legendary and mythical Pokémon.",
+      "**Don't** introduce a second saturated colour system for chrome; buttons, chips and links stay neutral.",
+      "**Don't** put foil over the artwork itself; it lives behind the Pokémon so the art stays crisp.",
+      "**Don't** add shadows to chips, badges or buttons.",
+      "**Don't** set controls, numbers or data in Fraunces."
+    ]
+  }
+}

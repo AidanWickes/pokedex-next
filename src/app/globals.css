@@ -128,6 +128,11 @@ body {
   opacity: 0.45;
 }
 
+/* Legendary and mythical cards keep a faint foil even at rest. */
+.holo-rare .foil::before {
+  opacity: 0.2;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .holo {
     transform: none !important;

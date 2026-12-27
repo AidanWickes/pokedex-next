@@ -1,6 +1,4 @@
-import Image from "next/image";
-import Link from "next/link";
-import { artwork, dexNumber, displayName } from "@/lib/pokemon";
+import TradingCard from "@/components/TradingCard";
 
 export default function Evolution({ stages, currentId }) {
   if (stages.length < 2) return null;
@@ -16,21 +14,14 @@ export default function Evolution({ stages, currentId }) {
                 <path d="M7.5 5l5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             )}
-            <ul className="flex flex-wrap justify-center gap-2">
+            <ul className="flex flex-wrap justify-center gap-4">
               {stage.map((m) => {
                 const current = m.id === currentId;
                 return (
-                  <li key={m.id}>
-                    <Link
-                      href={`/pokemon/${m.id}`}
-                      aria-current={current ? "page" : undefined}
-                      className={`flex w-28 flex-col items-center rounded-xl p-2 text-center transition-colors hover:bg-stone-100 ${current ? "bg-stone-100" : ""}`}
-                    >
-                      <Image src={artwork(m.id)} alt="" width={475} height={475} sizes="96px" className="size-24" />
-                      <span className="mt-1 text-sm font-semibold">{displayName(m.slug)}</span>
-                      <span className="text-xs tabular-nums text-stone-500">{dexNumber(m.id)}</span>
-                      {m.how && <span className="mt-1 text-xs text-stone-600">{m.how}</span>}
-                    </Link>
+                  <li key={m.id} className="flex w-36 shrink-0 flex-col gap-1.5 text-center">
+                    {/* The current Pokémon's name is taken by the big card above. */}
+                    <TradingCard pokemon={m.card} size="xs" href={current ? undefined : `/pokemon/${m.id}`} morph={!current} current={current} />
+                    <span className="h-4 text-xs text-stone-600">{m.how}</span>
                   </li>
                 );
               })}
