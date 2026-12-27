@@ -7,7 +7,7 @@ export default function Evolution({ stages, currentId }) {
 
   return (
     <section aria-labelledby="evolution" className="border-t border-stone-200 p-6 sm:p-10 md:col-span-2">
-      <h2 id="evolution" className="text-lg font-semibold">Evolution</h2>
+      <h2 id="evolution" className="font-display text-xl font-semibold">Evolution</h2>
       <ol className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
         {stages.map((stage, i) => (
           <li key={i} className="flex flex-col items-center gap-3 sm:flex-row">

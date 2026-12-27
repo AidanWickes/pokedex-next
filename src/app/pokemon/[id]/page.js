@@ -1,11 +1,12 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import BackLink from "@/components/BackLink";
 import CryButton from "@/components/CryButton";
 import Evolution from "@/components/Evolution";
+import KeyboardNav from "@/components/KeyboardNav";
+import TradingCard from "@/components/TradingCard";
 import TypeBadge from "@/components/TypeBadge";
-import { artwork, dexNumber, displayName, getAllPokemon, getPokemon, getSpeciesInfo, typeStyle } from "@/lib/pokemon";
+import { cardData, dexNumber, displayName, getAllPokemon, getPokemon, getSpeciesInfo, typeStyle } from "@/lib/pokemon";
 
 const STAT_LABELS = {
   hp: "HP",
@@ -40,6 +41,7 @@ function Neighbour({ pokemon, next }) {
     <Link
       href={`/pokemon/${pokemon.id}`}
       rel={next ? "next" : "prev"}
+      aria-keyshortcuts={next ? "ArrowRight" : "ArrowLeft"}
       className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-orange-950/80 transition-colors hover:bg-white/40 hover:text-stone-900 ${next ? "ml-auto" : ""}`}
     >
       {!next && <Chevron />}
@@ -62,8 +64,8 @@ export default async function Page({ params }) {
   const data = await getData(id);
   const name = displayName(data.name);
   const tone = typeStyle(data.types[0].type.name);
-  const total = data.stats.reduce((sum, s) => sum + s.base_stat, 0);
   const [all, { genus, flavor, stages }] = await Promise.all([getAllPokemon(), getSpeciesInfo(data)]);
+  const card = cardData(data, genus);
   const prev = all[data.id - 2];
   const next = all[data.id];
 
@@ -71,20 +73,14 @@ export default async function Page({ params }) {
     <article>
       <BackLink />
       <div className="mt-6 grid overflow-hidden rounded-2xl bg-white shadow-xl shadow-rose-900/15 md:grid-cols-2">
-        <div className={`flex items-center justify-center p-8 sm:p-12 ${tone.soft}`}>
-          <Image
-            src={artwork(data.id)}
-            alt={`Official artwork of ${name}`}
-            width={475}
-            height={475}
-            sizes="(min-width: 768px) 400px, 80vw"
-            preload
-            className="aspect-square w-full max-w-sm"
-          />
+        <div className={`halftone flex items-center justify-center p-8 sm:p-12 ${tone.soft}`}>
+          <div className="w-full max-w-xs">
+            <TradingCard pokemon={card} size="lg" preload decorative />
+          </div>
         </div>
 
         <div className="p-6 sm:p-10">
-          <h1 className="text-4xl font-bold tracking-tight">
+          <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
             {name}{" "}
             <span className="font-medium tabular-nums text-stone-500">
               {dexNumber(data.id)}
@@ -120,20 +116,20 @@ export default async function Page({ params }) {
             </div>
           </dl>
 
-          <h2 className="mt-10 text-lg font-semibold">Base stats</h2>
+          <h2 className="mt-10 font-display text-xl font-semibold">Base stats</h2>
           <dl className="mt-3 space-y-2.5">
             {data.stats.map(({ stat, base_stat }) => (
               <div key={stat.name} className="grid grid-cols-[4.5rem_2.25rem_1fr] items-center gap-3">
                 <dt className="text-sm text-stone-600">{STAT_LABELS[stat.name] ?? stat.name}</dt>
                 <dd className="text-right text-sm font-semibold tabular-nums">{base_stat}</dd>
                 <dd aria-hidden="true" className="h-2 overflow-hidden rounded-full bg-stone-100">
-                  <div className={`h-full rounded-full ${tone.bar}`} style={{ width: `${(base_stat / STAT_MAX) * 100}%` }} />
+                  <div className={`h-full rounded-full bg-gradient-to-r ${tone.frame}`} style={{ width: `${(base_stat / STAT_MAX) * 100}%` }} />
                 </dd>
               </div>
             ))}
             <div className="grid grid-cols-[4.5rem_2.25rem_1fr] items-center gap-3 border-t border-stone-200 pt-2.5">
               <dt className="text-sm font-semibold">Total</dt>
-              <dd className="text-right text-sm font-semibold tabular-nums">{total}</dd>
+              <dd className="text-right text-sm font-semibold tabular-nums">{card.total}</dd>
             </div>
           </dl>
         </div>
@@ -143,8 +139,13 @@ export default async function Page({ params }) {
 
       <nav aria-label="Previous and next Pokémon" className="mt-6 flex items-center gap-4">
         {prev && <Neighbour pokemon={prev} />}
+        <p className="mx-auto hidden text-xs text-orange-950/80 md:block">
+          <kbd className="rounded border border-orange-950/20 bg-white/40 px-1.5 py-0.5 font-sans">←</kbd>{" "}
+          <kbd className="rounded border border-orange-950/20 bg-white/40 px-1.5 py-0.5 font-sans">→</kbd> to browse
+        </p>
         {next && <Neighbour pokemon={next} next />}
       </nav>
+      <KeyboardNav prev={prev && `/pokemon/${prev.id}`} next={next && `/pokemon/${next.id}`} />
     </article>
   );
 }

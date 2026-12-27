@@ -16,26 +16,26 @@ const NAMES = {
 export const displayName = (slug) =>
   NAMES[slug] ?? slug.charAt(0).toUpperCase() + slug.slice(1);
 
-// Full class strings so Tailwind can see them.
+// Full class strings so Tailwind can see them. `frame` is a gradient (pair with bg-gradient-*).
 const TYPES = {
-  normal: { soft: "bg-stone-100", text: "text-stone-800", bar: "bg-stone-500" },
-  fire: { soft: "bg-orange-100", text: "text-orange-800", bar: "bg-orange-500" },
-  water: { soft: "bg-blue-100", text: "text-blue-800", bar: "bg-blue-500" },
-  electric: { soft: "bg-yellow-100", text: "text-yellow-800", bar: "bg-yellow-400" },
-  grass: { soft: "bg-green-100", text: "text-green-800", bar: "bg-green-500" },
-  ice: { soft: "bg-cyan-100", text: "text-cyan-800", bar: "bg-cyan-400" },
-  fighting: { soft: "bg-red-100", text: "text-red-800", bar: "bg-red-600" },
-  poison: { soft: "bg-purple-100", text: "text-purple-800", bar: "bg-purple-500" },
-  ground: { soft: "bg-amber-100", text: "text-amber-800", bar: "bg-amber-600" },
-  flying: { soft: "bg-sky-100", text: "text-sky-800", bar: "bg-sky-400" },
-  psychic: { soft: "bg-fuchsia-100", text: "text-fuchsia-800", bar: "bg-fuchsia-500" },
-  bug: { soft: "bg-lime-100", text: "text-lime-800", bar: "bg-lime-500" },
-  rock: { soft: "bg-yellow-50", text: "text-yellow-900", bar: "bg-yellow-700" },
-  ghost: { soft: "bg-violet-100", text: "text-violet-800", bar: "bg-violet-600" },
-  dragon: { soft: "bg-indigo-100", text: "text-indigo-800", bar: "bg-indigo-600" },
-  dark: { soft: "bg-zinc-200", text: "text-zinc-800", bar: "bg-zinc-700" },
-  steel: { soft: "bg-slate-100", text: "text-slate-800", bar: "bg-slate-500" },
-  fairy: { soft: "bg-pink-100", text: "text-pink-800", bar: "bg-pink-400" },
+  normal: { soft: "bg-stone-100", text: "text-stone-800", bar: "bg-stone-500", frame: "from-stone-300 to-stone-500" },
+  fire: { soft: "bg-orange-100", text: "text-orange-800", bar: "bg-orange-500", frame: "from-amber-300 to-red-500" },
+  water: { soft: "bg-blue-100", text: "text-blue-800", bar: "bg-blue-500", frame: "from-sky-300 to-blue-600" },
+  electric: { soft: "bg-yellow-100", text: "text-yellow-800", bar: "bg-yellow-400", frame: "from-yellow-200 to-amber-400" },
+  grass: { soft: "bg-green-100", text: "text-green-800", bar: "bg-green-500", frame: "from-lime-300 to-green-600" },
+  ice: { soft: "bg-cyan-100", text: "text-cyan-800", bar: "bg-cyan-400", frame: "from-cyan-100 to-sky-400" },
+  fighting: { soft: "bg-red-100", text: "text-red-800", bar: "bg-red-600", frame: "from-orange-400 to-red-700" },
+  poison: { soft: "bg-purple-100", text: "text-purple-800", bar: "bg-purple-500", frame: "from-fuchsia-300 to-purple-600" },
+  ground: { soft: "bg-amber-100", text: "text-amber-800", bar: "bg-amber-600", frame: "from-amber-200 to-yellow-700" },
+  flying: { soft: "bg-sky-100", text: "text-sky-800", bar: "bg-sky-400", frame: "from-sky-200 to-indigo-400" },
+  psychic: { soft: "bg-fuchsia-100", text: "text-fuchsia-800", bar: "bg-fuchsia-500", frame: "from-pink-300 to-fuchsia-600" },
+  bug: { soft: "bg-lime-100", text: "text-lime-800", bar: "bg-lime-500", frame: "from-lime-200 to-lime-600" },
+  rock: { soft: "bg-yellow-50", text: "text-yellow-900", bar: "bg-yellow-700", frame: "from-yellow-500 to-stone-600" },
+  ghost: { soft: "bg-violet-100", text: "text-violet-800", bar: "bg-violet-600", frame: "from-violet-400 to-indigo-800" },
+  dragon: { soft: "bg-indigo-100", text: "text-indigo-800", bar: "bg-indigo-600", frame: "from-indigo-400 to-violet-700" },
+  dark: { soft: "bg-zinc-200", text: "text-zinc-800", bar: "bg-zinc-700", frame: "from-zinc-500 to-zinc-800" },
+  steel: { soft: "bg-slate-100", text: "text-slate-800", bar: "bg-slate-500", frame: "from-slate-200 to-slate-500" },
+  fairy: { soft: "bg-pink-100", text: "text-pink-800", bar: "bg-pink-400", frame: "from-pink-200 to-rose-400" },
 };
 
 export const typeStyle = (type) => TYPES[type] ?? TYPES.normal;
@@ -61,10 +61,17 @@ export async function getAllPokemon() {
 }
 
 // Genus, latest English Pokédex entry and evolution stages for a Pokémon.
+const english = (list) => list.filter((e) => e.language.name === "en");
+
+// "Flame Pokémon"
+export async function getGenus(pokemon) {
+  const species = await getJson(pokemon.species.url);
+  return english(species.genera)[0]?.genus ?? "";
+}
+
 export async function getSpeciesInfo(pokemon) {
   const species = await getJson(pokemon.species.url);
   const chain = await getJson(species.evolution_chain.url);
-  const english = (list) => list.filter((e) => e.language.name === "en");
   return {
     genus: english(species.genera)[0]?.genus ?? "",
     flavor: english(species.flavor_text_entries).at(-1)?.flavor_text.replace(/\s+/g, " ").trim() ?? "",
@@ -105,6 +112,15 @@ export function evolutionStages(root) {
 
 // Match by name ("char") or dex number ("6", "#006", "15" → 15, 150, 151),
 // optionally limited to one type.
+// The fields a trading card shows.
+export const cardData = (pokemon, genus) => ({
+  id: pokemon.id,
+  name: displayName(pokemon.name),
+  types: pokemon.types.map((t) => t.type.name),
+  genus,
+  total: pokemon.stats.reduce((sum, s) => sum + s.base_stat, 0),
+});
+
 export function filterPokemon(pokemon, query, type = "") {
   const q = query.trim().toLowerCase();
   const num = q.replace(/^#?0*/, "");
