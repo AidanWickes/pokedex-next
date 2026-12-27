@@ -15,6 +15,7 @@ colors:
   track-stone: "#f5f5f4"
   ember-ink: "#431407"
   selection-blush: "#fecdd3"
+  halftone-dot: "rgb(0 0 0 / 0.07)"
   selection-ink: "#4c0519"
   gold-light: "#fef08a"
   gold-mid: "#fbbf24"
@@ -83,6 +84,12 @@ typography:
     fontWeight: 600
     lineHeight: 1.55
     fontVariation: "'SOFT' 50"
+  card-name-compact:
+    fontFamily: "Fraunces, Georgia, serif"
+    fontSize: "0.9375rem"
+    fontWeight: 600
+    letterSpacing: "-0.025em"
+    fontVariation: "'SOFT' 50"
   body:
     fontFamily: "Inter, system-ui, sans-serif"
     fontSize: "1rem"
@@ -104,6 +111,10 @@ typography:
     fontWeight: 400
     lineHeight: 1.33
     fontFeature: "'tnum'"
+  caption-compact:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "0.6875rem"
+    fontWeight: 400
 rounded:
   art: "8px"
   face: "12px"
@@ -218,11 +229,11 @@ A warm sunset backdrop, quiet stone and cream neutrals, and one saturated system
 - **Collector's Gold** (`gold-light`, `gold-mid`, `gold-deep`, `gold-ink`): reserved for legendary and mythical Pokémon. Gold replaces the type frame and fills the "Legendary"/"Mythical" label.
 
 ### Neutral
-- **Card Cream** (`card-cream`): every card face. Never pure white, so cards read as printed card stock against the white information sheet.
+- **Card Cream** (`card-cream`, Tailwind `bg-card-cream`): every card face. Never pure white, so cards read as printed card stock against the white information sheet.
 - **Sleeve White** (`sleeve-white`): the detail page's information sheet, the search field and hovered filter chips.
 - **Ink** (`ink`): headings, names, primary text and the dark "All types" chip.
 - **Ink Soft / Muted / Quiet** (`ink-soft`, `ink-muted`, `ink-quiet`): Pokédex entries, labels and species lines, then dex numbers and placeholder text.
-- **Ember Ink** (`ember-ink`, used at 80% opacity): any text sitting directly on the sunset backdrop (subtitle, back link, previous/next), tinted from the backdrop instead of grey.
+- **Ember Ink** (`ember-ink`, Tailwind `text-ember-ink/80`): any text sitting directly on the sunset backdrop (subtitle, back link, previous/next), tinted from the backdrop instead of grey.
 - **Rule Line / Track Stone** (`rule-line`, `track-stone`): dividers on the sheet and empty stat-bar tracks.
 - **Selection Blush** (`selection-blush` with `selection-ink`): text selection.
 
@@ -235,7 +246,7 @@ A warm sunset backdrop, quiet stone and cream neutrals, and one saturated system
 
 ## Typography
 
-**Display Font:** Fraunces (with Georgia, serif), variable, soft-corner axis at 50
+**Display Font:** Fraunces (with Georgia, serif), self-hosted from `src/app/fonts/`: latin, optical-size axis kept, weights 500–600, soft-corner axis fixed at 50 (66 KB)
 **Body Font:** Inter (with system-ui, sans-serif)
 
 **Character:** Fraunces brings the warmth of an old field guide or card-set title, softened so it never turns stiff; Inter keeps every number, label and control crisp. The serif is for names; the sans is for everything else.
@@ -261,6 +272,8 @@ A single centred column, max 1152px wide, with 16px side margins (24px from 640p
 
 - **Binder page:** title, search, then type chips, then the card grid. The grid has 2 columns on phones (12px column gap, 20px row gap), 3 from 640px and 4 from 1024px (24px gaps). On phones the type chips become one sideways-scrolling row; from 640px they wrap and centre.
 - **Detail page:** a back link, then one information sheet. From 768px the sheet splits into two equal halves: a type-tinted halftone stand holding the large card (max 320px wide) and the information column. The evolution row spans both halves beneath. On phones everything stacks and the evolution stages run top to bottom with down chevrons. Previous/next links sit under the sheet.
+- **Narrow cards:** at 320px a grid card is about 140px wide. The header, species row and footer wrap instead of truncating: the dex number drops under a long name, the rarity label under the species, a second type badge under the first. Names are never cut off.
+- **Touch:** on coarse pointers (`coarse:` variant in Tailwind) chips, the cry button and previous/next links grow to a 44px minimum height; the back link carries a 44px tall hit area.
 - **Rhythm:** tight inside groups (4–8px), generous between groups (24–40px), with more space above a section heading than below it.
 
 ## Elevation & Depth
@@ -319,6 +332,7 @@ Tactile collectibles: a card you want to pick up.
 - **Do** tint text that sits on the backdrop with Ember Ink at 80%, never grey.
 - **Do** use tabular figures for every number.
 - **Do** give every focusable element the 2px Ink outline at a 4px offset, and keep reduced-motion users free of tilt and morph.
+- **Do** let card text wrap rather than truncate, and give touch controls a 44px target with `coarse:min-h-11`.
 - **Do** name each card's view transition `card-<id>` and keep that name unique on the page.
 
 ### Don't:

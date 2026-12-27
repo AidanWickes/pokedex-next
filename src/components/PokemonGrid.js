@@ -74,7 +74,7 @@ function Browser({ pokemon, initialQuery = "", initialType = "" }) {
       </p>
 
       {matches.length === 0 ? (
-        <p className="py-16 text-center text-orange-950/80">
+        <p className="py-16 text-center text-ember-ink/80">
           No Pokémon match your search.{" "}
           <button type="button" onClick={() => update("", "")} className="font-semibold text-stone-900 underline underline-offset-4">
             Clear filters
@@ -105,7 +105,7 @@ function Chip({ active, type, onClick, children }) {
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold transition-colors ${type ? "capitalize" : ""} ${look}`}
+      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold transition-colors coarse:min-h-11 ${type ? "capitalize" : ""} ${look}`}
     >
       {type && <span aria-hidden="true" className={`size-2 rounded-full ${tone.bar}`} />}
       {children}

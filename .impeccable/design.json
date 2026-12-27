@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-27T15:42:00+00:00",
+  "generatedAt": "2026-12-27T15:59:34+00:00",
   "title": "Design System: Pokédex",
   "extensions": {
     "colorMeta": {
@@ -832,6 +832,14 @@
         "displayName": "Card Name",
         "purpose": "Names inside trading cards (15px two-column mobile, 24px large card, 14px mini card)."
       },
+      "card-name-compact": {
+        "displayName": "Card Name, compact",
+        "purpose": "Names on two-column phone grids."
+      },
+      "caption-compact": {
+        "displayName": "Caption, compact",
+        "purpose": "Card captions on two-column phone grids."
+      },
       "body": {
         "displayName": "Body",
         "purpose": "Pokédex entries and general copy, max 65ch."
@@ -1119,6 +1127,7 @@
       "**Do** tint text that sits on the backdrop with Ember Ink at 80%, never grey.",
       "**Do** use tabular figures for every number.",
       "**Do** give every focusable element the 2px Ink outline at a 4px offset, and keep reduced-motion users free of tilt and morph.",
+      "**Do** let card text wrap rather than truncate, and give touch controls a 44px target with `coarse:min-h-11`.",
       "**Do** name each card's view transition `card-<id>` and keep that name unique on the page."
     ],
     "donts": [

@@ -11,15 +11,14 @@ const SIZES = {
     frame: "rounded-xl p-1",
     face: "rounded-lg p-1.5",
     name: "text-sm",
-    small: "text-[10px]",
     art: "p-1.5",
     sizes: "128px",
   },
   sm: {
     frame: "rounded-2xl p-1.5",
     face: "rounded-xl p-2.5",
-    name: "text-[15px] tracking-tight sm:text-lg sm:tracking-normal",
-    small: "text-[11px] sm:text-xs",
+    name: "text-[0.9375rem] tracking-tight sm:text-lg sm:tracking-normal",
+    small: "text-[0.6875rem] sm:text-xs",
     art: "p-3",
     sizes: "(min-width: 1152px) 240px, (min-width: 1024px) 21vw, (min-width: 640px) 28vw, 42vw",
   },
@@ -69,17 +68,17 @@ export default function TradingCard({ pokemon, href, size = "sm", preload = fals
       onPointerLeave={untilt}
       className={`holo block h-full bg-gradient-to-br shadow-lg shadow-rose-950/20 ${rarity ? "holo-rare" : ""} ${current ? "ring-2 ring-stone-900 ring-offset-2 ring-offset-white" : ""} ${s.frame} ${rarity ? RARE_FRAME : tone.frame}`}
     >
-      <span className={`flex h-full flex-col bg-[#fffaf3] ${s.face}`}>
-        <span className="flex items-baseline justify-between gap-2 px-0.5">
-          <span className={`truncate font-display font-semibold ${s.name}`}>{name}</span>
+      <span className={`flex h-full flex-col bg-card-cream ${s.face}`}>
+        <span className="flex flex-wrap items-baseline justify-between gap-x-2 px-0.5">
+          <span className={`min-w-0 hyphens-auto break-words font-display font-semibold ${s.name}`}>{name}</span>
           {!mini && <span className={`shrink-0 tabular-nums text-stone-500 ${s.small}`}>{dexNumber(id)}</span>}
         </span>
         <span className={`foil halftone block rounded-lg shadow-inner shadow-black/10 ${mini ? "mt-1" : "mt-2"} ${tone.soft}`}>
           <Image src={artwork(id)} alt="" width={475} height={475} sizes={s.sizes} preload={preload} className={`aspect-square w-full ${s.art}`} />
         </span>
         {!mini && (genus || rarity) && (
-          <span className={`mt-2 flex items-center justify-between gap-2 px-0.5 ${s.small}`}>
-            <span className="truncate text-stone-600">{genus}</span>
+          <span className={`mt-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 px-0.5 ${s.small}`}>
+            <span className="text-stone-600">{genus}</span>
             {rarity && (
               <span className="shrink-0 rounded-full bg-gradient-to-r from-yellow-200 to-amber-300 px-2 py-0.5 font-semibold text-amber-950">
                 {RARITY_LABEL[rarity]}
@@ -87,8 +86,8 @@ export default function TradingCard({ pokemon, href, size = "sm", preload = fals
             )}
           </span>
         )}
-        <span className={`mt-auto flex items-center justify-between gap-2 px-0.5 ${mini ? "pt-1.5" : "pt-2"}`}>
-          <span className="flex gap-1">
+        <span className={`mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1 px-0.5 ${mini ? "pt-1.5" : "pt-2"}`}>
+          <span className="flex flex-wrap gap-1">
             {types.map((t) => (
               <TypeBadge key={t} type={t} size={size === "lg" ? "md" : "sm"} />
             ))}

@@ -10,7 +10,7 @@ export default function Evolution({ stages, currentId }) {
         {stages.map((stage, i) => (
           <li key={i} className="flex flex-col items-center gap-3 sm:flex-row">
             {i > 0 && (
-              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" className="size-5 shrink-0 rotate-90 text-stone-400 sm:rotate-0">
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" className="size-5 shrink-0 rotate-90 text-stone-500 sm:rotate-0">
                 <path d="M7.5 5l5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             )}
