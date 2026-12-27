@@ -32,8 +32,8 @@ Most Pokédex sites show today's data whatever game you are playing. This one ad
 - PokeAPI has no location data for some newer games (Scarlet & Violet, Legends: Arceus, Brilliant Diamond & Shining Pearl); the page says so rather than implying the Pokémon can't be caught.
 - Pokémon that aren't in the chosen game (not in its Pokédex and not found in it) fade in the album and the evolution chain, and their detail page says so.
 - No backend, accounts or user data. PokeAPI is the only data source.
-- Scope today is the original 151 (prerendered); other Pokémon render on demand through links.
-- **Scope will expand to more generations later.** New work must not hard-code 151 in layout, copy or logic; anything that does today (such as the "All 151 original Pokémon" subtitle and the list fetch limit) is a known place to change.
+- Scope is every species in the National Dex (1025 today), all prerendered; forms render on demand through links.
+- New work must not hard-code a count in layout, copy or logic: derive it from the data.
 - Open decision: how a larger collection is organised (by generation, paging or another way).
 
 ## Brand Commitments
@@ -54,7 +54,7 @@ Most Pokédex sites show today's data whatever game you are playing. This one ad
 2. **Real data only.** Every fact on screen comes from PokeAPI; never invent stats, lore or rarity.
 3. **Original, not imitation.** A fan tribute in its own visual language, never a copy of official card or game designs.
 4. **Static and fast.** Prerender what can be prerendered; interactions respond without waiting on the network.
-5. **Built to grow.** Nothing should assume the collection stays at 151.
+5. **Built to grow.** Nothing should assume a fixed number of Pokémon.
 6. **Answers first.** What a player needs mid-game (matchups, evolution, where to find it) comes before what is nice to read.
 
 ## Accessibility & Inclusion

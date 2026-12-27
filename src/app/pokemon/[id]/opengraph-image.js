@@ -19,7 +19,7 @@ export default async function Image({ params }) {
   const data = await getPokemon(id);
   if (!data) return new Response("Not found", { status: 404 });
 
-  const name = displayName(data.name);
+  const name = displayName(data.species.name);
   const number = dexNumber(data.id);
   const types = data.types.map((t) => t.type.name);
   const { genus } = await getSpeciesInfo(data);

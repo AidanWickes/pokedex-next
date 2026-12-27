@@ -1,6 +1,6 @@
 ---
 name: Pokédex
-description: The original Pokémon as a playground sticker album of gloss die-cut stickers in numbered slots.
+description: Every Pokémon as a playground sticker album of gloss die-cut stickers in numbered slots.
 colors:
   album-board: "#1b3a8c"
   board-navy: "#12296a"

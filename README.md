@@ -1,6 +1,6 @@
 # Pokédex
 
-A fast, searchable Pokédex for the original 151 Pokémon, built with the Next.js App Router and data from [PokeAPI](https://pokeapi.co/).
+A fast, searchable Pokédex for every Pokémon (all 1025), built with the Next.js App Router and data from [PokeAPI](https://pokeapi.co/).
 
 **Live demo:** [pokedex-next-eosin.vercel.app](https://pokedex-next-eosin.vercel.app/)
 
@@ -11,11 +11,11 @@ A fast, searchable Pokédex for the original 151 Pokémon, built with the Next.j
 ## Features
 
 - **Collectible cards:** every Pokémon is an original trading-card design with a frame coloured by type, a halftone art window and its species and base stat total. Cards tilt toward the pointer, with a reverse-holo foil that shimmers behind the artwork. Legendary and mythical Pokémon get gold cards with a permanent foil.
-- **Browse, search and filter:** find any of the 151 by name (`char`) or number (`6`, `#006`), and filter by type. The search lives in the URL (`/?type=fire&q=char`), so it survives the back button and can be shared.
+- **Browse, search and filter:** find any Pokémon by name (`char`) or number (`6`, `#006`), and filter by type. The search lives in the URL (`/?type=fire&q=char`), so it survives the back button and can be shared.
 - **Detail pages:** official artwork, species and Pokédex entry, colour-coded type badges, height and weight in metric units, base stats as bars, the full evolution chain as mini cards with how each stage evolves, a button to play the Pokémon's cry, and previous/next links (or the ← → keys).
 - **Smooth navigation:** the card you click grows into the large card on its detail page using React's `<ViewTransition>` and the browser View Transitions API. Turned off for visitors who prefer reduced motion.
 - **Share previews:** every page has its own generated preview image (`next/og`) for links shared on Slack, X or LinkedIn, with the artwork, types and species.
-- **Static by default:** the home page and all 151 detail pages are prerendered at build time. Any other ID or name (`/pokemon/pikachu`, `/pokemon/200`) renders on demand and is then cached.
+- **Static by default:** the home page and every species' detail page are prerendered at build time. Forms and names (`/pokemon/pikachu`, `/pokemon/10034`) render on demand and are then cached.
 - **Every state handled:** a 404 page for unknown Pokémon, and an error page with a retry button if PokeAPI is down.
 - **Accessible:** semantic lists and description lists, labelled search, result counts announced to screen readers, visible keyboard focus, and no hover animation when the user has turned on reduced motion.
 
@@ -42,7 +42,7 @@ Open [http://localhost:3000](http://localhost:3000).
 | Script | What it does |
 |---|---|
 | `npm run dev` | Start the development server |
-| `npm run build` | Production build, prerendering all 151 Pokémon |
+| `npm run build` | Production build, prerendering every Pokémon |
 | `npm start` | Serve the production build |
 | `npm run lint` | ESLint with the Next.js Core Web Vitals rules |
 | `npm test` | Unit tests for search, type filter, evolution chains and names |
@@ -53,7 +53,7 @@ Open [http://localhost:3000](http://localhost:3000).
 src/
 ├── app/
 │   ├── layout.js              Shared page shell and metadata
-│   ├── page.js                Home: fetches the list of 151 Pokémon
+│   ├── page.js                Home: fetches the list of every species
 │   ├── not-found.js           404 page
 │   ├── error.js               Error page with retry
 │   ├── opengraph-image.js     Share image for the home page
