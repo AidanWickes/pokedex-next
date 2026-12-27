@@ -2,10 +2,8 @@
 
 import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import Image from "next/image";
-import Link from "next/link";
-import TypeBadge from "@/components/TypeBadge";
-import { TYPE_NAMES, artwork, dexNumber, filterPokemon, typeStyle } from "@/lib/pokemon";
+import TradingCard from "@/components/TradingCard";
+import { TYPE_NAMES, filterPokemon, typeStyle } from "@/lib/pokemon";
 
 // The page is static, so the URL (?q=&type=) is only known in the browser.
 // Prerender the unfiltered grid, then swap in the URL-aware one.
@@ -83,34 +81,10 @@ function Browser({ pokemon, initialQuery = "", initialType = "" }) {
           </button>
         </p>
       ) : (
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+        <ul className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 sm:gap-6 lg:grid-cols-4">
           {matches.map((p, index) => (
             <li key={p.id}>
-              <Link
-                href={`/pokemon/${p.id}`}
-                className="flex h-full flex-col rounded-xl bg-white p-2 pb-3 shadow-sm shadow-rose-900/10 transition duration-200 ease-out hover:-translate-y-1 hover:shadow-lg hover:shadow-rose-900/15 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-              >
-                <span className={`relative block rounded-lg ${typeStyle(p.types[0]).soft}`}>
-                  <span className="absolute left-2.5 top-2 text-xs font-medium tabular-nums text-stone-600">
-                    {dexNumber(p.id)}
-                  </span>
-                  <Image
-                    src={artwork(p.id)}
-                    alt=""
-                    width={475}
-                    height={475}
-                    sizes="(min-width: 1152px) 260px, (min-width: 1024px) 23vw, (min-width: 640px) 30vw, 45vw"
-                    preload={!filtered && index < 8}
-                    className="aspect-square w-full p-3"
-                  />
-                </span>
-                <span className="mt-2.5 text-center text-base font-semibold sm:text-lg">{p.name}</span>
-                <span className="mt-1.5 flex justify-center gap-1.5">
-                  {p.types.map((t) => (
-                    <TypeBadge key={t} type={t} />
-                  ))}
-                </span>
-              </Link>
+              <TradingCard pokemon={p} href={`/pokemon/${p.id}`} preload={!filtered && index < 8} />
             </li>
           ))}
         </ul>

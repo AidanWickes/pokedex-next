@@ -10,10 +10,13 @@ A fast, searchable Pokédex for the original 151 Pokémon, built with the Next.j
 
 ## Features
 
+- **Collectible cards:** every Pokémon is an original trading-card design with a frame coloured by type, a halftone art window and its species and base stat total. Cards tilt toward the pointer, with a reverse-holo foil that shimmers behind the artwork.
 - **Browse, search and filter:** find any of the 151 by name (`char`) or number (`6`, `#006`), and filter by type. The search lives in the URL (`/?type=fire&q=char`), so it survives the back button and can be shared.
-- **Detail pages:** official artwork, species and Pokédex entry, colour-coded type badges, height and weight in metric units, base stats as bars, the full evolution chain with how each stage evolves, a button to play the Pokémon's cry, and previous/next links.
+- **Detail pages:** official artwork, species and Pokédex entry, colour-coded type badges, height and weight in metric units, base stats as bars, the full evolution chain with how each stage evolves, a button to play the Pokémon's cry, and previous/next links (or the ← → keys).
+- **Smooth navigation:** the card you click grows into the large card on its detail page using React's `<ViewTransition>` and the browser View Transitions API. Turned off for visitors who prefer reduced motion.
+- **Share previews:** every page has its own generated preview image (`next/og`) for links shared on Slack, X or LinkedIn, with the artwork, types and species.
 - **Static by default:** the home page and all 151 detail pages are prerendered at build time. Any other ID or name (`/pokemon/pikachu`, `/pokemon/200`) renders on demand and is then cached.
-- **Every state handled:** a loading skeleton, a 404 page for unknown Pokémon, and an error page with a retry button if PokeAPI is down.
+- **Every state handled:** a 404 page for unknown Pokémon, and an error page with a retry button if PokeAPI is down.
 - **Accessible:** semantic lists and description lists, labelled search, result counts announced to screen readers, visible keyboard focus, and no hover animation when the user has turned on reduced motion.
 
 ## Tech stack
@@ -21,7 +24,8 @@ A fast, searchable Pokédex for the original 151 Pokémon, built with the Next.j
 - [Next.js 16](https://nextjs.org/) (App Router, React Server Components, `generateStaticParams`)
 - [React 19](https://react.dev/)
 - [Tailwind CSS 3](https://tailwindcss.com/)
-- `next/image` for optimised, responsive artwork
+- `next/image` for optimised, responsive artwork; `next/og` for share images
+- Fraunces (headings) and Inter (body) via `next/font`
 - Node's built-in test runner (`node:test`), with no test framework added
 
 ## Getting started
@@ -52,17 +56,21 @@ src/
 │   ├── page.js                Home: fetches the list of 151 Pokémon
 │   ├── not-found.js           404 page
 │   ├── error.js               Error page with retry
+│   ├── opengraph-image.js     Share image for the home page
 │   └── pokemon/[id]/
 │       ├── page.js            Detail page and static params
-│       └── loading.js         Loading skeleton
+│       └── opengraph-image.js Share image per Pokémon
 ├── components/
 │   ├── PokemonGrid.js         Client component: search, type filter and the card grid
+│   ├── TradingCard.js         The card: type frame, foil, tilt
 │   ├── Evolution.js           Evolution chain
 │   ├── CryButton.js           Plays the Pokémon's cry
 │   ├── TypeBadge.js           Coloured type label
+│   ├── KeyboardNav.js         ← → keys for previous/next
 │   └── BackLink.js            "All Pokémon" link
 └── lib/
     ├── pokemon.js             Data fetching, search, evolution, names, type colours
+    ├── og.js                  Font loading for share images
     └── pokemon.test.mjs       Tests (npm test)
 ```
 

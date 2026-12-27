@@ -2,10 +2,134 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Warm gradient with two soft glows and a fine paper grain. */
+body {
+  background-color: #fdba74;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(60rem 40rem at 10% -10%, rgb(255 255 255 / 0.45), transparent 60%),
+    radial-gradient(50rem 40rem at 100% 110%, rgb(244 114 182 / 0.35), transparent 60%),
+    linear-gradient(120deg, #fdba74, #fda4af);
+  background-attachment: fixed;
+}
+
 ::selection {
   @apply bg-rose-200 text-rose-950;
 }
 
 :focus-visible {
   @apply outline outline-2 outline-offset-4 outline-stone-900;
+}
+
+/* Fraunces with its soft corners turned half on. */
+.font-display {
+  font-variation-settings: "SOFT" 50;
+}
+
+/* Card artwork morphs into the detail page's hero (see <ViewTransition share="morph">). */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(.morph) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+::view-transition-image-pair(.morph) {
+  animation-name: via-blur;
+}
+
+@keyframes via-blur {
+  30% {
+    filter: blur(3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/* Halftone dots for card art windows. */
+.halftone {
+  background-image: radial-gradient(rgb(0 0 0 / 0.07) 1px, transparent 1.3px);
+  background-size: 9px 9px;
+}
+
+/* Trading cards: tilt toward the pointer, with a foil sheen that follows it (TradingCard.js). */
+.holo {
+  position: relative;
+  transform: perspective(900px) rotateX(var(--ry, 0deg)) rotateY(var(--rx, 0deg));
+  transition:
+    transform 500ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 300ms ease-out;
+}
+
+.holo:hover {
+  transition-duration: 120ms, 300ms;
+  box-shadow: 0 20px 40px -12px rgb(76 5 25 / 0.35);
+}
+
+/* Glare that follows the pointer across the whole card. */
+.holo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+  background: radial-gradient(circle at var(--px, 50%) var(--py, 50%), rgb(255 255 255 / 0.55), transparent 55%);
+  mix-blend-mode: soft-light;
+}
+
+/* Rainbow foil behind the artwork, like a reverse-holo card. */
+.foil {
+  position: relative;
+  overflow: hidden;
+}
+
+.foil::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+  background: repeating-linear-gradient(
+    115deg,
+    rgb(255 119 115) 0%,
+    rgb(255 237 95) 7%,
+    rgb(168 255 95) 14%,
+    rgb(131 255 247) 21%,
+    rgb(120 148 255) 28%,
+    rgb(216 117 255) 35%,
+    rgb(255 119 115) 42%
+  );
+  background-size: 300% 300%;
+  background-position: var(--px, 50%) var(--py, 50%);
+  mix-blend-mode: multiply;
+}
+
+.foil > img {
+  position: relative;
+}
+
+.holo:hover::after {
+  opacity: 1;
+}
+
+.holo:hover .foil::before {
+  opacity: 0.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holo {
+    transform: none !important;
+  }
 }
