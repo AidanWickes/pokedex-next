@@ -41,8 +41,8 @@ test("evolution stages and methods", () => {
   assert.deepEqual(evolutionStages(chain), [
     [{ id: 133, slug: "eevee", how: "" }],
     [
-      { id: 134, slug: "vaporeon", how: "Water Stone" },
-      { id: 196, slug: "espeon", how: "Friendship" },
+      { id: 134, slug: "vaporeon", how: "Use a Water Stone" },
+      { id: 196, slug: "espeon", how: "Level up with high friendship" },
     ],
   ]);
   const linear = node("abra", 63, [], [

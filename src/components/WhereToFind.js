@@ -1,18 +1,21 @@
 "use client";
 
 import Link from "next/link";
+import { pickMethod } from "@/lib/evolution";
 import { useGame } from "@/lib/useGame";
 
 const SHOWN = 6; // places listed before the rest fold away
 
 // Where and how to catch this Pokémon in the player's game. `byGame` is precomputed on the
-// server for every game; `evolveFrom` ({ id, name, how }) is the hint when it isn't in the wild.
+// server for every game; `evolveFrom` ({ id, name, how }, `how` per game as in Evolution)
+// is the hint when it isn't in the wild.
 export default function WhereToFind({ byGame, evolveFrom, missingIn }) {
   const game = useGame();
   const where = byGame[game.id];
   // Not in this game, so nowhere to find it: GameNotice already says so.
   if (missingIn.includes(game.id)) return null;
   const places = groupByPlace(where.rows ?? []);
+  const how = evolveFrom && pickMethod(evolveFrom.how, game.id);
 
   return (
     <section aria-labelledby="where" className="mt-8">
@@ -37,7 +40,7 @@ export default function WhereToFind({ byGame, evolveFrom, missingIn }) {
               >
                 {evolveFrom.name}
               </Link>
-              {evolveFrom.how && ` (${evolveFrom.how})`}.
+              {how && ` (${how})`}.
             </>
           )}
         </p>

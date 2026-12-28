@@ -8,6 +8,7 @@ import {
   matchups,
   typesFor,
 } from "./games.js";
+import { methodByGame } from "./evolution.js";
 
 const pad = (id) => String(id).padStart(3, "0");
 
@@ -226,7 +227,7 @@ export async function getSpeciesInfo(pokemon) {
         .at(-1)
         ?.flavor_text.replace(/\s+/g, " ")
         .trim() ?? "",
-    stages: evolutionStages(chain.chain),
+    stages: evolutionStages(chain.chain, await evolutionLookup(chain.chain)),
   };
 }
 
@@ -238,19 +239,52 @@ const titleCase = (slug) =>
 
 const idFromUrl = (url) => Number(url.split("/").at(-2));
 
-// How a Pokémon evolves from the previous stage: "Level 16", "Fire Stone", "Trade".
-export function evolutionMethod(details) {
-  const d = details?.[0];
-  if (!d) return "";
-  if (d.min_level) return `Level ${d.min_level}`;
-  if (d.item) return titleCase(d.item.name);
-  if (d.trigger?.name === "trade") return "Trade";
-  if (d.min_happiness) return "Friendship";
-  return d.trigger ? titleCase(d.trigger.name) : "";
+// What evolution.js needs to word a chain's methods per game: English names of the items,
+// moves, places, types, species and triggers it mentions, each place's region and each game's regions.
+async function evolutionLookup(root) {
+  const links = (n) => [n, ...n.evolves_to.flatMap(links)];
+  const refs = [
+    ...new Set(
+      links(root)
+        .flatMap((n) => n.evolution_details)
+        .flatMap((d) =>
+          Object.entries({
+            item: [d.item, d.held_item],
+            move: [d.known_move, d.used_move],
+            location: [d.location],
+            type: [d.known_move_type, d.party_type],
+            "pokemon-species": [d.trade_species, d.party_species],
+            "evolution-trigger": [d.trigger],
+          }).flatMap(([kind, list]) =>
+            list.filter(Boolean).map((r) => `${kind}/${r.name}`),
+          ),
+        ),
+    ),
+  ];
+  const [things, groups] = await Promise.all([
+    Promise.all(refs.map((r) => getJson(`${API}/${r}`))),
+    Promise.all(GAMES.map((g) => getJson(`${API}/version-group/${g.id}`))),
+  ]);
+  return {
+    names: Object.fromEntries(
+      refs.map((r, i) => [r, english(things[i]?.names ?? [])[0]?.name]),
+    ),
+    regionOf: Object.fromEntries(
+      refs.flatMap((r, i) =>
+        r.startsWith("location/")
+          ? [[r.slice(9), things[i]?.region?.name]]
+          : [],
+      ),
+    ),
+    regions: Object.fromEntries(
+      GAMES.map((g, i) => [g.id, groups[i].regions.map((r) => r.name)]),
+    ),
+  };
 }
 
-// Flatten PokeAPI's evolution tree into stages: [[Eevee], [Vaporeon, Jolteon, ...]].
-export function evolutionStages(root) {
+// Flatten PokeAPI's evolution tree into stages: [[Eevee], [Vaporeon, Jolteon, ...]], each with
+// how it evolves from the stage before in every game (evolution.js methodByGame).
+export function evolutionStages(root, lookup) {
   const stages = [];
   for (
     let level = [root];
@@ -261,7 +295,7 @@ export function evolutionStages(root) {
       level.map((n) => ({
         id: idFromUrl(n.species.url),
         slug: n.species.name,
-        how: evolutionMethod(n.evolution_details),
+        how: methodByGame(n.evolution_details, lookup),
       })),
     );
   }
