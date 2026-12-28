@@ -37,16 +37,21 @@ export function setGame(id) {
 }
 
 // The player's team, up to TEAM_SIZE Pokémon ids, kept per game: { [gameId]: [ids] }.
+// Picked moves live apart, so teams saved before moves keep working:
+// { [gameId]: { [id]: [move slugs] } }.
 const TEAM_KEY = "pokedex-team";
+const MOVES_KEY = "pokedex-team-moves";
 export { TEAM_SIZE } from "@/lib/games";
 
-function readTeams() {
+function readRaw(key) {
   try {
-    return localStorage.getItem(TEAM_KEY) ?? "{}";
+    return localStorage.getItem(key) ?? "{}";
   } catch {
     return "{}";
   }
 }
+const readTeams = () => readRaw(TEAM_KEY);
+const readMoves = () => readRaw(MOVES_KEY);
 
 function parseTeams(raw) {
   try {
@@ -61,12 +66,25 @@ export function useTeam(gameId) {
   return useMemo(() => parseTeams(raw)[gameId] ?? [], [raw, gameId]);
 }
 
-export function setTeam(gameId, ids) {
+export function useTeamMoves(gameId) {
+  const raw = useSyncExternalStore(subscribe, readMoves, () => "{}");
+  return useMemo(() => parseTeams(raw)[gameId] ?? {}, [raw, gameId]);
+}
+
+// Saves a game's team and, if given, its moves; members no longer on the team lose theirs.
+export function setTeam(gameId, ids, moves) {
+  const all = parseTeams(readMoves());
+  const kept = Object.fromEntries(
+    ids
+      .map((id) => [id, (moves ?? all[gameId] ?? {})[id]])
+      .filter(([, m]) => m?.length),
+  );
   try {
     localStorage.setItem(
       TEAM_KEY,
       JSON.stringify({ ...parseTeams(readTeams()), [gameId]: ids }),
     );
+    localStorage.setItem(MOVES_KEY, JSON.stringify({ ...all, [gameId]: kept }));
   } catch {}
   listeners.forEach((listener) => listener());
 }

@@ -1,12 +1,25 @@
 "use client";
 
-import { Suspense, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import TradingCard from "@/components/TradingCard";
 import TypeBadge from "@/components/TypeBadge";
-import { parseTeamParam, teamReport, typesFor } from "@/lib/games";
-import { dexNumber, filterPokemon } from "@/lib/pokemon";
-import { TEAM_SIZE, setTeam, useGame, useTeam } from "@/lib/useGame";
+import {
+  MOVE_SLOTS,
+  movesFor,
+  parseTeamMoves,
+  parseTeamParam,
+  teamReport,
+  typesFor,
+} from "@/lib/games";
+import { dexNumber, displayName, filterPokemon } from "@/lib/pokemon";
+import {
+  TEAM_SIZE,
+  setTeam,
+  useGame,
+  useTeam,
+  useTeamMoves,
+} from "@/lib/useGame";
 
 const note = "mt-1 text-sm text-board-deep/80";
 const rule = "border-t-2 border-dashed border-board/20 p-6 sm:p-10";
@@ -14,6 +27,21 @@ const pill =
   "inline-flex items-center rounded-full bg-board/[0.08] px-3.5 py-1.5 text-sm font-semibold transition-colors hover:bg-board/[0.14] coarse:min-h-11";
 const textLink =
   "rounded px-2 py-2 text-sm font-semibold underline decoration-board/30 underline-offset-4 hover:decoration-board coarse:min-h-11";
+
+const GROUPS = ["By level", "By machine", "Egg moves", "Move tutors"];
+
+// Each species' moves.json (see its route), fetched once per page load; null if it failed.
+const learnsets = new Map();
+function loadLearnset(id) {
+  if (!learnsets.has(id))
+    learnsets.set(
+      id,
+      fetch(`/pokemon/${id}/moves.json`)
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null),
+    );
+  return learnsets.get(id);
+}
 
 // Drops a shared team (?team=) from the URL. With null state Next keeps its own history
 // state and useSearchParams follows; passing Next's state would skip that.
@@ -48,16 +76,31 @@ function BuilderFromUrl(props) {
 function Builder({ pokemon, charts, linkGame, linkTeam }) {
   const game = useGame();
   const own = useTeam(game.id);
+  const ownMoves = useTeamMoves(game.id);
   const shared =
     linkGame === game.id && parseTeamParam(linkTeam, pokemon, game.id);
   const team = shared || own;
+  const named = shared ? parseTeamMoves(linkTeam) : ownMoves;
+  const [learn, setLearn] = useState({}); // { [id]: moves.json, or null if it failed }
+  useEffect(() => {
+    for (const id of team)
+      if (!(id in learn))
+        loadLearnset(id).then((data) =>
+          setLearn((l) => ({ ...l, [id]: data })),
+        );
+  }, [team, learn]);
+  // Picked move rows ([slug, name, type, damaging]); null while loading or without move data.
+  const picked = (id) => movesFor(learn[id], game.id, named[id]);
+  const slugsOf = (id) => picked(id)?.map((r) => r[0]) ?? named[id] ?? [];
   const [query, setQuery] = useState("");
   const [copy, setCopy] = useState(null); // { path, ok } after "Share team"
-  const path = `/team?game=${game.id}&team=${team.join(",")}`;
+  const path = `/team?game=${game.id}&team=${team
+    .map((id) => [id, ...slugsOf(id)].join("."))
+    .join(",")}`;
   const copied = copy?.path === path && copy;
   const byId = useMemo(() => new Map(pokemon.map((p) => [p.id, p])), [pokemon]);
   const members = team.map((id) => byId.get(id)).filter(Boolean);
-  const save = (ids) => setTeam(game.id, ids);
+  const save = (ids, moves) => setTeam(game.id, ids, moves);
   const full = members.length >= TEAM_SIZE;
   const results = query.trim()
     ? filterPokemon(pokemon, query)
@@ -68,6 +111,10 @@ function Builder({ pokemon, charts, linkGame, linkTeam }) {
     members.length > 0 &&
     teamReport(
       members.map((m) => typesFor(m, game.gen)),
+      members.map((m) => {
+        const types = (picked(m.id) ?? []).filter((r) => r[3]).map((r) => r[2]);
+        return types.length ? [...new Set(types)] : typesFor(m, game.gen);
+      }),
       charts[game.gen],
     );
 
@@ -91,7 +138,10 @@ function Builder({ pokemon, charts, linkGame, linkTeam }) {
             <button
               type="button"
               onClick={() => {
-                save(shared);
+                save(
+                  shared,
+                  Object.fromEntries(shared.map((id) => [id, slugsOf(id)])),
+                );
                 leaveShared();
               }}
               className={pill}
@@ -186,7 +236,7 @@ function Builder({ pokemon, charts, linkGame, linkTeam }) {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Name or number"
                 autoComplete="off"
-                className="search-field mt-2 h-11 w-full rounded-full border-2 border-board/20 bg-white px-4 text-base caret-board outline-none placeholder:text-board-deep/60 focus-visible:border-board"
+                className="search-field mt-2 h-11 w-full rounded-full border-2 border-board/20 bg-white px-4 text-base caret-board outline-none placeholder:text-board-deep/70 focus-visible:border-board"
               />
               {query.trim() &&
                 (results.length ? (
@@ -225,6 +275,39 @@ function Builder({ pokemon, charts, linkGame, linkTeam }) {
           )}
         </div>
       </section>
+
+      {members.length > 0 && (
+        <section aria-labelledby="moves" className={rule}>
+          <h2 id="moves" className="font-display text-2xl">
+            Moves
+          </h2>
+          <p className={note}>
+            {shared
+              ? "The moves picked for this team, used for Coverage."
+              : `Up to ${MOVE_SLOTS} moves each from what it learns in ${game.name}, used for Coverage.`}
+          </p>
+          <ul className="mt-5 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+            {members.map((m) => (
+              <li key={m.id}>
+                <MemberMoves
+                  member={m}
+                  game={game}
+                  learn={learn[m.id]}
+                  picks={picked(m.id)}
+                  onPick={
+                    !shared &&
+                    ((slot, slug) => {
+                      const next = [...slugsOf(m.id)];
+                      next[slot] = slug;
+                      save(team, { ...ownMoves, [m.id]: next.filter(Boolean) });
+                    })
+                  }
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {report && (
         <>
@@ -279,8 +362,9 @@ function Builder({ pokemon, charts, linkGame, linkTeam }) {
               Coverage
             </h2>
             <p className={note}>
-              Types your team hits super-effectively with moves of its own
-              types.
+              Types your team hits super-effectively. Based on the moves{" "}
+              {shared ? "picked for this team" : "you picked"}; members without
+              damaging moves count their own types.
             </p>
             <dl className="mt-5 grid gap-x-8 gap-y-4 sm:grid-cols-[8rem_1fr]">
               {[
@@ -315,5 +399,94 @@ function Builder({ pokemon, charts, linkGame, linkTeam }) {
         </>
       )}
     </div>
+  );
+}
+
+// One member's moves: up to MOVE_SLOTS selects (one more than it has picked), grouped by how
+// it learns each move, or the shared picks read-only when `onPick` is false.
+function MemberMoves({ member, game, learn, picks, onPick }) {
+  const groups = learn?.games[game.id];
+  return (
+    <>
+      <h3 className="font-semibold">{member.name}</h3>
+      {learn === undefined ? (
+        <p className={note}>Loading its moves…</p>
+      ) : !picks ? (
+        <p className={note}>
+          {learn === null
+            ? "Its moves couldn’t be loaded"
+            : `PokeAPI doesn’t have move data for ${member.name} in ${game.name} yet`}
+          , so Coverage counts its own types.
+        </p>
+      ) : !onPick ? (
+        picks.length ? (
+          <ul className="mt-2 space-y-1.5">
+            {picks.map(([slug, name, type]) => (
+              <li key={slug} className="flex items-center gap-2 text-sm">
+                <TypeBadge type={type} />
+                {name}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className={note}>
+            No moves picked, so Coverage counts its own types.
+          </p>
+        )
+      ) : (
+        <div className="mt-2 space-y-2">
+          {Array.from(
+            { length: Math.min(picks.length + 1, MOVE_SLOTS) },
+            (_, slot) => (
+              <div key={slot} className="relative">
+                <select
+                  aria-label={`Move ${slot + 1} for ${member.name}`}
+                  value={picks[slot]?.[0] ?? ""}
+                  onChange={(e) => onPick(slot, e.target.value)}
+                  className="h-11 w-full cursor-pointer appearance-none truncate rounded-full border-2 border-board/20 bg-white pl-4 pr-9 text-sm font-semibold text-board-deep outline-none focus-visible:border-board"
+                >
+                  <option value="">
+                    {slot < picks.length ? "No move" : "Pick a move"}
+                  </option>
+                  {groups.map(
+                    (rows, g) =>
+                      rows.length > 0 && (
+                        <optgroup key={g} label={GROUPS[g]}>
+                          {rows.map((i) => {
+                            const [slug, name, type] = learn.moves[i];
+                            return (
+                              <option
+                                key={slug}
+                                value={slug}
+                                disabled={picks.some(
+                                  (p, j) => j !== slot && p[0] === slug,
+                                )}
+                              >
+                                {name} ({displayName(type)})
+                              </option>
+                            );
+                          })}
+                        </optgroup>
+                      ),
+                  )}
+                </select>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.25"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-board"
+                >
+                  <path d="m5 7.5 5 5 5-5" />
+                </svg>
+              </div>
+            ),
+          )}
+        </div>
+      )}
+    </>
   );
 }
