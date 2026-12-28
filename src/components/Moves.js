@@ -59,7 +59,7 @@ export default function Moves({ moves, byGame, missingIn }) {
             {set.level.some(([, lv]) => lv === 0) &&
               " “Evo” means it learns the move on evolving."}
           </p>
-          <div className="mt-5 grid gap-x-10 gap-y-8 lg:grid-cols-2">
+          <div className="mt-5 grid grid-cols-1 gap-x-10 gap-y-8 lg:grid-cols-2">
             {groups.map((g) => (
               <MoveTable key={`${game.id}-${g.key}`} group={g} moves={moves} />
             ))}
@@ -76,54 +76,66 @@ function MoveTable({ group, moves }) {
   return (
     <div>
       <h3 className="font-semibold">{group.title}</h3>
-      <table className="mt-2 w-full text-sm">
-        <thead>
-          <tr className="border-b-2 border-dashed border-board/20 text-left text-xs text-board-deep/80">
-            {group.head && (
-              <th className="py-1.5 pr-2 font-semibold">{group.head}</th>
-            )}
-            <th className="py-1.5 pr-2 font-semibold">Move</th>
-            <th className="py-1.5 pr-2 font-semibold">Type</th>
-            <th className="py-1.5 pr-2 text-right font-semibold">Power</th>
-            <th className="py-1.5 pr-2 text-right font-semibold">
-              <abbr title="Accuracy" className="no-underline">
-                Acc.
-              </abbr>
-            </th>
-            <th className="py-1.5 text-right font-semibold">PP</th>
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-board/10">
-          {rows.map(([key, at], i) => {
-            const m = moves[key];
-            return (
-              <tr key={`${key}-${i}`}>
-                {group.head && (
-                  <td className="py-1.5 pr-2 tabular-nums">
-                    {group.label(at)}
+      {/* Phones fold the type in under the name; a table that still can't fit scrolls here. */}
+      <div className="mt-2 overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="border-b-2 border-dashed border-board/20 text-left text-xs text-board-deep/80">
+              {group.head && (
+                <th className="py-1.5 pr-1.5 font-semibold sm:pr-2">
+                  {group.head}
+                </th>
+              )}
+              <th className="py-1.5 pr-1.5 font-semibold sm:pr-2">Move</th>
+              <th className="hidden py-1.5 pr-1.5 font-semibold sm:table-cell sm:pr-2">
+                Type
+              </th>
+              <th className="py-1.5 pr-1.5 text-right font-semibold sm:pr-2">
+                Power
+              </th>
+              <th className="py-1.5 pr-1.5 text-right font-semibold sm:pr-2">
+                <abbr title="Accuracy" className="no-underline">
+                  Acc.
+                </abbr>
+              </th>
+              <th className="py-1.5 text-right font-semibold">PP</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-board/10">
+            {rows.map(([key, at], i) => {
+              const m = moves[key];
+              return (
+                <tr key={`${key}-${i}`}>
+                  {group.head && (
+                    <td className="py-1.5 pr-1.5 tabular-nums sm:pr-2">
+                      {group.label(at)}
+                    </td>
+                  )}
+                  <td className="py-1.5 pr-1.5 sm:pr-2">
+                    <span className="font-semibold">{m.name}</span>
+                    <span className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs capitalize text-board-deep/80">
+                      <span className="sm:hidden">
+                        <TypeBadge type={m.type} />
+                      </span>
+                      {m.category}
+                    </span>
                   </td>
-                )}
-                <td className="py-1.5 pr-2">
-                  <span className="font-semibold">{m.name}</span>
-                  <span className="block text-xs capitalize text-board-deep/80">
-                    {m.category}
-                  </span>
-                </td>
-                <td className="py-1.5 pr-2">
-                  <TypeBadge type={m.type} />
-                </td>
-                <td className="py-1.5 pr-2 text-right tabular-nums">
-                  {m.power ?? "–"}
-                </td>
-                <td className="py-1.5 pr-2 text-right tabular-nums">
-                  {m.accuracy ?? "–"}
-                </td>
-                <td className="py-1.5 text-right tabular-nums">{m.pp}</td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+                  <td className="hidden py-1.5 pr-1.5 sm:table-cell sm:pr-2">
+                    <TypeBadge type={m.type} />
+                  </td>
+                  <td className="py-1.5 pr-1.5 text-right tabular-nums sm:pr-2">
+                    {m.power ?? "–"}
+                  </td>
+                  <td className="py-1.5 pr-1.5 text-right tabular-nums sm:pr-2">
+                    {m.accuracy ?? "–"}
+                  </td>
+                  <td className="py-1.5 text-right tabular-nums">{m.pp}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
       {group.rows.length > group.shown && (
         <button
           type="button"
