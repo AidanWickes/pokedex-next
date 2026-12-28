@@ -35,7 +35,7 @@ Most Pokédex sites show today's data whatever game you are playing. This one ad
 - **Type chart:** the full attacking × defending type chart for the game you're playing (Gen 1's 15 types up to today's 18), a quick check of what any one- or two-type defender is weak to, resists and is immune to, and a note on every matchup that has changed since.
 - Evolution methods as they work in the player's game: location evolutions (Magnezone at Mt. Coronet, Leafeon at the Moss Rock) in the games that use them, stones and items in the games that replaced them, and the full condition (friendship, time of day, held item, known move, trade partner), all from PokeAPI's per-game evolution data.
 - Gym guide: every gym leader of the chosen game in order with their first-battle team, a type-based setup of Pokémon available in that game to bring, and how the player's saved team matches up, with a confirmed option to save the setup as their team.
-- Pokémon that aren't in the chosen game (not in its Pokédex and not found in it) fade in the album and the evolution chain, and their detail page says so.
+- Pokémon that aren't in the chosen game (not in its Pokédex and not found in it) are left out of the album by default; a switch ("Only Pokémon in {game}", on by default, `?all=1` when off) brings them back, faded. They also fade in the evolution chain, and their detail page says so.
 - No backend, accounts or user data. PokeAPI is the data source, except gym leader teams, which come from the games' decompiled data (pret), Serebii and Pokémon Database, cross-checked.
 - Scope is every species in the National Dex (1025 today), all prerendered; forms render on demand through links.
 - New work must not hard-code a count in layout, copy or logic: derive it from the data.

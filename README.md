@@ -24,7 +24,7 @@ Pick the game you're playing, and everything follows it: types, matchups, where 
 - **Where to find it:** every place, method, level range and encounter rate in the chosen game, earliest levels first, with time-of-day and version-only notes. Evolved Pokémon point back to what to catch.
 - **Moves it learns:** by level, by TM/HM/TR, egg moves and tutors, with the game's own power, accuracy, PP and type. Before Gen 4, physical or special follows the move's type.
 - **Base stats as the game had them:** Gen 1's single Special stat, and older values for Pokémon whose stats changed later.
-- **Not in this game:** Pokémon missing from the chosen game fade in the album and say so on their page.
+- **Only Pokémon in your game:** the album shows just the Pokémon you can get in the chosen game (151 in Red & Blue), with a switch to show the rest, faded. Each one's page says when it isn't in the game.
 - **Team builder:** up to six Pokémon per game, with the attacking types that threaten the team and the types it can't hit hard, based on the moves you pick; share a team as a link.
 - **Counters:** for each type your team should watch out for, the team builder suggests Pokémon from your game that resist it, and adds one in a tap.
 - **Gym guide** (`/gyms`): each gym leader's team for the game you're playing, recommended Pokémon by type matchup, and Good / Risky / Neutral verdicts for your saved team.
