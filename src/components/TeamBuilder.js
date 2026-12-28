@@ -4,6 +4,7 @@ import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import TradingCard from "@/components/TradingCard";
 import TypeBadge from "@/components/TypeBadge";
+import { counters, watchOut } from "@/lib/counters";
 import {
   MOVE_SLOTS,
   movesFor,
@@ -117,6 +118,9 @@ function Builder({ pokemon, charts, linkGame, linkTeam }) {
       }),
       charts[game.gen],
     );
+  const counter =
+    report &&
+    counters(report.threats, pokemon, { team, game, chart: charts[game.gen] });
 
   return (
     <div className="album-page mt-6 overflow-hidden rounded-[26px] bg-page shadow-[0_24px_40px_-24px_rgb(0_0_0/0.55)]">
@@ -345,7 +349,7 @@ function Builder({ pokemon, charts, linkGame, linkTeam }) {
                       {resist}
                     </td>
                     <td className="py-1.5 pl-4">
-                      {weak >= 2 && weak > resist && (
+                      {watchOut({ weak, resist }) && (
                         <span className="rounded-full bg-board-deep px-2.5 py-0.5 text-xs font-semibold text-white">
                           Watch out
                         </span>
@@ -355,6 +359,76 @@ function Builder({ pokemon, charts, linkGame, linkTeam }) {
                 ))}
               </tbody>
             </table>
+          </section>
+
+          <section aria-labelledby="counters" className={rule}>
+            <h2 id="counters" className="font-display text-2xl">
+              Counters
+            </h2>
+            <p id="counters-note" className={note}>
+              {!counter.length
+                ? "Nothing is marked Watch out, so your team needs no counters."
+                : `Pokémon in ${game.name} that take less from each Watch out type, adding the fewest new weak spots. Legendaries come last.${
+                    shared
+                      ? " Replace your team with this one to add them."
+                      : full
+                        ? " Your team is full: remove one to add a counter."
+                        : ""
+                  }`}
+            </p>
+            {counter.length > 0 && (
+              <div className="mt-5 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+                {counter.map(({ type, picks }) => (
+                  <div key={type}>
+                    <h3 className="flex items-center gap-2 font-semibold">
+                      Against <TypeBadge type={type} />
+                    </h3>
+                    {picks.length ? (
+                      <ul className="mt-2 divide-y divide-board/10">
+                        {picks.map(({ card, types, x }) => (
+                          <li
+                            key={card.id}
+                            className="flex items-center justify-between gap-3 py-2"
+                          >
+                            <span className="min-w-0">
+                              <span className="font-semibold">{card.name}</span>{" "}
+                              <span className="text-xs text-board-deep/80">
+                                {x === 0
+                                  ? "Immune"
+                                  : `Takes ×${x === 0.25 ? "¼" : "½"}`}
+                              </span>
+                              <span className="mt-1 flex flex-wrap gap-1">
+                                {types.map((t) => (
+                                  <TypeBadge key={t} type={t} />
+                                ))}
+                              </span>
+                            </span>
+                            {!shared && (
+                              <button
+                                type="button"
+                                disabled={full}
+                                aria-describedby={
+                                  full ? "counters-note" : undefined
+                                }
+                                aria-label={`Add ${card.name}`}
+                                onClick={() => save([...team, card.id])}
+                                className={`${pill} shrink-0 disabled:cursor-not-allowed disabled:bg-transparent disabled:text-board-deep/70`}
+                              >
+                                Add
+                              </button>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className={note}>
+                        No Pokémon in {game.name} take less from it.
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
           </section>
 
           <section aria-labelledby="coverage" className={rule}>
