@@ -17,12 +17,19 @@ export default async function Home() {
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
           <GamePicker />
-          <Link
-            href="/team"
-            className="-my-3 rounded py-3 text-sm font-semibold text-white/85 underline decoration-white/40 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
-          >
-            Your team
-          </Link>
+          {[
+            ["/team", "Your team"],
+            ["/types", "Type chart"],
+            ["/gyms", "Gym guide"],
+          ].map(([href, label]) => (
+            <Link
+              key={href}
+              href={href}
+              className="-my-3 rounded py-3 text-sm font-semibold text-white/85 underline decoration-white/40 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+            >
+              {label}
+            </Link>
+          ))}
         </div>
       </header>
       <PokemonGrid pokemon={pokemon} />

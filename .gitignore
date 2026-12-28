@@ -38,3 +38,6 @@ next-env.d.ts
 # impeccable scratch (decision pages, review captures)
 .impeccable/questions/
 .impeccable/review/
+
+# Claude Code agent worktrees
+/.claude/worktrees/
