@@ -315,51 +315,7 @@ function Builder({ pokemon, charts, linkGame, linkTeam }) {
 
       {report && (
         <>
-          <section aria-labelledby="weak-spots" className={rule}>
-            <h2 id="weak-spots" className="font-display text-2xl">
-              Weak spots
-            </h2>
-            <p className={note}>
-              How many of your team take extra damage (weak) or less (resist)
-              from each attacking type in {game.name}, worst first.
-            </p>
-            <table className="mt-5 w-full max-w-xl text-sm">
-              <thead>
-                <tr className="border-b-2 border-dashed border-board/20 text-left text-xs text-board-deep/80">
-                  <th className="py-1.5 pr-2 font-semibold">Attacking type</th>
-                  <th className="py-1.5 pr-2 text-right font-semibold">Weak</th>
-                  <th className="py-1.5 pr-2 text-right font-semibold">
-                    Resist
-                  </th>
-                  <th className="py-1.5 pl-4">
-                    <span className="sr-only">Warning</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-board/10">
-                {report.threats.map(({ type, weak, resist }) => (
-                  <tr key={type}>
-                    <td className="py-1.5 pr-2">
-                      <TypeBadge type={type} />
-                    </td>
-                    <td className="py-1.5 pr-2 text-right font-semibold tabular-nums">
-                      {weak}
-                    </td>
-                    <td className="py-1.5 pr-2 text-right tabular-nums">
-                      {resist}
-                    </td>
-                    <td className="py-1.5 pl-4">
-                      {watchOut({ weak, resist }) && (
-                        <span className="rounded-full bg-board-deep px-2.5 py-0.5 text-xs font-semibold text-white">
-                          Watch out
-                        </span>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </section>
+          <WeakSpots threats={report.threats} game={game} />
 
           <section aria-labelledby="counters" className={rule}>
             <h2 id="counters" className="font-display text-2xl">
@@ -478,6 +434,89 @@ function Builder({ pokemon, charts, linkGame, linkTeam }) {
 
 // One member's moves: up to MOVE_SLOTS selects (one more than it has picked), grouped by how
 // it learns each move, or the shared picks read-only when `onPick` is false.
+// The split: a type matters if at least one member is weak to it (every Watch out type is).
+// Types nobody is weak to only need a plan if the player is curious, so they fold behind a
+// <details> pill. It stays one table: the folded rows are hidden until the details opens
+// (via :has), so screen readers get the same headers and order either way.
+function WeakSpots({ threats, game }) {
+  const shown = threats.filter((t) => t.weak > 0);
+  const rows = [...shown, ...threats.filter((t) => t.weak === 0)];
+  const folded = rows.length - shown.length;
+  const unfold = "hidden group-has-[details[open]]/weak:table-row";
+  return (
+    <section aria-labelledby="weak-spots" className={`group/weak ${rule}`}>
+      <h2 id="weak-spots" className="font-display text-2xl">
+        Weak spots
+      </h2>
+      <p className={note}>
+        {shown.length
+          ? `Attacking types in ${game.name} that hit at least one of your team hard, worst first: how many take extra damage (weak) or less (resist).`
+          : `None of your team is weak to any attacking type in ${game.name}.`}
+      </p>
+      <table
+        className={`mt-5 w-full max-w-xl text-sm ${shown.length ? "" : "hidden group-has-[details[open]]/weak:table"}`}
+      >
+        <thead>
+          <tr className="border-b-2 border-dashed border-board/20 text-left text-xs text-board-deep/80">
+            <th className="py-1.5 pr-2 font-semibold">Attacking type</th>
+            <th className="py-1.5 pr-2 text-right font-semibold">Weak</th>
+            <th className="py-1.5 pr-2 text-right font-semibold">Resist</th>
+            <th className="py-1.5 pl-4">
+              <span className="sr-only">Warning</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-board/10">
+          {rows.map(({ type, weak, resist }) => (
+            <tr key={type} className={weak ? undefined : unfold}>
+              <td className="py-1.5 pr-2">
+                <TypeBadge type={type} />
+              </td>
+              <td className="py-1.5 pr-2 text-right font-semibold tabular-nums">
+                {weak}
+              </td>
+              <td className="py-1.5 pr-2 text-right tabular-nums">{resist}</td>
+              <td className="py-1.5 pl-4">
+                {watchOut({ weak, resist }) && (
+                  <span className="rounded-full bg-board-deep px-2.5 py-0.5 text-xs font-semibold text-white">
+                    Watch out
+                  </span>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {folded > 0 && (
+        <details className="group">
+          <summary className="mt-3 inline-flex cursor-pointer list-none items-center gap-1.5 rounded-full bg-board/[0.06] px-3.5 py-1.5 text-sm font-semibold hover:bg-board/10 coarse:min-h-11">
+            <span className="group-open:hidden">
+              {shown.length
+                ? `Show ${folded} types none are weak to`
+                : `Show all ${folded} types`}
+            </span>
+            <span className="hidden group-open:inline">
+              {shown.length ? "Show fewer types" : "Hide types"}
+            </span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.25"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="size-4 transition-transform group-open:rotate-180"
+            >
+              <path d="m5 7.5 5 5 5-5" />
+            </svg>
+          </summary>
+        </details>
+      )}
+    </section>
+  );
+}
+
 function MemberMoves({ member, game, learn, picks, onPick }) {
   const groups = learn?.games[game.id];
   return (
