@@ -1,7 +1,7 @@
 // Run: npm test
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { GAMES, catchRows, chartFor, genNumber, learnset, matchups, moveIn, parseTeamParam, statsFor, teamReport, typesFor } from "./games.js";
+import { GAMES, catchRows, chartFor, genNumber, learnset, matchups, moveIn, movesFor, parseTeamMoves, parseTeamParam, statsFor, teamReport, typesFor } from "./games.js";
 
 const rel = (double = [], half = [], none = []) => ({
   double_damage_to: double.map((name) => ({ name })),
@@ -86,7 +86,7 @@ test("moves as they were in each game", () => {
   const info = (slug) => ({ thunderbolt, bite })[slug];
   const game = (id) => GAMES.find((g) => g.id === id);
   const rb = learnset(moves, game("red-blue"), info);
-  assert.deepEqual(rb.machine, [{ name: "Thunderbolt", type: "electric", category: "special", power: 95, accuracy: 100, pp: 15, machine: "TM24" }]);
+  assert.deepEqual(rb.machine, [{ slug: "thunderbolt", name: "Thunderbolt", type: "electric", category: "special", power: 95, accuracy: 100, pp: 15, machine: "TM24" }]);
   assert.deepEqual([rb.level, rb.egg, rb.tutor], [[], [], []]);
   assert.equal(learnset(moves, game("yellow"), info).level[0].level, 26);
   assert.deepEqual(learnset(moves, game("scarlet-violet"), info), { status: "no-data" });
@@ -98,7 +98,8 @@ test("team weak spots and coverage", () => {
     water: { fire: 2, water: 0.5, grass: 0.5 },
     grass: { water: 2, grass: 0.5, fire: 0.5 },
   };
-  const { threats, coverage } = teamReport([["fire"], ["water"]], chart);
+  const team = [["fire"], ["water"]];
+  const { threats, coverage } = teamReport(team, team, chart);
   assert.deepEqual(threats, [
     { type: "water", weak: 1, resist: 1 },
     { type: "grass", weak: 1, resist: 1 },
@@ -109,7 +110,11 @@ test("team weak spots and coverage", () => {
     { type: "water", by: 0 },
     { type: "grass", by: 1 },
   ]);
-  assert.deepEqual(teamReport([], chart).coverage.map((c) => c.by), [0, 0, 0]);
+  assert.deepEqual(teamReport([], [], chart).coverage.map((c) => c.by), [0, 0, 0]);
+  // Moves: the fire member attacks with water and grass instead; defence is unchanged.
+  const moved = teamReport(team, [["water", "grass"], ["water"]], chart);
+  assert.deepEqual(moved.threats, threats);
+  assert.deepEqual(moved.coverage.map((c) => c.by), [2, 1, 0]);
 });
 
 test("base stats as they were in each game", () => {
@@ -130,8 +135,22 @@ test("base stats as they were in each game", () => {
 test("a shared team link keeps only valid Pokémon for the game", () => {
   const cards = [1, 4, 7, 25, 94, 150, 151].map((id) => ({ id, missingIn: id === 151 ? ["red-blue"] : [] }));
   // Junk, unknown (9999), not in the game (151) and repeats are dropped, then capped at six.
-  assert.deepEqual(parseTeamParam("4,x,25,4,9999,151,94,-1,1.5", cards, "red-blue"), [4, 25, 94]);
+  assert.deepEqual(parseTeamParam("4,x,25,4,9999,151,94,-1,1e5", cards, "red-blue"), [4, 25, 94]);
   assert.deepEqual(parseTeamParam("1,4,7,25,94,150,151", cards, "yellow"), [1, 4, 7, 25, 94, 150]);
   assert.equal(parseTeamParam("151,abc", cards, "red-blue"), null);
   assert.equal(parseTeamParam(null, cards, "red-blue"), null);
+  // Moves ride along after dots; old links without them still parse.
+  assert.deepEqual(parseTeamParam("25.thunderbolt.surf,4", cards, "red-blue"), [25, 4]);
+  assert.deepEqual(parseTeamMoves("25.thunderbolt.BAD!.surf,4"), { 25: ["thunderbolt", "surf"], 4: [] });
+});
+
+test("picked moves keep only what the Pokémon learns in the game", () => {
+  const learn = {
+    moves: [["thunderbolt", "Thunderbolt", "electric", 1], ["growl", "Growl", "normal", 0], ["surf", "Surf", "water", 1], ["slam", "Slam", "normal", 1], ["thunder", "Thunder", "electric", 1]],
+    games: { "red-blue": [[1, 3], [0, 4], [], []], yellow: [[1], [], [], []] },
+  };
+  // Surf isn't learned in Red & Blue, junk is dropped, repeats count once, capped at four.
+  assert.deepEqual(movesFor(learn, "red-blue", ["surf", "thunderbolt", "nope", "thunderbolt", "growl", "slam", "thunder"]).map((m) => m[0]), ["thunderbolt", "growl", "slam", "thunder"]);
+  assert.deepEqual(movesFor(learn, "yellow", ["thunderbolt"]), []);
+  assert.equal(movesFor(learn, "x-y", ["thunderbolt"]), null);
 });

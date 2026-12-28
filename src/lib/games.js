@@ -446,7 +446,7 @@ export function learnset(moves, game, info) {
       const group = LEARN_METHODS[d.move_learn_method.name];
       if (!group) continue;
       const m = info(move.name);
-      const row = moveIn(m, game.gen);
+      const row = { slug: move.name, ...moveIn(m, game.gen) };
       if (group === "level") row.level = d.level_learned_at;
       if (group === "machine") row.machine = m.machines[game.id] ?? null;
       if (
@@ -470,11 +470,17 @@ export function learnset(moves, game, info) {
 }
 
 export const TEAM_SIZE = 6;
+export const MOVE_SLOTS = 4;
 
-// A team from a share link (?team=4,25,94): known Pokémon in the game, each once, up to
-// TEAM_SIZE. Anything else is dropped; null when nothing valid is left.
+// A share link's team: ?team=4,25.thunderbolt.surf,94 is Pokémon ids, each optionally
+// followed by up to MOVE_SLOTS move slugs after dots.
+const linkItems = (value) =>
+  (value ?? "").split(",").map((item) => item.split("."));
+
+// The team from a share link: known Pokémon in the game, each once, up to TEAM_SIZE.
+// Anything else is dropped; null when nothing valid is left.
 export function parseTeamParam(value, cards, gameId) {
-  const ids = [...new Set((value ?? "").split(","))]
+  const ids = [...new Set(linkItems(value).map(([id]) => id))]
     .filter((s) => /^\d+$/.test(s))
     .map(Number)
     .filter((id) =>
@@ -484,25 +490,49 @@ export function parseTeamParam(value, cards, gameId) {
   return ids.length ? ids : null;
 }
 
-// A team's weak spots and reach under one type chart. `team` is each member's types.
+// The moves a share link names for each Pokémon: { [id]: [slugs] }, before checking them
+// against what it learns (see movesFor).
+export function parseTeamMoves(value) {
+  return Object.fromEntries(
+    linkItems(value).map(([id, ...slugs]) => [
+      id,
+      slugs.filter((s) => /^[a-z0-9-]+$/.test(s)),
+    ]),
+  );
+}
+
+// The picked moves a member can use in a game, as rows of its moves.json
+// ([slug, name, type, damaging]): moves it learns there, each once, up to MOVE_SLOTS.
+// null when there's no move data for the game.
+export function movesFor(learn, gameId, slugs = []) {
+  const groups = learn?.games[gameId];
+  if (!groups) return null;
+  const rows = groups.flat().map((i) => learn.moves[i]);
+  return [...new Set(slugs)]
+    .map((s) => rows.find((r) => r[0] === s))
+    .filter(Boolean)
+    .slice(0, MOVE_SLOTS);
+}
+
+// A team's weak spots and reach under one type chart. `defending` is each member's types;
+// `attacking` is the types each member attacks with (its moves', or its own).
 // threats: every attacking type, with how many members take extra damage from it (weak) and
 // how many take less (resist, immunities included), worst first.
-// coverage: every defending type, with how many members hit it super-effectively with a move
-// of their own type.
-export function teamReport(team, chart) {
+// coverage: every defending type, with how many members hit it super-effectively.
+export function teamReport(defending, attacking, chart) {
   const types = Object.keys(chart);
-  const hit = (attacker, defending) =>
-    defending.reduce((m, d) => m * (chart[attacker][d] ?? 1), 1);
+  const hit = (attacker, defender) =>
+    defender.reduce((m, d) => m * (chart[attacker][d] ?? 1), 1);
   const threats = types
     .map((type) => ({
       type,
-      weak: team.filter((t) => hit(type, t) > 1).length,
-      resist: team.filter((t) => hit(type, t) < 1).length,
+      weak: defending.filter((t) => hit(type, t) > 1).length,
+      resist: defending.filter((t) => hit(type, t) < 1).length,
     }))
     .sort((a, b) => b.weak - b.resist - (a.weak - a.resist) || b.weak - a.weak);
   const coverage = types.map((type) => ({
     type,
-    by: team.filter((t) => t.some((own) => (chart[own]?.[type] ?? 1) > 1))
+    by: attacking.filter((t) => t.some((a) => (chart[a]?.[type] ?? 1) > 1))
       .length,
   }));
   return { threats, coverage };
