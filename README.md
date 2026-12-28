@@ -1,23 +1,39 @@
 # Pokédex
 
-A fast, searchable Pokédex for every Pokémon (all 1025), built with the Next.js App Router and data from [PokeAPI](https://pokeapi.co/).
+A Pokédex that helps you play the games: every Pokémon (all 1025), built with the Next.js App Router and data from [PokeAPI](https://pokeapi.co/).
 
 **Live demo:** [pokedex-next-eosin.vercel.app](https://pokedex-next-eosin.vercel.app/)
 
-![Home page: search box above a grid of Pokémon cards](docs/home.png)
+Pick the game you're playing, and everything follows it: types, matchups, where to catch each Pokémon, the moves it learns and its base stats, as that game had them.
 
-![Detail page for Charizard: artwork, type badges, height, weight and base-stat bars](docs/detail.png)
+![Home page: a sticker album of Pokémon under a "Playing: Red & Blue" game picker, a search box and type tabs](docs/home.png)
+
+![Gengar's page in Red & Blue: its sticker, type matchups by the Gen 1 chart and how to get it](docs/detail.png)
+
+![Moves Gengar learns in Red & Blue, by level and by TM, with that game's power, accuracy and PP](docs/moves.png)
+
+![The team builder: six Pokémon for Red & Blue, the team's weak spots and its type coverage](docs/team.png)
+
+<img src="docs/mobile.png" width="320" alt="The album on a phone">
 
 ## Features
 
-- **Collectible cards:** every Pokémon is an original trading-card design with a frame coloured by type, a halftone art window and its species and base stat total. Cards tilt toward the pointer, with a reverse-holo foil that shimmers behind the artwork. Legendary and mythical Pokémon get gold cards with a permanent foil.
-- **Browse, search and filter:** find any Pokémon by name (`char`) or number (`6`, `#006`), and filter by type. The search lives in the URL (`/?type=fire&q=char`), so it survives the back button and can be shared.
-- **Detail pages:** official artwork, species and Pokédex entry, colour-coded type badges, height and weight in metric units, base stats as bars, the full evolution chain as mini cards with how each stage evolves, a button to play the Pokémon's cry, and previous/next links (or the ← → keys).
-- **Smooth navigation:** the card you click grows into the large card on its detail page using React's `<ViewTransition>` and the browser View Transitions API. Turned off for visitors who prefer reduced motion.
-- **Share previews:** every page has its own generated preview image (`next/og`) for links shared on Slack, X or LinkedIn, with the artwork, types and species.
-- **Static by default:** the home page and every species' detail page are prerendered at build time. Forms and names (`/pokemon/pikachu`, `/pokemon/10034`) render on demand and are then cached.
-- **Every state handled:** a 404 page for unknown Pokémon, and an error page with a retry button if PokeAPI is down.
-- **Accessible:** semantic lists and description lists, labelled search, result counts announced to screen readers, visible keyboard focus, and no hover animation when the user has turned on reduced motion.
+### For the game you're playing
+- **Game picker:** 21 games from Red & Blue to Scarlet & Violet, remembered in the browser and carried in the URL (`?game=red-blue`), so shared links open in the same game.
+- **Types and matchups as that game had them:** Clefairy is Normal before X & Y, and the type chart is the game's own (in Gen 1, Ghost moves don't affect Psychic).
+- **Where to find it:** every place, method, level range and encounter rate in the chosen game, earliest levels first, with time-of-day and version-only notes. Evolved Pokémon point back to what to catch.
+- **Moves it learns:** by level, by TM/HM/TR, egg moves and tutors, with the game's own power, accuracy, PP and type. Before Gen 4, physical or special follows the move's type.
+- **Base stats as the game had them:** Gen 1's single Special stat, and older values for Pokémon whose stats changed later.
+- **Not in this game:** Pokémon missing from the chosen game fade in the album and say so on their page.
+- **Team builder:** up to six Pokémon per game, with the attacking types that threaten the team and the types it can't hit hard.
+
+### The album
+- **Every Pokémon (1025):** original sticker designs in a page-turning album, twelve to a page, with search by name or number and type tabs. Search, type and page live in the URL.
+- **Detail pages:** artwork, Pokédex entry, cry, height and weight, the evolution chain as mini stickers, and previous/next links (or the ← → keys).
+- **Smooth navigation:** pages turn like paper, and a sticker grows into the large sticker on its page with React's `<ViewTransition>`. Both are turned off under reduced motion.
+- **Share previews:** every page has its own generated image (`next/og`).
+- **Static by default:** the home page, the team page and every species' page are prerendered. Forms and names (`/pokemon/pikachu`) render on demand and are then cached.
+- **Accessible:** semantic tables and lists, labelled controls, visible keyboard focus, 44px touch targets and reduced-motion support.
 
 ## Tech stack
 
@@ -25,7 +41,7 @@ A fast, searchable Pokédex for every Pokémon (all 1025), built with the Next.j
 - [React 19](https://react.dev/)
 - [Tailwind CSS 3](https://tailwindcss.com/)
 - `next/image` for optimised, responsive artwork; `next/og` for share images
-- Fraunces (headings) and Inter (body) via `next/font`
+- Lilita One (headings) and Inter (body) via `next/font`
 - Node's built-in test runner (`node:test`), with no test framework added
 
 ## Getting started
@@ -45,7 +61,7 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run build` | Production build, prerendering every Pokémon |
 | `npm start` | Serve the production build |
 | `npm run lint` | ESLint with the Next.js Core Web Vitals rules |
-| `npm test` | Unit tests for search, type filter, evolution chains and names |
+| `npm test` | Unit tests for search, evolution chains, names, and the per-game rules (types, matchups, places, moves, stats, teams) |
 
 ## Project structure
 
@@ -57,21 +73,33 @@ src/
 │   ├── not-found.js           404 page
 │   ├── error.js               Error page with retry
 │   ├── opengraph-image.js     Share image for the home page
+│   ├── team/page.js           Team builder
 │   └── pokemon/[id]/
 │       ├── page.js            Detail page and static params
 │       └── opengraph-image.js Share image per Pokémon
 ├── components/
-│   ├── PokemonGrid.js         Client component: search, type filter and the card grid
-│   ├── TradingCard.js         The card: type frame, foil, tilt
+│   ├── PokemonGrid.js         The album: search, type tabs, page turns
+│   ├── TradingCard.js         The sticker
+│   ├── GamePicker.js          "Playing" game picker, synced with ?game=
+│   ├── Matchups.js            Type matchups for the chosen game
+│   ├── WhereToFind.js         Places to catch it in the chosen game
+│   ├── Moves.js               Moves it learns in the chosen game
+│   ├── StatBars.js            Base stats for the chosen game
+│   ├── GameNotice.js          "Not in this game" note
+│   ├── TeamBuilder.js         Team slots, weak spots and coverage
+│   ├── TeamButton.js          Add to team / remove from team
 │   ├── Evolution.js           Evolution chain
 │   ├── CryButton.js           Plays the Pokémon's cry
 │   ├── TypeBadge.js           Coloured type label
-│   ├── KeyboardNav.js         ← → keys for previous/next
+│   ├── KeyboardNav.js, KeyHint.js  ← → keys for previous/next
+│   ├── OgSticker.js           Sticker drawn in share images
 │   └── BackLink.js            "All Pokémon" link
 └── lib/
     ├── pokemon.js             Data fetching, search, evolution, names, type colours
+    ├── games.js               The games and the per-game rules (pure functions)
+    ├── useGame.js             The chosen game and the team, kept in the browser
     ├── og.js                  Font loading for share images
-    └── pokemon.test.mjs       Tests (npm test)
+    └── *.test.mjs             Tests (npm test)
 ```
 
 ## Credits
