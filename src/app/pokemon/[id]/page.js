@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import BackLink from "@/components/BackLink";
 import CryButton from "@/components/CryButton";
 import Evolution from "@/components/Evolution";
 import GameNotice from "@/components/GameNotice";
@@ -9,6 +8,7 @@ import KeyHint from "@/components/KeyHint";
 import KeyboardNav from "@/components/KeyboardNav";
 import Matchups from "@/components/Matchups";
 import Moves from "@/components/Moves";
+import SiteNav from "@/components/SiteNav";
 import StatBars from "@/components/StatBars";
 import TeamButton from "@/components/TeamButton";
 import TradingCard from "@/components/TradingCard";
@@ -65,7 +65,10 @@ function Neighbour({ pokemon, next }) {
       className={`inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm text-white transition-colors hover:bg-white/20 coarse:min-h-11`}
     >
       {!next && <Chevron />}
-      <span className="tabular-nums">{dexNumber(pokemon.id)}</span>
+      {/* Phones show the name alone, so two long names still fit side by side. */}
+      <span className="hidden tabular-nums sm:inline">
+        {dexNumber(pokemon.id)}
+      </span>
       <span className="font-semibold">{displayName(pokemon.slug)}</span>
       {next && <Chevron flip />}
     </Link>
@@ -126,7 +129,7 @@ export default async function Page({ params }) {
   return (
     <article>
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
-        <BackLink href={albumPage > 1 ? `/?page=${albumPage}` : "/"} />
+        <SiteNav backHref={albumPage > 1 ? `/?page=${albumPage}` : "/"} />
         <GamePicker />
       </div>
       <div className="album-page mt-6 overflow-hidden rounded-[26px] bg-page shadow-[0_24px_40px_-24px_rgb(0_0_0/0.55)]">
@@ -139,7 +142,7 @@ export default async function Page({ params }) {
           </h1>
         </header>
 
-        <div className="grid md:grid-cols-2">
+        <div className="grid grid-cols-1 md:grid-cols-2">
           <div className="flex items-center justify-center p-8 sm:p-12 md:border-r-2 md:border-dashed md:border-board/20">
             {/* The sticker carries species, types and total, so the column beside it doesn't repeat them. */}
             <div className="slot relative w-full max-w-xs p-2">
@@ -209,12 +212,13 @@ export default async function Page({ params }) {
 
       <nav
         aria-label="Previous and next Pokémon"
-        className="mt-6 grid grid-cols-[1fr_auto_1fr] items-center gap-4"
+        className="mt-6 flex flex-wrap items-center justify-between gap-4 md:grid md:grid-cols-[1fr_auto_1fr]"
       >
-        {/* Three columns, so the hint sits on the page's centre whatever the names' widths. */}
+        {/* Three columns, so the hint sits on the page's centre whatever the names' widths.
+            Below 768px there's no hint, and a next link that can't fit wraps under, to the right. */}
         <div>{prev && <Neighbour pokemon={prev} />}</div>
         <KeyHint action="to browse" className="hidden md:flex" />
-        <div className="col-start-3 text-right">
+        <div className="col-start-3 ml-auto text-right">
           {next && <Neighbour pokemon={next} next />}
         </div>
       </nav>

@@ -12,7 +12,7 @@ const LINKS = [
 
 // The site's tools, on the board above every album page. Off the home page it starts with the
 // way back to the album, and the page you are on carries a sunflower underline.
-export default function SiteNav() {
+export default function SiteNav({ backHref }) {
   const path = usePathname();
   return (
     <nav
@@ -22,7 +22,7 @@ export default function SiteNav() {
       {/* On phones the way back takes its own line, so the three tools never break apart. */}
       {path !== "/" && (
         <div className="w-full sm:w-auto">
-          <BackLink />
+          <BackLink href={backHref} />
         </div>
       )}
       {LINKS.map(([href, label]) => (
