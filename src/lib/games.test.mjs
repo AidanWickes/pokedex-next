@@ -1,7 +1,7 @@
 // Run: npm test
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { GAMES, catchRows, chartFor, genNumber, learnset, matchups, moveIn, statsFor, teamReport, typesFor } from "./games.js";
+import { GAMES, catchRows, chartFor, genNumber, learnset, matchups, moveIn, parseTeamParam, statsFor, teamReport, typesFor } from "./games.js";
 
 const rel = (double = [], half = [], none = []) => ({
   double_damage_to: double.map((name) => ({ name })),
@@ -125,4 +125,13 @@ test("base stats as they were in each game", () => {
   assert.deepEqual(statsFor(pikachu, 6).map(([, v]) => v), [35, 55, 40, 50, 50, 90]);
   // No past stats: today's, and a Special from Sp. Atk if a Gen 1 game ever asks.
   assert.deepEqual(statsFor({ stats: pikachu.stats }, 1).at(-1), ["special", 50]);
+});
+
+test("a shared team link keeps only valid Pokémon for the game", () => {
+  const cards = [1, 4, 7, 25, 94, 150, 151].map((id) => ({ id, missingIn: id === 151 ? ["red-blue"] : [] }));
+  // Junk, unknown (9999), not in the game (151) and repeats are dropped, then capped at six.
+  assert.deepEqual(parseTeamParam("4,x,25,4,9999,151,94,-1,1.5", cards, "red-blue"), [4, 25, 94]);
+  assert.deepEqual(parseTeamParam("1,4,7,25,94,150,151", cards, "yellow"), [1, 4, 7, 25, 94, 150]);
+  assert.equal(parseTeamParam("151,abc", cards, "red-blue"), null);
+  assert.equal(parseTeamParam(null, cards, "red-blue"), null);
 });

@@ -1,21 +1,60 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { Suspense, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import TradingCard from "@/components/TradingCard";
 import TypeBadge from "@/components/TypeBadge";
-import { teamReport, typesFor } from "@/lib/games";
+import { parseTeamParam, teamReport, typesFor } from "@/lib/games";
 import { dexNumber, filterPokemon } from "@/lib/pokemon";
 import { TEAM_SIZE, setTeam, useGame, useTeam } from "@/lib/useGame";
 
 const note = "mt-1 text-sm text-board-deep/80";
 const rule = "border-t-2 border-dashed border-board/20 p-6 sm:p-10";
+const pill =
+  "inline-flex items-center rounded-full bg-board/[0.08] px-3.5 py-1.5 text-sm font-semibold transition-colors hover:bg-board/[0.14] coarse:min-h-11";
+const textLink =
+  "rounded px-2 py-2 text-sm font-semibold underline decoration-board/30 underline-offset-4 hover:decoration-board coarse:min-h-11";
+
+// Drops a shared team (?team=) from the URL. With null state Next keeps its own history
+// state and useSearchParams follows; passing Next's state would skip that.
+function leaveShared() {
+  const url = new URL(window.location.href);
+  url.searchParams.delete("team");
+  window.history.replaceState(null, "", url);
+}
+
+// The page is static, so a share link (?game=&team=) is only known in the browser.
+// Prerender the player's own team, then swap in the URL-aware builder.
+export default function TeamBuilder(props) {
+  return (
+    <Suspense fallback={<Builder {...props} />}>
+      <BuilderFromUrl {...props} />
+    </Suspense>
+  );
+}
+
+function BuilderFromUrl(props) {
+  const params = useSearchParams();
+  // The link's game, kept from arrival: GamePicker rewrites ?game= when the player switches.
+  const [linkGame] = useState(() => params.get("game"));
+  return (
+    <Builder {...props} linkGame={linkGame} linkTeam={params.get("team")} />
+  );
+}
 
 // Up to six Pokémon for the player's game, with what threatens the team and what it can hit
-// hard, by that game's type chart. `charts` holds every generation's chart.
-export default function TeamBuilder({ pokemon, charts }) {
+// hard, by that game's type chart. `charts` holds every generation's chart. A shared team
+// from a link is shown instead, read-only, until the player replaces theirs or goes back.
+function Builder({ pokemon, charts, linkGame, linkTeam }) {
   const game = useGame();
-  const team = useTeam(game.id);
+  const own = useTeam(game.id);
+  const shared =
+    linkGame === game.id && parseTeamParam(linkTeam, pokemon, game.id);
+  const team = shared || own;
   const [query, setQuery] = useState("");
+  const [copy, setCopy] = useState(null); // { path, ok } after "Share team"
+  const path = `/team?game=${game.id}&team=${team.join(",")}`;
+  const copied = copy?.path === path && copy;
   const byId = useMemo(() => new Map(pokemon.map((p) => [p.id, p])), [pokemon]);
   const members = team.map((id) => byId.get(id)).filter(Boolean);
   const save = (ids) => setTeam(game.id, ids);
@@ -40,11 +79,62 @@ export default function TeamBuilder({ pokemon, charts }) {
 
       <section aria-labelledby="members" className="p-6 sm:p-10">
         <h2 id="members" className="font-display text-2xl">
-          For {game.name}
+          {shared ? `A shared team for ${game.name}` : `For ${game.name}`}
         </h2>
         <p className={note}>
-          Up to {TEAM_SIZE} Pokémon, saved in this browser for each game.
+          {shared
+            ? "Someone shared this team with you. Your own team stays as it is unless you replace it."
+            : `Up to ${TEAM_SIZE} Pokémon, saved in this browser for each game.`}
         </p>
+        {shared ? (
+          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1">
+            <button
+              type="button"
+              onClick={() => {
+                save(shared);
+                leaveShared();
+              }}
+              className={pill}
+            >
+              Replace my team with this one
+            </button>
+            <button type="button" onClick={leaveShared} className={textLink}>
+              Back to my team
+            </button>
+          </div>
+        ) : (
+          members.length > 0 && (
+            <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+              <button
+                type="button"
+                onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText(location.origin + path);
+                    setCopy({ path, ok: true });
+                  } catch {
+                    setCopy({ path, ok: false }); // no clipboard: show the link to copy by hand
+                  }
+                }}
+                className={pill}
+              >
+                Share team
+              </button>
+              <p aria-live="polite" className="text-sm">
+                {copied &&
+                  (copied.ok ? "Link copied" : "Copy the link below to share")}
+              </p>
+              {copied && !copied.ok && (
+                <input
+                  readOnly
+                  aria-label="Link to this team"
+                  value={location.origin + path}
+                  onFocus={(e) => e.target.select()}
+                  className="h-11 w-full max-w-md rounded-full border-2 border-board/20 bg-white px-4 text-sm outline-none focus-visible:border-board"
+                />
+              )}
+            </div>
+          )
+        )}
         <ol className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
           {Array.from({ length: TEAM_SIZE }, (_, i) => {
             const m = members[i];
@@ -57,14 +147,16 @@ export default function TeamBuilder({ pokemon, charts }) {
                     href={`/pokemon/${m.id}`}
                   />
                 </div>
-                <button
-                  type="button"
-                  onClick={() => save(team.filter((id) => id !== m.id))}
-                  aria-label={`Remove ${m.name}`}
-                  className="rounded px-2 py-2 text-sm font-semibold underline decoration-board/30 underline-offset-4 hover:decoration-board coarse:min-h-11"
-                >
-                  Remove
-                </button>
+                {!shared && (
+                  <button
+                    type="button"
+                    onClick={() => save(team.filter((id) => id !== m.id))}
+                    aria-label={`Remove ${m.name}`}
+                    className={textLink}
+                  >
+                    Remove
+                  </button>
+                )}
               </li>
             ) : (
               <li
@@ -78,7 +170,7 @@ export default function TeamBuilder({ pokemon, charts }) {
         </ol>
 
         <div className="mt-8 max-w-md">
-          {full ? (
+          {shared ? null : full ? (
             <p className="text-sm">
               Your team is full. Remove one to add another.
             </p>

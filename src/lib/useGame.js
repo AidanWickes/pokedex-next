@@ -38,7 +38,7 @@ export function setGame(id) {
 
 // The player's team, up to TEAM_SIZE Pokémon ids, kept per game: { [gameId]: [ids] }.
 const TEAM_KEY = "pokedex-team";
-export const TEAM_SIZE = 6;
+export { TEAM_SIZE } from "@/lib/games";
 
 function readTeams() {
   try {
