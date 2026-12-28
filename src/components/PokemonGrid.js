@@ -41,6 +41,7 @@ function BrowserFromUrl({ pokemon }) {
       initialQuery={params.get("q") ?? ""}
       initialType={params.get("type") ?? ""}
       initialPage={Number(params.get("page")) || 1}
+      initialAll={params.get("all") === "1"}
     />
   );
 }
@@ -50,6 +51,7 @@ function Browser({
   initialQuery = "",
   initialType = "",
   initialPage = 1,
+  initialAll = false,
 }) {
   // Search, the type tabs and the stickers all use types as they are in the player's game.
   const game = useGame();
@@ -58,20 +60,22 @@ function Browser({
   const [query, setQuery] = useState(initialQuery);
   const [type, setType] = useState(initialType);
   const [page, setPage] = useState(initialPage);
+  // By default the album holds only Pokémon you can get in the chosen game; `all` shows the rest, faded.
+  const [all, setAll] = useState(initialAll);
   const albumRef = useRef(null);
   const searchRef = useRef(null);
   const swipeRef = useRef(null);
   const glideUp = useRef(false);
+  const inGame = pokemon.filter((p) => !p.missingIn?.includes(game.id));
   // Only the types of Pokémon in the chosen game (Red & Blue has no Steel, Dark or Fairy tab),
   // plus a type the link asked for, so its tab can still be switched off.
   const types = TYPE_NAMES.filter(
-    (t) =>
-      t === type ||
-      pokemon.some(
-        (p) => p.types.includes(t) && !p.missingIn?.includes(game.id),
-      ),
+    (t) => t === type || inGame.some((p) => p.types.includes(t)),
   );
-  const matches = filterPokemon(pokemon, query, type);
+  const matches = filterPokemon(all ? pokemon : inGame, query, type);
+  const hidden = all
+    ? 0
+    : filterPokemon(pokemon, query, type).length - matches.length;
   const filtered = query.trim() || type;
   const pageCount = Math.max(1, Math.ceil(matches.length / PAGE_SIZE));
   const current = Math.min(Math.max(page, 1), pageCount);
@@ -95,8 +99,9 @@ function Browser({
     preloadArt(p.id);
   }
 
-  function syncUrl(nextQuery, nextType, nextPage) {
+  function syncUrl(nextQuery, nextType, nextPage, nextAll = all) {
     const params = new URLSearchParams();
+    if (nextAll) params.set("all", "1");
     if (nextQuery.trim()) params.set("q", nextQuery.trim());
     if (nextType) params.set("type", nextType);
     if (nextPage > 1) params.set("page", nextPage);
@@ -116,6 +121,12 @@ function Browser({
     setType(nextType);
     setPage(1);
     syncUrl(nextQuery, nextType, 1);
+  }
+
+  function showAll(next) {
+    setAll(next);
+    setPage(1);
+    syncUrl(query, type, 1, next);
   }
 
   // Turning a page is a transition tagged with its direction, which picks the flip in globals.css.
@@ -186,7 +197,7 @@ function Browser({
 
   return (
     <>
-      <div className="relative mx-auto mb-8 max-w-md">
+      <div className="relative mx-auto mb-4 max-w-md">
         <label htmlFor="search" className="sr-only">
           Search by name or number
         </label>
@@ -245,6 +256,21 @@ function Browser({
         )}
       </div>
 
+      <label className="mx-auto mb-7 flex w-fit cursor-pointer items-center gap-3 py-1 text-sm font-semibold text-white/85 hover:text-white coarse:min-h-11">
+        <input
+          type="checkbox"
+          role="switch"
+          checked={!all}
+          onChange={(e) => showAll(!e.target.checked)}
+          className="peer sr-only"
+        />
+        <span
+          aria-hidden="true"
+          className="relative h-6 w-10 shrink-0 rounded-full bg-white/25 transition-colors after:absolute after:left-0.5 after:top-0.5 after:size-5 after:rounded-full after:bg-white after:shadow-[0_1px_3px_rgb(0_0_0/0.35)] after:transition-transform peer-checked:bg-sun peer-checked:after:translate-x-4 peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-[3px] peer-focus-visible:outline-sun motion-reduce:transition-none motion-reduce:after:transition-none"
+        />
+        Only Pokémon in {game.name}
+      </label>
+
       {/* Divider tabs along the top edge of the album, one per type, in that type's colour.
           Inset by the page's corner radius so the end tabs stand on the flat edge. */}
       <TabRow>
@@ -281,13 +307,15 @@ function Browser({
             ?
           </div>
           <p className="mt-6 text-board-deep/80">
-            No Pokémon match your search.{" "}
+            {hidden
+              ? `No Pokémon in ${game.name} match your search.`
+              : "No Pokémon match your search."}{" "}
             <button
               type="button"
-              onClick={() => update("", "")}
+              onClick={() => (hidden ? showAll(true) : update("", ""))}
               className="font-semibold text-board-deep underline underline-offset-4"
             >
-              Clear filters
+              {hidden ? `Show ${hidden} from other games` : "Clear filters"}
             </button>
           </p>
         </section>
