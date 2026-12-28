@@ -469,6 +469,21 @@ export function learnset(moves, game, info) {
   return { status: "found", ...groups };
 }
 
+export const TEAM_SIZE = 6;
+
+// A team from a share link (?team=4,25,94): known Pokémon in the game, each once, up to
+// TEAM_SIZE. Anything else is dropped; null when nothing valid is left.
+export function parseTeamParam(value, cards, gameId) {
+  const ids = [...new Set((value ?? "").split(","))]
+    .filter((s) => /^\d+$/.test(s))
+    .map(Number)
+    .filter((id) =>
+      cards.some((c) => c.id === id && !c.missingIn.includes(gameId)),
+    )
+    .slice(0, TEAM_SIZE);
+  return ids.length ? ids : null;
+}
+
 // A team's weak spots and reach under one type chart. `team` is each member's types.
 // threats: every attacking type, with how many members take extra damage from it (weak) and
 // how many take less (resist, immunities included), worst first.
