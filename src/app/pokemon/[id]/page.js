@@ -27,15 +27,6 @@ import {
   getWhereToFind,
 } from "@/lib/pokemon";
 
-const STAT_LABELS = {
-  hp: "HP",
-  attack: "Attack",
-  defense: "Defense",
-  "special-attack": "Sp. Atk",
-  "special-defense": "Sp. Def",
-  speed: "Speed",
-};
-
 async function getData(id) {
   return (await getPokemon(id)) ?? notFound();
 }
@@ -204,13 +195,7 @@ export default async function Page({ params }) {
             </dl>
 
             <h2 className="mt-8 font-display text-2xl">Base stats</h2>
-            <StatBars
-              pokemon={card}
-              stats={data.stats.map(({ stat, base_stat }) => ({
-                label: STAT_LABELS[stat.name] ?? stat.name,
-                value: base_stat,
-              }))}
-            />
+            <StatBars pokemon={card} />
           </div>
 
           <Moves
