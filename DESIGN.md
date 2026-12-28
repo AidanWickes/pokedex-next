@@ -135,12 +135,12 @@ components:
     backgroundColor: "{colors.type-fire-soft}"
     textColor: "{colors.type-fire-ink}"
     rounded: "{rounded.tab}"
-    padding: "8px 10px"
+    padding: "8px 9px"
   divider-tab-active:
     backgroundColor: "{colors.type-fire-ink}"
     textColor: "{colors.sticker-white}"
     rounded: "{rounded.tab}"
-    padding: "8px 10px 12px"
+    padding: "12px 9px 8px"
   divider-tab-all-active:
     backgroundColor: "{colors.sunflower}"
     textColor: "{colors.board-navy}"
@@ -150,7 +150,7 @@ components:
     textColor: "{colors.board-navy}"
     rounded: "{rounded.pill}"
     height: "48px"
-    padding: "0 20px 0 48px"
+    padding: "0 56px 0 48px"
   button-sun:
     backgroundColor: "{colors.sunflower}"
     textColor: "{colors.board-navy}"
