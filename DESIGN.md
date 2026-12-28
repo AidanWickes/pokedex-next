@@ -314,6 +314,14 @@ A full-width section of the detail page, between the info grid and Evolution (`M
 ### Not in this game
 When a Pokémon is neither in the chosen game's Pokédex (PokeAPI version-group pokedexes, DLC dexes included) nor found anywhere in it, its sticker's art panel fades to 60% opacity and greyscale (300ms, none under reduced motion), and a navy pill, "Not in this game", in white Inter 600, overlaps the art's bottom edge. Stickers keep their slots so page numbers never move. Mini stickers (evolution chain) fade the same way and carry "Not in {game}" for screen readers only. On the detail page a soft navy-6% panel above the cry button reads "Not in {game}." in bold, then that it may still be traded or transferred in.
 
+### Team builder
+`/team`, linked as "Your team" (white, underlined) beside the game picker on home, and from each detail page's "Add to team" / "See team (n)" pair next to the cry button. The page reuses the detail page's album sheet: a sun header "Your team", then three sections split by 2px dashed navy-20% rules.
+- **For {game}:** six numbered slots (2 columns on phones, 3 from 640px, 6 from 1024px). A filled slot is an xs sticker linking to the detail page, stretched to the row's height, with an underlined "Remove" under it. An empty slot is a dashed navy-25% rounded box reading "Empty". Below, "Add a Pokémon": a white pill search field with up to 8 result rows (dex number, name, type badges). Pokémon not in the game and members already on the team are left out. When the team is full, one line says so instead.
+- **Weak spots:** a table of every attacking type in the game, sorted worst first, with counts of members that are weak and that resist (immunities included). A navy "Watch out" pill marks types where two or more are weak and more are weak than resist.
+- **Coverage:** "Hits hard" and "No answer to", as type badges, from the members' own types (same-type attacks).
+
+Teams are saved per game in localStorage (`pokedex-team`), up to 6.
+
 ### Key hint
 "← → to turn pages" under the album and "← → to browse" centred between the previous/next links on detail pages (`KeyHint`), shown only on fine pointers from 640px (home) and 768px (detail). Two 28px key caps (white at 10% on the board, 1px white-40% border with a 3px lip at the bottom) carry drawn arrow icons, not text glyphs, followed by the action in Inter 0.875rem at white 80%. While ← or → is held the matching cap presses in: the lip thins to 1px, the cap drops 1px (not under reduced motion) and lightens to white 30%. Screen readers hear "Left arrow Right arrow to …".
 

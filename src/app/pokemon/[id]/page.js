@@ -9,6 +9,7 @@ import KeyHint from "@/components/KeyHint";
 import KeyboardNav from "@/components/KeyboardNav";
 import Matchups from "@/components/Matchups";
 import Moves from "@/components/Moves";
+import TeamButton from "@/components/TeamButton";
 import TradingCard from "@/components/TradingCard";
 import WhereToFind from "@/components/WhereToFind";
 import {
@@ -171,7 +172,10 @@ export default async function Page({ params }) {
 
           <div className="p-6 sm:p-10">
             <GameNotice missingIn={card.missingIn} gen={gen} />
-            {data.cries?.latest && <CryButton src={data.cries.latest} />}
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+              {data.cries?.latest && <CryButton src={data.cries.latest} />}
+              <TeamButton id={data.id} missingIn={card.missingIn} />
+            </div>
 
             {flavor && (
               <p className="mt-5 max-w-prose text-lg leading-relaxed">

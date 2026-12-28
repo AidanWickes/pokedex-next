@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 import { DEFAULT_GAME, gameById } from "@/lib/games";
 
 // The game the player picked, remembered in this browser. Pages are prerendered with the
@@ -32,6 +32,41 @@ export function useGame() {
 export function setGame(id) {
   try {
     localStorage.setItem(KEY, id);
+  } catch {}
+  listeners.forEach((listener) => listener());
+}
+
+// The player's team, up to TEAM_SIZE Pokémon ids, kept per game: { [gameId]: [ids] }.
+const TEAM_KEY = "pokedex-team";
+export const TEAM_SIZE = 6;
+
+function readTeams() {
+  try {
+    return localStorage.getItem(TEAM_KEY) ?? "{}";
+  } catch {
+    return "{}";
+  }
+}
+
+function parseTeams(raw) {
+  try {
+    return JSON.parse(raw) ?? {};
+  } catch {
+    return {}; // edited by hand or corrupted: start again
+  }
+}
+
+export function useTeam(gameId) {
+  const raw = useSyncExternalStore(subscribe, readTeams, () => "{}");
+  return useMemo(() => parseTeams(raw)[gameId] ?? [], [raw, gameId]);
+}
+
+export function setTeam(gameId, ids) {
+  try {
+    localStorage.setItem(
+      TEAM_KEY,
+      JSON.stringify({ ...parseTeams(readTeams()), [gameId]: ids }),
+    );
   } catch {}
   listeners.forEach((listener) => listener());
 }
