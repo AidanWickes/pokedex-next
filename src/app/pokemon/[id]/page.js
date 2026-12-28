@@ -9,6 +9,7 @@ import KeyHint from "@/components/KeyHint";
 import KeyboardNav from "@/components/KeyboardNav";
 import Matchups from "@/components/Matchups";
 import Moves from "@/components/Moves";
+import StatBars from "@/components/StatBars";
 import TeamButton from "@/components/TeamButton";
 import TradingCard from "@/components/TradingCard";
 import WhereToFind from "@/components/WhereToFind";
@@ -24,7 +25,6 @@ import {
   getPokemon,
   getSpeciesInfo,
   getWhereToFind,
-  typeStyle,
 } from "@/lib/pokemon";
 
 const STAT_LABELS = {
@@ -35,7 +35,6 @@ const STAT_LABELS = {
   "special-defense": "Sp. Def",
   speed: "Speed",
 };
-const STAT_MAX = 255; // highest possible base stat
 
 async function getData(id) {
   return (await getPokemon(id)) ?? notFound();
@@ -93,7 +92,6 @@ export default async function Page({ params }) {
   const { id } = await params;
   const data = await getData(id);
   const name = displayName(data.species.name);
-  const tone = typeStyle(data.types[0].type.name);
   const [all, { genus, rarity, gen, flavor, stages }] = await Promise.all([
     getAllPokemon(),
     getSpeciesInfo(data),
@@ -206,39 +204,13 @@ export default async function Page({ params }) {
             </dl>
 
             <h2 className="mt-8 font-display text-2xl">Base stats</h2>
-            <dl className="mt-3 space-y-2.5">
-              {data.stats.map(({ stat, base_stat }) => (
-                <div
-                  key={stat.name}
-                  className="grid grid-cols-[4.5rem_2.25rem_1fr] items-center gap-3"
-                >
-                  <dt className="text-sm text-board-deep/80">
-                    {STAT_LABELS[stat.name] ?? stat.name}
-                  </dt>
-                  <dd className="text-right text-sm font-semibold tabular-nums">
-                    {base_stat}
-                  </dd>
-                  {/* A printed bar: dot-screened ink inside a dashed outline. */}
-                  <dd
-                    aria-hidden="true"
-                    className="h-4 rounded-full border-2 border-dashed border-board/20 p-0.5"
-                  >
-                    <div
-                      className={`relative h-full overflow-hidden rounded-full ${tone.solid}`}
-                      style={{ width: `${(base_stat / STAT_MAX) * 100}%` }}
-                    >
-                      <span className="ben-day absolute inset-0" />
-                    </div>
-                  </dd>
-                </div>
-              ))}
-              <div className="grid grid-cols-[4.5rem_2.25rem_1fr] items-center gap-3 border-t-2 border-dashed border-board/20 pt-2.5">
-                <dt className="text-sm font-semibold">Total</dt>
-                <dd className="text-right text-sm font-semibold tabular-nums">
-                  {card.total}
-                </dd>
-              </div>
-            </dl>
+            <StatBars
+              pokemon={card}
+              stats={data.stats.map(({ stat, base_stat }) => ({
+                label: STAT_LABELS[stat.name] ?? stat.name,
+                value: base_stat,
+              }))}
+            />
           </div>
 
           <Moves

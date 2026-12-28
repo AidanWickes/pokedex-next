@@ -17,7 +17,8 @@ export default function GamePicker({ className = "" }) {
     // On arrival, a game named in the link wins over the one saved in this browser.
     if (!opened.current) {
       opened.current = true;
-      if (asked !== game.id && GAMES.some((g) => g.id === asked)) {
+      // Not compared with `game`: while hydrating it is still the default, not the saved game.
+      if (GAMES.some((g) => g.id === asked)) {
         setGame(asked);
         return;
       }
