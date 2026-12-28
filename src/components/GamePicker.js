@@ -38,7 +38,7 @@ export default function GamePicker({ className = "" }) {
           id="game"
           value={game.id}
           onChange={(e) => setGame(e.target.value)}
-          className="h-10 w-full max-w-[15rem] cursor-pointer appearance-none truncate rounded-full border-0 bg-white pl-4 pr-9 text-sm font-semibold text-board-deep shadow-[0_10px_24px_-12px_rgb(0_0_0/0.5)] sm:max-w-none coarse:h-11"
+          className="h-10 max-w-[15rem] cursor-pointer appearance-none truncate rounded-full border-0 bg-white pl-4 pr-9 text-sm font-semibold text-board-deep shadow-[0_10px_24px_-12px_rgb(0_0_0/0.5)] [field-sizing:content] sm:max-w-none coarse:h-11"
         >
           {GENERATIONS.map((gen) => (
             <optgroup key={gen} label={`Generation ${gen}`}>

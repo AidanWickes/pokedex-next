@@ -1,5 +1,5 @@
-import BackLink from "@/components/BackLink";
 import GamePicker from "@/components/GamePicker";
+import SiteNav from "@/components/SiteNav";
 import TypeChart from "@/components/TypeChart";
 import { getCharts } from "@/lib/pokemon";
 
@@ -13,7 +13,7 @@ export default async function Types() {
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
-        <BackLink />
+        <SiteNav />
         <GamePicker />
       </div>
       <TypeChart charts={await getCharts()} />
