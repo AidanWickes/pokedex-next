@@ -1,13 +1,32 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { GAMES } from "@/lib/games";
 import { setGame, useGame } from "@/lib/useGame";
 
 const GENERATIONS = [...new Set(GAMES.map((g) => g.gen))];
 
 // "Playing [Red & Blue]": everything game-specific (types, matchups) follows this choice.
+// The game also lives in the URL (?game=red-blue), so a copied link opens in the same game.
 export default function GamePicker({ className = "" }) {
   const game = useGame();
+  const opened = useRef(false);
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const asked = url.searchParams.get("game");
+    // On arrival, a game named in the link wins over the one saved in this browser.
+    if (!opened.current) {
+      opened.current = true;
+      if (asked !== game.id && GAMES.some((g) => g.id === asked)) {
+        setGame(asked);
+        return;
+      }
+    }
+    if (asked !== game.id) {
+      url.searchParams.set("game", game.id);
+      window.history.replaceState(window.history.state, "", url);
+    }
+  }, [game.id]);
   return (
     <div className={`flex items-center gap-2 ${className}`}>
       <label htmlFor="game" className="text-sm font-semibold text-white/85">

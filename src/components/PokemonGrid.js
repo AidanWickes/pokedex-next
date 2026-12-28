@@ -93,6 +93,8 @@ function Browser({
     if (nextQuery.trim()) params.set("q", nextQuery.trim());
     if (nextType) params.set("type", nextType);
     if (nextPage > 1) params.set("page", nextPage);
+    const game = new URLSearchParams(window.location.search).get("game");
+    if (game) params.set("game", game); // kept for GamePicker's shareable links
     const search = params.toString();
     window.history.replaceState(
       null,

@@ -26,7 +26,7 @@ Most Pokédex sites show today's data whatever game you are playing. This one ad
 
 ## Capabilities and Constraints
 
-- A game picker ("Playing: Red & Blue"), remembered in the browser. Until a player picks, the newest games are shown. Game-specific facts follow it: a Pokémon's types and its type matchups (weak to, resists, immune to) by that game's chart.
+- A game picker ("Playing: Red & Blue"), remembered in the browser and carried in the URL (`?game=red-blue`), so shared links open in the same game. Until a player picks, the newest games are shown. Game-specific facts follow it: a Pokémon's types and its type matchups (weak to, resists, immune to) by that game's chart.
 - Search by name or number and filter by type, with both kept in the URL.
 - Detail pages: species, Pokédex entry, type matchups, where to find it in the chosen game (place, method, levels, encounter rate, version exclusives; or how to evolve it when it isn't in the wild), height, weight, base stats, the moves it learns in the chosen game (level-up, TM/HM/TR, egg, tutor, with that game's power, accuracy, PP, type and category), evolution chain, cry, previous/next (also the ← → keys).
 - PokeAPI has no location data for some newer games (Scarlet & Violet, Legends: Arceus, Brilliant Diamond & Shining Pearl); the page says so rather than implying the Pokémon can't be caught.
