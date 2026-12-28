@@ -12,7 +12,7 @@ import { setTeam, useGame, useTeam } from "@/lib/useGame";
 
 const note = "mt-1 text-sm text-board-deep/80";
 const heading = "mt-6 font-semibold";
-const grid = "mt-3 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6";
+const grid = "mt-3 grid grid-cols-3 gap-2 sm:gap-4 lg:grid-cols-6";
 const pill =
   "inline-flex items-center rounded-full bg-board/[0.08] px-3.5 py-1.5 text-sm font-semibold transition-colors hover:bg-board/[0.14] coarse:min-h-11";
 const textLink =
@@ -30,6 +30,16 @@ const RARE = [
   [1020, 1023],
 ];
 const rare = (id) => RARE.some(([a, b]) => id >= a && id <= b);
+// Each verdict from gymplan.js: its pill's label and colours.
+const VERDICT = {
+  risky: ["Risky", "bg-board-deep text-white"],
+  careful: [
+    "Good, but careful",
+    "bg-board/[0.12] ring-1 ring-inset ring-board-deep/50",
+  ],
+  good: ["Good match", "bg-board/[0.12]"],
+  neutral: ["Neutral", "bg-board/[0.04]"],
+};
 
 // Each gym leader of the player's game in order, their team, a setup that matches up well by
 // type (from rank/setup in gymplan.js) and how the player's saved team fares. `charts` holds
@@ -177,7 +187,7 @@ function Gym({ n, gym, open, game, chart, byId, candidates, team, members }) {
               <div className="w-full flex-1">
                 <TradingCard
                   pokemon={byId.get(id)}
-                  size="xs"
+                  size="2xs"
                   href={`/pokemon/${id}`}
                   morph={false}
                 />
@@ -202,7 +212,7 @@ function Gym({ n, gym, open, game, chart, byId, candidates, team, members }) {
               <div className="w-full flex-1">
                 <TradingCard
                   pokemon={byId.get(p.id)}
-                  size="xs"
+                  size="2xs"
                   href={`/pokemon/${p.id}`}
                   morph={false}
                 />
@@ -241,24 +251,14 @@ function Gym({ n, gym, open, game, chart, byId, candidates, team, members }) {
                       {m.name}
                     </Link>
                     <span
-                      className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                        v.verdict === "risky"
-                          ? "bg-board-deep text-white"
-                          : v.verdict === "good"
-                            ? "bg-board/[0.12]"
-                            : "bg-board/[0.04]"
-                      }`}
+                      className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${VERDICT[v.verdict][1]}`}
                     >
-                      {v.verdict === "risky"
-                        ? "Risky"
-                        : v.verdict === "good"
-                          ? "Good match"
-                          : "Neutral"}
+                      {VERDICT[v.verdict][0]}
                     </span>
                     <span className="text-sm text-board-deep/80">
-                      {v.verdict === "risky"
+                      {v.weakTo.length
                         ? `Weak to ${typeList(v.weakTo)}${v.hits.length ? `, but hits ${names(v.hits)} hard` : ""}`
-                        : v.verdict === "good"
+                        : v.hits.length
                           ? `Hits ${names(v.hits)} hard`
                           : "No big edge either way"}
                     </span>

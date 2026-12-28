@@ -21,6 +21,17 @@ const SIZES = {
     name: "text-base",
     sizes: "128px",
   },
+  // xs from 640px; tighter on phones, so three fit a row at 320px wide (the gym guide).
+  "2xs": {
+    round: "rounded-xl",
+    edge: "p-0.5 sm:p-1",
+    face: "rounded-[10px] sm:rounded-lg",
+    art: "p-1.5 sm:p-2",
+    text: "px-1.5 pb-1.5 pt-1 sm:px-2 sm:pb-2 sm:pt-1.5",
+    name: "text-[0.8125rem] sm:text-base",
+    badge: "xs",
+    sizes: "128px",
+  },
   sm: {
     round: "rounded-[18px]",
     edge: "p-1.5",
@@ -85,7 +96,7 @@ export default function TradingCard({
   const tone = typeStyle(types[0]);
   const s = SIZES[size];
   const Root = href ? Link : "div";
-  const mini = size === "xs";
+  const mini = size === "xs" || size === "2xs";
 
   const card = (
     <Root
@@ -157,7 +168,7 @@ export default function TradingCard({
                   <TypeBadge
                     key={t}
                     type={t}
-                    size={size === "lg" ? "md" : "sm"}
+                    size={s.badge ?? (size === "lg" ? "md" : "sm")}
                   />
                 ))}
               </span>

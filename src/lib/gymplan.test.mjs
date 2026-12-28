@@ -74,6 +74,52 @@ test("your team's verdicts", () => {
   assert.equal(verdict(["normal"], brock, chart).verdict, "neutral");
 });
 
+test("hitting most of the leader's team hard outweighs one weakness", () => {
+  // Red & Blue, against Brock: Charmander, Pikachu, Gengar, Lapras, Gyarados.
+  const gen1 = {
+    ...chart,
+    rock: { ...chart.rock, ice: 2, flying: 2 },
+    ground: { ...chart.ground, poison: 2, flying: 0 },
+    poison: { ground: 0.5, rock: 0.5 },
+    ice: { ground: 2, water: 0.5, ice: 0.5 },
+  };
+  const v = (types) => verdict(types, brock, gen1);
+  assert.equal(v(["fire"]).verdict, "risky");
+  assert.equal(v(["electric"]).verdict, "risky");
+  assert.equal(v(["ghost", "poison"]).verdict, "risky");
+  for (const types of [
+    ["water", "ice"],
+    ["water", "flying"],
+  ]) {
+    assert.deepEqual(v(types).weakTo, ["rock"]);
+    assert.deepEqual(v(types).hits, [0, 1]);
+    assert.equal(v(types).verdict, "careful");
+  }
+});
+
+test("a careful verdict in another game: Umbreon against Allister in Shield", () => {
+  // Galarian Yamask, Mimikyu, Cursola, Gengar.
+  const gen8 = {
+    dark: { ghost: 2, psychic: 2, fairy: 0.5, dark: 0.5, fighting: 0.5 },
+    ghost: { ghost: 2, psychic: 2, dark: 0.5, normal: 0 },
+    fairy: { dark: 2, dragon: 2, fighting: 2, poison: 0.5 },
+    poison: { fairy: 2, grass: 2, poison: 0.5, ground: 0.5, ghost: 0.5 },
+    ground: { poison: 2, electric: 2 },
+  };
+  const allister = [
+    ["ghost", "ground"],
+    ["ghost", "fairy"],
+    ["ghost"],
+    ["ghost", "poison"],
+  ];
+  const umbreon = verdict(["dark"], allister, gen8);
+  assert.deepEqual(umbreon.hits, [0, 2, 3]);
+  assert.deepEqual(umbreon.weakTo, ["fairy"]);
+  assert.equal(umbreon.verdict, "careful");
+  // Gengar hits all four but is weak to Ghost and Ground: still risky.
+  assert.equal(verdict(["ghost", "poison"], allister, gen8).verdict, "risky");
+});
+
 test("gym data is well formed", () => {
   const ids = new Set(GAMES.map((g) => g.id));
   for (const [id, { gyms }] of Object.entries(GYMS)) {
