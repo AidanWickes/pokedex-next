@@ -468,3 +468,27 @@ export function learnset(moves, game, info) {
   groups.tutor.sort((a, b) => a.name.localeCompare(b.name));
   return { status: "found", ...groups };
 }
+
+// A team's weak spots and reach under one type chart. `team` is each member's types.
+// threats: every attacking type, with how many members take extra damage from it (weak) and
+// how many take less (resist, immunities included), worst first.
+// coverage: every defending type, with how many members hit it super-effectively with a move
+// of their own type.
+export function teamReport(team, chart) {
+  const types = Object.keys(chart);
+  const hit = (attacker, defending) =>
+    defending.reduce((m, d) => m * (chart[attacker][d] ?? 1), 1);
+  const threats = types
+    .map((type) => ({
+      type,
+      weak: team.filter((t) => hit(type, t) > 1).length,
+      resist: team.filter((t) => hit(type, t) < 1).length,
+    }))
+    .sort((a, b) => b.weak - b.resist - (a.weak - a.resist) || b.weak - a.weak);
+  const coverage = types.map((type) => ({
+    type,
+    by: team.filter((t) => t.some((own) => (chart[own]?.[type] ?? 1) > 1))
+      .length,
+  }));
+  return { threats, coverage };
+}

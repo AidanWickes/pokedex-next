@@ -1,7 +1,7 @@
 // Run: npm test
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { GAMES, catchRows, chartFor, genNumber, learnset, matchups, moveIn, typesFor } from "./games.js";
+import { GAMES, catchRows, chartFor, genNumber, learnset, matchups, moveIn, teamReport, typesFor } from "./games.js";
 
 const rel = (double = [], half = [], none = []) => ({
   double_damage_to: double.map((name) => ({ name })),
@@ -90,4 +90,24 @@ test("moves as they were in each game", () => {
   assert.deepEqual([rb.level, rb.egg, rb.tutor], [[], [], []]);
   assert.equal(learnset(moves, game("yellow"), info).level[0].level, 26);
   assert.deepEqual(learnset(moves, game("scarlet-violet"), info), { status: "no-data" });
+});
+
+test("team weak spots and coverage", () => {
+  const chart = {
+    fire: { grass: 2, fire: 0.5, water: 0.5 },
+    water: { fire: 2, water: 0.5, grass: 0.5 },
+    grass: { water: 2, grass: 0.5, fire: 0.5 },
+  };
+  const { threats, coverage } = teamReport([["fire"], ["water"]], chart);
+  assert.deepEqual(threats, [
+    { type: "water", weak: 1, resist: 1 },
+    { type: "grass", weak: 1, resist: 1 },
+    { type: "fire", weak: 0, resist: 2 },
+  ]);
+  assert.deepEqual(coverage, [
+    { type: "fire", by: 1 },
+    { type: "water", by: 0 },
+    { type: "grass", by: 1 },
+  ]);
+  assert.deepEqual(teamReport([], chart).coverage.map((c) => c.by), [0, 0, 0]);
 });

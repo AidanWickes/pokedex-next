@@ -1,24 +1,10 @@
 import GamePicker from "@/components/GamePicker";
 import PokemonGrid from "@/components/PokemonGrid";
-import {
-  cardData,
-  getAllPokemon,
-  getCardSpecies,
-  getMissingIn,
-  getPokemon,
-} from "@/lib/pokemon";
+import Link from "next/link";
+import { getAlbum } from "@/lib/pokemon";
 
 export default async function Home() {
-  const all = await getAllPokemon();
-  const pokemon = await Promise.all(
-    all.map(async ({ id }) => {
-      const data = await getPokemon(id);
-      return {
-        ...cardData(data, await getCardSpecies(data)),
-        missingIn: await getMissingIn(id),
-      };
-    }),
-  );
+  const pokemon = await getAlbum();
 
   return (
     <>
@@ -29,7 +15,15 @@ export default async function Home() {
         <p className="mt-3 font-display text-xl text-white sm:text-2xl">
           All {pokemon.length} Pokémon
         </p>
-        <GamePicker className="mt-6 justify-center" />
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+          <GamePicker />
+          <Link
+            href="/team"
+            className="-my-3 rounded py-3 text-sm font-semibold text-white/85 underline decoration-white/40 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+          >
+            Your team
+          </Link>
+        </div>
       </header>
       <PokemonGrid pokemon={pokemon} />
     </>

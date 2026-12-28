@@ -295,6 +295,27 @@ async function getTypes() {
 }
 
 // A card's type matchups in every generation the game picker offers: { [gen]: { weak, resist, immune } }.
+// Each generation's type chart, for the team builder.
+export async function getCharts() {
+  const types = await getTypes();
+  const gens = [...new Set(GAMES.map((g) => g.gen))];
+  return Object.fromEntries(gens.map((gen) => [gen, chartFor(types, gen)]));
+}
+
+// Every Pokémon as an album card, with the games it's missing from.
+export async function getAlbum() {
+  const all = await getAllPokemon();
+  return Promise.all(
+    all.map(async ({ id }) => {
+      const data = await getPokemon(id);
+      return {
+        ...cardData(data, await getCardSpecies(data)),
+        missingIn: await getMissingIn(id),
+      };
+    }),
+  );
+}
+
 export async function getMatchups(card) {
   const types = await getTypes();
   const gens = [...new Set(GAMES.map((g) => g.gen))];
