@@ -5,7 +5,7 @@ import Image, { getImageProps } from "next/image";
 import { preload as preloadResource } from "react-dom";
 import Link from "next/link";
 import TypeBadge from "@/components/TypeBadge";
-import { typesFor } from "@/lib/games";
+import { statsFor, typesFor } from "@/lib/games";
 import { artwork, dexNumber, typeStyle } from "@/lib/pokemon";
 import { useGame } from "@/lib/useGame";
 
@@ -75,10 +75,11 @@ export default function TradingCard({
   morph = true,
   current = false,
 }) {
-  const { id, name, genus, rarity, total } = pokemon;
+  const { id, name, genus, rarity } = pokemon;
   // Types as they are in the player's game (Clefairy is Normal before Gen 6).
   const game = useGame();
   const types = typesFor(pokemon, game.gen);
+  const total = statsFor(pokemon, game.gen).reduce((sum, [, v]) => sum + v, 0);
   // Not in the player's game: the print fades to grey and says so.
   const absent = pokemon.missingIn?.includes(game.id);
   const tone = typeStyle(types[0]);

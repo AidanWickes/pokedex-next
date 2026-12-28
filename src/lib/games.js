@@ -492,3 +492,33 @@ export function teamReport(team, chart) {
   }));
   return { threats, coverage };
 }
+
+// PokeAPI's stat order. A card's `stats` are bare numbers in this order, to keep the album
+// (every Pokémon's card) small.
+export const STAT_NAMES = [
+  "hp",
+  "attack",
+  "defense",
+  "special-attack",
+  "special-defense",
+  "speed",
+];
+
+// Base stats as they were in a generation, as [[name, value]] in PokeAPI's order.
+// `pokemon.stats` is today's [45, 49, …] in STAT_NAMES order; `pokemon.pastStats` holds PokeAPI's past_stats as
+// [{ gen, stats: { defense: 30 } }]: "up to generation `gen`, these stats were…". Gen 1 had
+// one Special stat in place of Sp. Atk and Sp. Def, listed after Speed as the games did.
+export function statsFor({ stats, pastStats = [] }, gen) {
+  const old = pastStats
+    .filter((p) => p.gen >= gen)
+    .sort((a, b) => a.gen - b.gen);
+  const value = (name) =>
+    old.find((p) => p.stats[name] != null)?.stats[name] ??
+    stats[STAT_NAMES.indexOf(name)];
+  const now = STAT_NAMES.map((name) => [name, value(name)]);
+  if (gen > 1) return now;
+  return [
+    ...now.filter(([name]) => !name.startsWith("special-")),
+    ["special", value("special") ?? value("special-attack")],
+  ];
+}

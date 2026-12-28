@@ -1,5 +1,6 @@
 import {
   GAMES,
+  STAT_NAMES,
   catchRows,
   chartFor,
   genNumber,
@@ -269,8 +270,8 @@ export function evolutionStages(root) {
 
 const typeNames = (list) => list.map((t) => t.type.name);
 
-// The fields a trading card shows. `pastTypes` (only when the types changed over the years)
-// lets the card show the types of the game the player picked: see typesFor in games.js.
+// The fields a trading card shows. `pastTypes` and `pastStats` (only when they changed over
+// the years) let it show the types and stats of the player's game: see typesFor and statsFor.
 export const cardData = (pokemon, { genus = "", rarity = "" } = {}) => ({
   id: pokemon.id,
   name: displayName(pokemon.species.name),
@@ -281,9 +282,17 @@ export const cardData = (pokemon, { genus = "", rarity = "" } = {}) => ({
       types: typeNames(p.types),
     })),
   }),
+  stats: STAT_NAMES.map(
+    (name) => pokemon.stats.find((s) => s.stat.name === name).base_stat,
+  ),
+  ...(pokemon.past_stats?.length && {
+    pastStats: pokemon.past_stats.map((p) => ({
+      gen: genNumber(p.generation.name),
+      stats: Object.fromEntries(p.stats.map((s) => [s.stat.name, s.base_stat])),
+    })),
+  }),
   genus,
   rarity,
-  total: pokemon.stats.reduce((sum, s) => sum + s.base_stat, 0),
 });
 
 // Every battle type's PokeAPI data (not Stellar, the Tera-only type, or the placeholder types).

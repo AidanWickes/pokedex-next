@@ -1,7 +1,7 @@
 // Run: npm test
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { GAMES, catchRows, chartFor, genNumber, learnset, matchups, moveIn, teamReport, typesFor } from "./games.js";
+import { GAMES, catchRows, chartFor, genNumber, learnset, matchups, moveIn, statsFor, teamReport, typesFor } from "./games.js";
 
 const rel = (double = [], half = [], none = []) => ({
   double_damage_to: double.map((name) => ({ name })),
@@ -110,4 +110,19 @@ test("team weak spots and coverage", () => {
     { type: "grass", by: 1 },
   ]);
   assert.deepEqual(teamReport([], chart).coverage.map((c) => c.by), [0, 0, 0]);
+});
+
+test("base stats as they were in each game", () => {
+  const pikachu = {
+    stats: [35, 55, 40, 50, 50, 90],
+    pastStats: [
+      { gen: 5, stats: { defense: 30, "special-defense": 40 } },
+      { gen: 1, stats: { special: 50 } },
+    ],
+  };
+  assert.deepEqual(statsFor(pikachu, 1), [["hp", 35], ["attack", 55], ["defense", 30], ["speed", 90], ["special", 50]]);
+  assert.deepEqual(statsFor(pikachu, 5).map(([, v]) => v), [35, 55, 30, 50, 40, 90]);
+  assert.deepEqual(statsFor(pikachu, 6).map(([, v]) => v), [35, 55, 40, 50, 50, 90]);
+  // No past stats: today's, and a Special from Sp. Atk if a Gen 1 game ever asks.
+  assert.deepEqual(statsFor({ stats: pikachu.stats }, 1).at(-1), ["special", 50]);
 });

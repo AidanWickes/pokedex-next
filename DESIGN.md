@@ -205,7 +205,7 @@ A saturated primary-school palette: one royal blue board, one white page, sunflo
 - **Sticker White** (#ffffff): the die-cut sticker edge, number chips, the search field, and white text on the board and on type inks.
 
 ### Type inks
-Each of the eighteen types has a pale **soft** tint (`type-*-soft`, the sticker's text panel and the resting divider tab) and a dark **ink** (`type-*-ink`, Tailwind 800, 900 for rock) used for type badges, active divider tabs, stat bars (in the Pokémon's first type in the chosen game) and type-coloured text. White on every ink measures at least 6.85:1 (electric is the lowest). Two further type shades live only in the type table and are not text colours: a mid **bar** shade (the share-image sticker print) and a two-stop **frame** gradient (the sticker's art panel, e.g. amber-300 to red-500 for fire).
+Each of the eighteen types has a pale **soft** tint (`type-*-soft`, the sticker's text panel and the resting divider tab) and a dark **ink** (`type-*-ink`, Tailwind 800, 900 for rock) used for type badges, active divider tabs, stat bars (in the Pokémon's first type in the chosen game; the bars and totals show that game's stats, with Gen 1's single Special listed after Speed) and type-coloured text. White on every ink measures at least 6.85:1 (electric is the lowest). Two further type shades live only in the type table and are not text colours: a mid **bar** shade (the share-image sticker print) and a two-stop **frame** gradient (the sticker's art panel, e.g. amber-300 to red-500 for fire).
 
 ### Named Rules
 **The Printed Ink Rule.** White text on a type colour always sits on the type's ink, never on its bar or frame shade. The lighter shades are art, not text grounds.
