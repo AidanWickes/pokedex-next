@@ -72,12 +72,25 @@ export function setup(foes, ranked, min = 3) {
   return picks;
 }
 
-// A team member against a leader: "risky" if weak to any of the leader's types, "good" if
-// it hits any of their Pokémon hard, otherwise "neutral".
+// A team member against a leader, in four tiers:
+// - "good": weak to none of the leader's types and hits at least one of their Pokémon hard;
+// - "careful": weak to exactly one of their types, but hits most (over half) of their team hard;
+// - "risky": any other weakness to their types;
+// - "neutral": no weakness and nothing hit hard.
+// Four tiers, not three: a Water type against Brock (×4 on Geodude and Onix, ×2 from Rock) is
+// the classic answer, so "Risky" would be wrong advice, but "Good match" would hide that Rock
+// still hits it hard. "Good, but careful" says both, and the reason line names the weakness.
 export function verdict(types, foes, chart) {
   const m = matchup(types, foes, chart);
+  const most = m.hits.length * 2 > foes.length;
   return {
     ...m,
-    verdict: m.weakTo.length ? "risky" : m.hits.length ? "good" : "neutral",
+    verdict: !m.weakTo.length
+      ? m.hits.length
+        ? "good"
+        : "neutral"
+      : m.weakTo.length === 1 && most
+        ? "careful"
+        : "risky",
   };
 }
