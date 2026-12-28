@@ -52,7 +52,8 @@ function Browser({
   initialPage = 1,
 }) {
   // Search, the type tabs and the stickers all use types as they are in the player's game.
-  const gen = useGame().gen;
+  const game = useGame();
+  const gen = game.gen;
   const pokemon = everyPokemon.map((p) => ({ ...p, types: typesFor(p, gen) }));
   const [query, setQuery] = useState(initialQuery);
   const [type, setType] = useState(initialType);
@@ -61,8 +62,14 @@ function Browser({
   const searchRef = useRef(null);
   const swipeRef = useRef(null);
   const glideUp = useRef(false);
-  const types = TYPE_NAMES.filter((t) =>
-    pokemon.some((p) => p.types.includes(t)),
+  // Only the types of Pokémon in the chosen game (Red & Blue has no Steel, Dark or Fairy tab),
+  // plus a type the link asked for, so its tab can still be switched off.
+  const types = TYPE_NAMES.filter(
+    (t) =>
+      t === type ||
+      pokemon.some(
+        (p) => p.types.includes(t) && !p.missingIn?.includes(game.id),
+      ),
   );
   const matches = filterPokemon(pokemon, query, type);
   const filtered = query.trim() || type;
@@ -440,7 +447,7 @@ function TabRow({ children }) {
       ref={rowRef}
       role="group"
       aria-label="Filter by type"
-      className="relative -mx-4 flex items-end gap-0.5 overflow-x-auto px-9 pt-1.5 [scrollbar-width:none] sm:mx-0 sm:px-5 xl:justify-center"
+      className="relative -mx-4 flex items-end gap-0.5 overflow-x-auto px-9 pt-1.5 [mask-image:linear-gradient(to_right,transparent,#000_1rem,#000_calc(100%-2rem),transparent)] [scrollbar-width:none] sm:mx-0 sm:px-5 sm:[mask-image:none] xl:justify-center"
     >
       {children}
     </div>
