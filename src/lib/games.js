@@ -567,3 +567,29 @@ export function statsFor({ stats, pastStats = [] }, gen) {
     ["special", value("special") ?? value("special-attack")],
   ];
 }
+
+// Games whose PokeAPI data holds only the Pokémon that are in them, so a learnset there means
+// the Pokémon is there (Brilliant Diamond & Shining Pearl's Pokédex lists only 151).
+export const OWN_DATA = new Set([
+  "lets-go-pikachu-lets-go-eevee",
+  "sword-shield",
+  "brilliant-diamond-shining-pearl",
+  "legends-arceus",
+  "scarlet-violet",
+]);
+
+// The games a Pokémon is missing from. `family` is its evolution family, each member
+// { id, gen, foundIn: [game ids it is in on its own] }. Elsewhere, catching one member means
+// you can breed or evolve the rest, so the family counts as in the game, apart from members
+// newer than the game. The own-data games already list each Pokémon themselves.
+// ponytail: ignores incense babies and evolution items a game lacks; add a per-game list if those matter.
+export function missingFrom(id, family) {
+  const me = family.find((m) => m.id === id);
+  return GAMES.filter(
+    (g) =>
+      !me.foundIn.includes(g.id) &&
+      (OWN_DATA.has(g.id) ||
+        me.gen > g.gen ||
+        !family.some((m) => m.foundIn.includes(g.id))),
+  ).map((g) => g.id);
+}

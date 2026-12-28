@@ -1,11 +1,13 @@
 import {
   GAMES,
+  OWN_DATA,
   STAT_NAMES,
   catchRows,
   chartFor,
   genNumber,
   learnset,
   matchups,
+  missingFrom,
   typesFor,
 } from "./games.js";
 import { methodByGame } from "./evolution.js";
@@ -564,16 +566,51 @@ function getDexes() {
   return dexes;
 }
 
-// The games a Pokémon isn't in: not in that game's Pokédex and not found anywhere in it
-// (Black & White's dex has none of the original 151, but some turn up after the story).
-export async function getMissingIn(id) {
-  const [dex, encounters] = await Promise.all([getDexes(), encountersOf(id)]);
+// The games a Pokémon is in on its own: in the game's Pokédex, found anywhere in it (Black &
+// White's dex has none of the original 151, but some turn up after the story), or, in the games
+// whose data holds only their own Pokémon, given moves there.
+async function foundIn(id) {
+  const [dex, encounters, data] = await Promise.all([
+    getDexes(),
+    encountersOf(id),
+    getPokemon(id),
+  ]);
   const versions = new Set(
     encounters.flatMap((e) => e.version_details.map((v) => v.version.name)),
   );
+  const groups = new Set(
+    data.moves.flatMap((m) =>
+      m.version_group_details.map((v) => v.version_group.name),
+    ),
+  );
   return GAMES.filter(
-    (g) => !dex[g.id].has(id) && !g.versions.some(([v]) => versions.has(v)),
+    (g) =>
+      dex[g.id].has(id) ||
+      g.versions.some(([v]) => versions.has(v)) ||
+      (OWN_DATA.has(g.id) && groups.has(g.id)),
   ).map((g) => g.id);
+}
+
+// The games a Pokémon isn't in, counting what its evolution family brings (see missingFrom).
+export async function getMissingIn(id) {
+  const species = await getJson((await getPokemon(id)).species.url);
+  const chain = await getJson(species.evolution_chain.url);
+  const urls = [];
+  (function walk(node) {
+    urls.push(node.species.url);
+    node.evolves_to.forEach(walk);
+  })(chain.chain);
+  const family = await Promise.all(
+    urls.map(async (url) => {
+      const member = idFromUrl(url);
+      return {
+        id: member,
+        gen: genNumber((await getJson(url)).generation.name),
+        foundIn: await foundIn(member),
+      };
+    }),
+  );
+  return missingFrom(id, family);
 }
 
 // Match by name ("char") or dex number ("6", "#006", "15" → 15, 150, 151),

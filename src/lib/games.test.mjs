@@ -1,7 +1,7 @@
 // Run: npm test
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { GAMES, catchRows, chartFor, genNumber, learnset, matchups, moveIn, movesFor, parseTeamMoves, parseTeamParam, statsFor, teamReport, typesFor } from "./games.js";
+import { GAMES, catchRows, chartFor, genNumber, learnset, matchups, missingFrom, moveIn, movesFor, parseTeamMoves, parseTeamParam, statsFor, teamReport, typesFor } from "./games.js";
 
 const rel = (double = [], half = [], none = []) => ({
   double_damage_to: double.map((name) => ({ name })),
@@ -153,4 +153,19 @@ test("picked moves keep only what the Pokémon learns in the game", () => {
   assert.deepEqual(movesFor(learn, "red-blue", ["surf", "thunderbolt", "nope", "thunderbolt", "growl", "slam", "thunder"]).map((m) => m[0]), ["thunderbolt", "growl", "slam", "thunder"]);
   assert.deepEqual(movesFor(learn, "yellow", ["thunderbolt"]), []);
   assert.equal(movesFor(learn, "x-y", ["thunderbolt"]), null);
+});
+
+test("a family counts as in a game when any member is, apart from newer members", () => {
+  // Golbat is found in FireRed & LeafGreen; Crobat (Gen 2) comes from evolving it there, but
+  // not in Red & Blue (Gen 1). Let's Go lists its own Pokémon, so the family rule is off there.
+  const family = [
+    { id: 41, gen: 1, foundIn: ["red-blue", "firered-leafgreen", "lets-go-pikachu-lets-go-eevee"] },
+    { id: 42, gen: 1, foundIn: ["red-blue", "firered-leafgreen", "lets-go-pikachu-lets-go-eevee"] },
+    { id: 169, gen: 2, foundIn: [] },
+  ];
+  const crobat = missingFrom(169, family);
+  assert.ok(!crobat.includes("firered-leafgreen"));
+  assert.ok(crobat.includes("red-blue"));
+  assert.ok(crobat.includes("lets-go-pikachu-lets-go-eevee"));
+  assert.ok(!missingFrom(41, family).includes("red-blue"));
 });
