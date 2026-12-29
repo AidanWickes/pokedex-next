@@ -1,7 +1,7 @@
 // Run: npm test
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { displayName, evolutionStages, filterPokemon } from "./pokemon.js";
+import { displayName, evolutionStages, filterPokemon, getPokemon } from "./pokemon.js";
 
 const list = [
   { id: 6, name: "Charizard", types: ["fire", "flying"] },
@@ -56,4 +56,23 @@ test("evolution stages and methods", () => {
 test("displayName", () => {
   assert.equal(displayName("mr-mime"), "Mr. Mime");
   assert.equal(displayName("pikachu"), "Pikachu");
+});
+
+test("PokeAPI calls retry timeouts and 5xx, but not 404s", async (t) => {
+  const answers = [];
+  t.mock.method(globalThis, "fetch", async () => {
+    const next = answers.shift();
+    if (next instanceof Error) throw next;
+    return new Response(JSON.stringify({ id: 6 }), { status: next });
+  });
+
+  answers.push(new Error("connect timeout"), 503, 200);
+  assert.deepEqual(await getPokemon(6), { id: 6 });
+
+  answers.push(404);
+  assert.equal(await getPokemon(6), null);
+  assert.equal(answers.length, 0);
+
+  answers.push(500, 500, 500);
+  await assert.rejects(getPokemon(6), /PokeAPI 500/);
 });
