@@ -184,11 +184,22 @@ export const TYPE_NAMES = Object.keys(TYPES);
 const API = "https://pokeapi.co/api/v2";
 
 // PokeAPI data never changes, so cache it forever. Returns null on 404.
-async function getJson(url) {
-  const res = await fetch(url, { cache: "force-cache" });
-  if (res.status === 404) return null;
-  if (!res.ok) throw new Error(`PokeAPI ${res.status}: ${url}`);
-  return res.json();
+// The build makes thousands of these calls, and a single connect timeout used to fail the whole
+// deploy, so network errors and 5xx/429 answers get two more tries, 0.5s then 1s apart.
+async function getJson(url, tries = 3) {
+  let res;
+  try {
+    res = await fetch(url, { cache: "force-cache" });
+  } catch (err) {
+    if (tries <= 1) throw err;
+  }
+  if (res?.status === 404) return null;
+  if (res?.ok) return res.json();
+  const retryable = !res || res.status === 429 || res.status >= 500;
+  if (!retryable || tries <= 1)
+    throw new Error(`PokeAPI ${res.status}: ${url}`);
+  await new Promise((r) => setTimeout(r, 500 * (4 - tries)));
+  return getJson(url, tries - 1);
 }
 
 export const getPokemon = (idOrName) =>
