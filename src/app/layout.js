@@ -27,6 +27,15 @@ export default function RootLayout({ children }) {
         <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14">
           {children}
         </main>
+        <footer className="mx-auto max-w-6xl px-4 pb-10 text-sm text-white/70 sm:px-6">
+          Made by{" "}
+          <a
+            href="https://aidanwickes.vercel.app"
+            className="font-semibold text-white/85 underline decoration-white/40 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+          >
+            Aidan Wickes
+          </a>
+        </footer>
         {/* Vercel's cookieless page views and Core Web Vitals; they only send on Vercel */}
         <Analytics />
       </body>
