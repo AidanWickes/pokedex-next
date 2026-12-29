@@ -2,7 +2,7 @@
 
 A Pokédex that helps you play the games: every Pokémon (all 1025), built with the Next.js App Router and data from [PokeAPI](https://pokeapi.co/).
 
-**Live demo:** [pokedex-next-eosin.vercel.app](https://pokedex-next-eosin.vercel.app/)
+**Live demo:** [aidanwickes-pokedex.vercel.app](https://aidanwickes-pokedex.vercel.app/)
 
 Pick the game you're playing, and everything follows it: types, matchups, where to catch each Pokémon, the moves it learns and its base stats, as that game had them.
 

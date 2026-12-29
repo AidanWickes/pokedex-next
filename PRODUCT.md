@@ -20,7 +20,7 @@ Most Pokédex sites show today's data whatever game you are playing. This one ad
 
 ## Operating Context
 
-- Deployed on Vercel from `main`: https://pokedex-next-eosin.vercel.app/
+- Deployed on Vercel from `main`: https://aidanwickes-pokedex.vercel.app/
 - Data comes from PokeAPI at build time; official artwork from `assets.pokemon.com`; cries from the PokeAPI cries repository.
 - Visitors often arrive from links shared on Slack, X or LinkedIn, so each page has its own generated share image.
 
